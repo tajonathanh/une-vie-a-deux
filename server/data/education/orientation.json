@@ -1,0 +1,36 @@
+{
+  "id": "orientation",
+  "slot": "orientation",
+  "title": "Le lycée : un choix d'orientation approche.",
+  "description": "Votre avenir scolaire se dessine entre sécurité, ouverture et vocation personnelle.",
+  "category": "education",
+  "conditions": {},
+  "probabilities": { "weight": 1 },
+  "choices": [
+    {
+      "id": "filiere_pro",
+      "title": "Une filière courte, concrète, qui rassure",
+      "description": "+ argent, - bonheur",
+      "effects": { "argent": 7, "bonheur": -2 },
+      "stateEffects": { "etudes": "professionnelle" },
+      "nextEvents": []
+    },
+    {
+      "id": "filiere_gen",
+      "title": "Une filière générale, ouverte, incertaine",
+      "description": "équilibré, léger risque",
+      "effects": { "argent": 2, "bonheur": 2 },
+      "stateEffects": { "etudes": "generale", "intelligence": 2 },
+      "nextEvents": []
+    },
+    {
+      "id": "filiere_art",
+      "title": "Une voie artistique, contre l'avis de tous",
+      "description": "+ bonheur, - argent",
+      "effects": { "bonheur": 8, "argent": -6 },
+      "stateEffects": { "etudes": "artistique", "reputation": 2 },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

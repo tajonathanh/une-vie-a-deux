@@ -1,6 +1,6 @@
 # Une vie à deux
 
-Simulation de vie coopérative à 2 joueurs, en temps réel (Node.js + Socket.io).
+Simulation de vie coopérative en temps réel pour deux joueurs, construite avec Node.js, Express et Socket.io.
 
 ## Lancer le projet
 
@@ -9,59 +9,67 @@ npm install
 npm start
 ```
 
-Puis ouvre `http://localhost:3001` dans **deux onglets** (ou deux navigateurs) :
-un onglet crée la partie, l'autre rejoint avec le code affiché.
+Ouvre ensuite `http://localhost:3001` dans deux onglets ou navigateurs : un joueur crée la partie et l’autre la rejoint avec le code affiché.
 
-## Pourquoi cette architecture (par rapport au prototype initial)
+## Tester
 
-Le prototype de départ stockait l'état de la partie dans un stockage
-partagé et laissait chaque client faire ses propres calculs (avancer
-l'étape, tirer le rêve final...). Ça posait deux problèmes : les deux
-joueurs pouvaient déclencher la même transition en même temps (double
-avancement d'étape), et les choix des options n'avaient en réalité aucun
-effet différencié sur les statistiques.
-
-Ici, le **serveur est la seule source de vérité** :
-
-- `server/gameLogic.js` — les règles pures du jeu : étapes, effets par
-  option (chaque option a un vrai coût/bénéfice, plus de "peu importe le
-  choix, la même stat monte"), fusion des choix divergents, calcul de la
-  fin et des badges. Aucune dépendance à Express/Socket.io ici : facile à
-  tester isolément.
-- `server/gameStore.js` — l'état des parties en mémoire (`Map`), et les
-  transitions (`selectOption`, `advanceStage`). Node étant mono-thread,
-  chaque transition s'exécute entièrement avant qu'une autre requête ne
-  puisse s'intercaler : pas de verrou explicite nécessaire, juste des
-  vérifications de phase (`if (game.phase !== 'choosing') return error`)
-  qui rendent les appels redondants (double-clic, retry réseau) sans
-  effet plutôt que dangereux.
-- `server/index.js` — la couche réseau (Socket.io) : reçoit les
-  intentions du client (`select_option`, `advance_stage`), appelle le
-  store, puis renvoie à **chaque joueur individuellement** un état
-  personnalisé (`serializeState`) — notamment pour ne jamais révéler le
-  choix de l'autre joueur avant que les deux aient choisi.
-- `public/` — le client, purement affichage : il envoie des intentions
-  et redessine l'écran à partir de ce que le serveur lui renvoie, sans
-  aucun calcul de règle de jeu.
-
-Le client garde `{code, slot, name}` dans `localStorage` pour pouvoir se
-reconnecter (`rejoin`) après un rafraîchissement de page.
-
-## Test automatisé
-
-`test-client.js` simule une partie complète avec deux clients Socket.io,
-y compris un **triple-clic simultané** sur "passer à la suite" à chaque
-étape — pour vérifier qu'une seule transition est bien appliquée :
+Le test démarre deux clients Socket.io, joue plusieurs étapes et vérifie notamment que les doubles clics sur l’avancement n’appliquent pas deux transitions.
 
 ```bash
 npm test
 ```
 
-## Prochaines étapes suggérées
+## Architecture serveur
 
-- Persistance réelle (Postgres/Supabase) à la place de la `Map` en
-  mémoire, pour survivre à un redémarrage du serveur.
-- Limiter la durée de vie d'une partie abandonnée (nettoyage des parties
-  inactives depuis longtemps).
-- Portage mobile avec React Native/Expo en gardant `server/` tel quel —
-  seul le client change de techno, le contrat Socket.io reste identique.
+- `server/index.js` : API Socket.io et état envoyé au client.
+- `server/gameStore.js` : parties en mémoire, étapes actives, progression d’âge et application des effets d’état.
+- `server/gameLogic.js` : calcul des statistiques, fins et badges.
+- `server/services/eventLoader.js` : chargement et validation des événements JSON.
+- `server/services/conditionChecker.js` : vérification des conditions d’un événement.
+- `server/services/eventEngine.js` : sélection des événements compatibles et pondérés.
+- `server/data/` : contenu du jeu, organisé par catégories.
+
+Le serveur reste la seule source de vérité : le client envoie des intentions et n’effectue aucun calcul de règle de jeu.
+
+## Événements JSON
+
+Chaque fichier JSON de `server/data/` décrit un événement. Le moteur charge automatiquement tous les fichiers `.json` des sous-dossiers.
+
+```json
+{
+  "id": "mon_evenement",
+  "slot": "jobs",
+  "title": "Un titre",
+  "description": "Le contexte de l'événement.",
+  "category": "jobs",
+  "conditions": {
+    "age": { "min": 18 },
+    "stress": { "max": 70 },
+    "traits": { "includes": "humour" }
+  },
+  "probabilities": { "weight": 2 },
+  "choices": [
+    {
+      "id": "choix_a",
+      "title": "Faire un choix",
+      "description": "Son résumé côté joueur.",
+      "effects": { "bonheur": 3, "argent": -2 },
+      "stateEffects": { "metier": "freelance", "stress": 2 },
+      "nextEvents": ["evenement_suivant"]
+    }
+  ],
+  "nextEvents": []
+}
+```
+
+Les conditions peuvent utiliser l’âge, les statistiques, le stress, l’intelligence, la réputation, les études, le métier, la relation, le mariage, les enfants, l’entreprise, les traits et l’historique des choix.
+
+`effects` modifie les statistiques de jeu. `stateEffects` modifie l’état de vie partagé. Lorsqu’un même `nextEvents` est choisi par les deux joueurs, il remplace l’étape suivante si ses conditions sont remplies.
+
+## État de vie
+
+Chaque partie contient notamment `age`, `stress`, `intelligence`, `reputation`, `etudes`, `metier`, `mariage`, `enfants`, `entreprise` et `traits`. Cet état est envoyé au client sous `lifeState` et peut être utilisé immédiatement dans les conditions JSON.
+
+## Limite actuelle
+
+Les parties sont conservées en mémoire : un redémarrage du serveur les efface. La prochaine évolution structurante sera une persistance durable.

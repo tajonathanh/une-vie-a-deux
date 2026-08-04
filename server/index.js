@@ -5,7 +5,7 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 
-const { STAGES, REL_LABELS } = require('./gameLogic');
+const { REL_LABELS } = require('./gameLogic');
 const store = require('./gameStore');
 
 const PORT = process.env.PORT || 3001;
@@ -20,6 +20,7 @@ const ERROR_MESSAGES = {
   introuvable: 'Code de partie introuvable.',
   complet: 'Cette partie a déjà deux joueurs.',
   phase_invalide: "Action impossible dans l'état actuel de la partie.",
+  etape_introuvable: 'Aucune étape compatible avec l’état actuel de la partie.',
   option_invalide: 'Option inconnue.',
   deja_choisi: 'Choix déjà enregistré pour cette étape.',
   session_invalide: 'Impossible de reprendre cette session.',
@@ -34,7 +35,7 @@ function err(code) {
 // l'adversaire tant que les deux n'ont pas choisi (on ne veut pas influencer).
 function serializeState(game, slot) {
   const otherSlot = slot === 'A' ? 'B' : 'A';
-  const stage = game.stageIndex < STAGES.length ? STAGES[game.stageIndex] : null;
+  const stage = store.getCurrentStage(game);
 
   const base = {
     code: game.code,
@@ -42,8 +43,9 @@ function serializeState(game, slot) {
     relLabel: REL_LABELS[game.rel] || game.rel,
     phase: game.phase,
     stageIndex: game.stageIndex,
-    totalStages: STAGES.length,
+    totalStages: store.getTotalStages(),
     stats: game.stats,
+    lifeState: game.lifeState,
     players: {
       me: { name: game.players[slot].name, connected: game.players[slot].connected },
       opponent: { name: game.players[otherSlot].name, connected: game.players[otherSlot].connected },
@@ -76,7 +78,7 @@ function serializeState(game, slot) {
         same: o.same,
         myOptionText: slot === 'A' ? o.optionA.t : o.optionB.t,
         opponentOptionText: slot === 'A' ? o.optionB.t : o.optionA.t,
-        isLast: game.stageIndex === STAGES.length - 1,
+        isLast: game.stageIndex === store.getTotalStages() - 1,
       },
     };
   }

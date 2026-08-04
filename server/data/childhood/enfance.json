@@ -1,0 +1,33 @@
+{
+  "id": "enfance",
+  "slot": "enfance",
+  "title": "L'enfance : comment vous passiez vos mercredis ?",
+  "description": "Un premier événement chargé depuis les données du jeu.",
+  "category": "childhood",
+  "conditions": {},
+  "probabilities": { "weight": 1 },
+  "choices": [
+    {
+      "id": "jeux",
+      "title": "Toujours fourrés ensemble à inventer des jeux",
+      "description": "+ complicité, + bonheur",
+      "effects": { "complicite": 8, "bonheur": 3 },
+      "nextEvents": []
+    },
+    {
+      "id": "seul",
+      "title": "Chacun de son côté, ses propres passions",
+      "description": "+ santé, - complicité",
+      "effects": { "sante": 6, "complicite": -3 },
+      "nextEvents": []
+    },
+    {
+      "id": "sport",
+      "title": "Un club de sport en commun",
+      "description": "+ santé, + complicité",
+      "effects": { "sante": 6, "complicite": 4 },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

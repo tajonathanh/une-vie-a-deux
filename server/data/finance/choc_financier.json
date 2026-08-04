@@ -1,0 +1,33 @@
+{
+  "id": "choc_financier",
+  "slot": "choc_financier",
+  "title": "Le premier vrai choc financier arrive.",
+  "description": "Un imprévu met vos finances sous pression et vous oblige à choisir votre stratégie.",
+  "category": "finance",
+  "conditions": {},
+  "probabilities": { "weight": 1 },
+  "choices": [
+    {
+      "id": "epargne",
+      "title": "Vous serrez la ceinture et épargnez ensemble",
+      "description": "+ argent, - bonheur",
+      "effects": { "argent": 9, "bonheur": -4 },
+      "nextEvents": []
+    },
+    {
+      "id": "depense",
+      "title": "Vous profitez, advienne que pourra",
+      "description": "+ bonheur, - argent",
+      "effects": { "bonheur": 8, "argent": -7 },
+      "nextEvents": []
+    },
+    {
+      "id": "invest",
+      "title": "Vous tentez un petit investissement risqué",
+      "description": "gain ou perte selon la chance",
+      "effects": { "argent": "risky", "sante": -2 },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

@@ -1,0 +1,37 @@
+{
+  "id": "voyage_noces",
+  "slot": "epreuve",
+  "relationTypes": ["couple"],
+  "title": "Le voyage de noces : valises, retards et passeports disparus.",
+  "description": "Après l'engagement, vous découvrez que l'amour survit aussi à une correspondance de quarante minutes.",
+  "category": "relationships",
+  "conditions": { "mariage": true },
+  "probabilities": { "weight": 1 },
+  "choices": [
+    {
+      "id": "improviser",
+      "title": "Vous improvisez et transformez le retard en aventure",
+      "description": "+ bonheur, + complicité",
+      "effects": { "bonheur": 5, "complicite": 4 },
+      "stateEffects": { "stress": -2 },
+      "nextEvents": []
+    },
+    {
+      "id": "tableur",
+      "title": "Vous sortez un tableur de secours, évidemment",
+      "description": "+ argent, - bonheur",
+      "effects": { "argent": 2, "bonheur": -2 },
+      "stateEffects": { "stress": 2 },
+      "nextEvents": []
+    },
+    {
+      "id": "rire",
+      "title": "Vous en riez jusqu'à oublier la destination",
+      "description": "+ bonheur, + santé",
+      "effects": { "bonheur": 4, "sante": 2 },
+      "stateEffects": { "traits": "humour" },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}
