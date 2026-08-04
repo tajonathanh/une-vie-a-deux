@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Une vie à deux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- SCREEN: HOME -->
+  <section class="screen active" id="screen-home">
+    <div class="eyebrow">Simulation à deux</div>
+    <h1>Vivez une <em>vie commune</em>.</h1>
+    <p class="sub">Toi et une autre personne, chacun sur votre écran. À chaque étape, vous choisissez sans voir le choix de l'autre — puis votre histoire s'écrit à partir des deux.</p>
+
+    <div class="card">
+      <div class="tabs">
+        <div class="tab selected" id="tab-create">Créer une partie</div>
+        <div class="tab" id="tab-join">Rejoindre</div>
+      </div>
+
+      <div id="create-fields">
+        <label>Votre lien</label>
+        <div class="rel-grid">
+          <div class="rel-opt selected" data-rel="couple"><span class="ic">💞</span><span class="lb">Couple</span></div>
+          <div class="rel-opt" data-rel="siblings"><span class="ic">👫</span><span class="lb">Frère/Sœur</span></div>
+          <div class="rel-opt" data-rel="friends"><span class="ic">🤝</span><span class="lb">Amis</span></div>
+        </div>
+      </div>
+
+      <label>Ton prénom</label>
+      <input type="text" id="input-name" placeholder="Ex : Léa" maxlength="16">
+
+      <div id="join-code-wrap" style="display:none;">
+        <label>Code de la partie</label>
+        <input type="text" id="input-code" placeholder="Ex : K7P2QM" maxlength="8" style="text-transform:uppercase;">
+      </div>
+
+      <button class="btn-primary" id="home-btn">Créer la partie →</button>
+      <div id="home-error"></div>
+      <p class="fine">Chaque partie est identifiée par un code à 6 caractères. Ne le partage qu'avec la personne avec qui tu joues.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN: WAITING ROOM -->
+  <section class="screen" id="screen-wait">
+    <div class="eyebrow">En attente</div>
+    <h1>Partagez le code.</h1>
+    <div class="code-display">
+      <div class="lb">Code de la partie</div>
+      <div class="code" id="wait-code">—</div>
+    </div>
+    <div class="players-status" id="wait-players"></div>
+    <p class="fine" style="text-align:center;">La partie démarre automatiquement dès que les deux joueurs sont là.</p>
+  </section>
+
+  <!-- SCREEN: STAGE -->
+  <section class="screen" id="screen-stage">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="stats-row" id="stats-row"></div>
+    <div class="card">
+      <div class="stage-index" id="stage-index">ÉTAPE 1/6</div>
+      <div class="stage-title" id="stage-title">—</div>
+      <div class="opt-list" id="opt-list"></div>
+      <div id="wait-banner-slot"></div>
+      <div id="outcome-slot"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN: FINAL -->
+  <section class="screen" id="screen-final">
+    <div class="result-head">
+      <div class="eyebrow">Fin de la partie</div>
+      <h1>Votre histoire commune.</h1>
+    </div>
+    <div id="share-card">
+      <div class="share-top"><span>une vie à deux</span><span id="final-date">—</span></div>
+      <div class="duo-title" id="duo-title">—</div>
+      <div class="duo-sub" id="duo-sub">—</div>
+      <div class="ending-box" id="ending-box"></div>
+      <div class="badges-row" id="badges-row"></div>
+      <div class="final-stats" id="final-stats"></div>
+    </div>
+    <button class="btn-primary btn-download" id="btn-download">↓ Télécharger la carte à partager</button>
+    <button class="btn-outline" id="btn-replay">Rejouer une nouvelle vie</button>
+    <p class="source-note">Chaque effet de choix est calculé par le serveur, pas par votre écran. Fiction, purement ludique.</p>
+  </section>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
