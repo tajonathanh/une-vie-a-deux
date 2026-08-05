@@ -1,1 +1,61 @@
-{"id":"heritage_famille","slot":"engagement","relationTypes":["siblings"],"title":"Un héritage ou une affaire familiale est à reprendre : qu'en faites-vous ?","description":"Votre famille vous confie une décision qui vous engage tous les deux.","category":"relationships","conditions":{},"probabilities":{"weight":1},"choices":[{"id":"reprendre","title":"Vous la reprenez à deux","description":"+ argent, + complicité, - santé (charge de travail)","effects":{"argent":7,"complicite":4,"sante":-3},"stateEffects":{"entreprise":true,"metier":"co-gerant","stress":4},"nextEvents":[]},{"id":"vendre","title":"Vous vendez et partagez équitablement","description":"+ argent, - complicité","effects":{"argent":8,"complicite":-3},"stateEffects":{"entreprise":false,"stress":-1},"nextEvents":[]},{"id":"un_seul","title":"Un seul d'entre vous la reprend","description":"effet inégal selon le point de vue","effects":{"argent":3,"complicite":-5},"stateEffects":{"entreprise":true,"stress":2},"nextEvents":[]}],"nextEvents":[]}
+{
+  "id": "heritage_famille",
+  "slot": "engagement",
+  "relationTypes": [
+    "siblings"
+  ],
+  "title": "Un héritage ou une affaire familiale est à reprendre : qu'en faites-vous ?",
+  "description": "Votre famille vous confie une décision qui vous engage tous les deux.",
+  "category": "relationships",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "reprendre",
+      "title": "Vous la reprenez à deux",
+      "description": "+ argent, + complicité, - santé (charge de travail)",
+      "effects": {
+        "argent": 7,
+        "complicite": 4,
+        "sante": -3
+      },
+      "stateEffects": {
+        "entreprise": true,
+        "metier": "co-gerant",
+        "stress": 4
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "vendre",
+      "title": "Vous vendez et partagez équitablement",
+      "description": "+ argent, - complicité",
+      "effects": {
+        "argent": 8,
+        "complicite": -3
+      },
+      "stateEffects": {
+        "entreprise": false,
+        "stress": -1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "un_seul",
+      "title": "Un seul d'entre vous la reprend",
+      "description": "effet inégal selon le point de vue",
+      "effects": {
+        "argent": 3,
+        "complicite": -5
+      },
+      "stateEffects": {
+        "entreprise": true,
+        "stress": 2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

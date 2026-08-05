@@ -64,7 +64,7 @@ button:active{transform:scale(.97);}
 .stat-pill .v{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;}
 .stat-pill .l{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-soft);text-transform:uppercase;}
 
-.stage-index{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--teal);font-weight:600;letter-spacing:.08em;margin-bottom:8px;}
+.stage-age{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--teal);font-weight:600;letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase;}
 .stage-title{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;line-height:1.3;margin:0 0 22px;}
 
 .opt-list{display:flex;flex-direction:column;gap:10px;margin-bottom:6px;}
@@ -80,6 +80,9 @@ button:active{transform:scale(.97);}
 .outcome-card .who{font-family:'IBM Plex Mono',monospace;font-size:10.5px;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
 .outcome-card p{font-size:14.5px;line-height:1.55;margin:0 0 6px;}
 .outcome-delta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--yellow);margin-top:8px;}
+.processing-card{background:var(--paper);color:var(--ink);}
+.processing-card .who{color:var(--teal);}
+.processing-card p{color:var(--ink-soft);}
 
 .result-head{text-align:center;margin-bottom:20px;}
 .result-head .eyebrow{justify-content:center;}

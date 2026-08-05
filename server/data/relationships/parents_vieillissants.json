@@ -1,1 +1,57 @@
-{"id":"parents_vieillissants","slot":"grande_decision","relationTypes":["siblings"],"title":"Vos parents vieillissent et ont besoin de plus en plus d’aide.","description":"Vous devez organiser la responsabilité familiale.","category":"relationships","conditions":{},"probabilities":{"weight":1},"choices":[{"id":"partage","title":"Vous vous répartissez la charge équitablement","description":"+ complicité, - santé","effects":{"complicite":7,"sante":-4},"stateEffects":{"stress":4},"nextEvents":[]},{"id":"un_seul_2","title":"L'un de vous prend l'essentiel en charge","description":"- complicité, + argent (l’autre compense financièrement)","effects":{"complicite":-6,"argent":3},"stateEffects":{"stress":6},"nextEvents":[]},{"id":"aide_ext","title":"Vous faites appel à une aide extérieure","description":"- argent, + santé, + complicité","effects":{"argent":-6,"sante":5,"complicite":3},"stateEffects":{"stress":-3},"nextEvents":[]}],"nextEvents":[]}
+{
+  "id": "parents_vieillissants",
+  "slot": "grande_decision",
+  "relationTypes": [
+    "siblings"
+  ],
+  "title": "Vos parents vieillissent et ont besoin de plus en plus d’aide.",
+  "description": "Vous devez organiser la responsabilité familiale.",
+  "category": "relationships",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "partage",
+      "title": "Vous vous répartissez la charge équitablement",
+      "description": "+ complicité, - santé",
+      "effects": {
+        "complicite": 7,
+        "sante": -4
+      },
+      "stateEffects": {
+        "stress": 4
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "un_seul_2",
+      "title": "L'un de vous prend l'essentiel en charge",
+      "description": "- complicité, + argent (l’autre compense financièrement)",
+      "effects": {
+        "complicite": -6,
+        "argent": 3
+      },
+      "stateEffects": {
+        "stress": 6
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "aide_ext",
+      "title": "Vous faites appel à une aide extérieure",
+      "description": "- argent, + santé, + complicité",
+      "effects": {
+        "argent": -6,
+        "sante": 5,
+        "complicite": 3
+      },
+      "stateEffects": {
+        "stress": -3
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

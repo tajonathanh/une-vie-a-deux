@@ -1,0 +1,48 @@
+{
+  "id": "epreuve_demenagement_catastrophe",
+  "slot": "epreuve",
+  "title": "Un déménagement tourne à la catastrophe : camion en retard, ascenseur en panne, pluie battante.",
+  "description": "Entre les cartons qui s'effondrent et les meubles coincés dans les escaliers, la journée met vos nerfs à l'épreuve.",
+  "category": "health",
+  "tone": "drole",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "en_rire",
+      "title": "Vous finissez par en rire, trempés et épuisés",
+      "description": "+ bonheur, + complicité",
+      "effects": {
+        "bonheur": 5,
+        "complicite": 5
+      },
+      "stateEffects": {
+        "traits": "humour"
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "s_engueuler",
+      "title": "Le ton monte, chacun accuse l'autre d'avoir mal organisé",
+      "description": "- complicité, - santé (journée éprouvante)",
+      "effects": {
+        "complicite": -6,
+        "sante": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "payer_demenageurs",
+      "title": "Vous payez des déménageurs en urgence pour sauver la situation",
+      "description": "- argent, + santé (crise évitée)",
+      "effects": {
+        "argent": -6,
+        "sante": 4
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

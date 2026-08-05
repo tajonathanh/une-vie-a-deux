@@ -1,31 +1,42 @@
 {
   "id": "adolescence",
   "slot": "adolescence",
-  "title": "L'adolescence : un premier vrai désaccord éclate.",
-  "description": "Un désaccord marque votre relation et vous devez décider comment y répondre.",
+  "title": "L'adolescence : la porte claque, le premier vrai clash arrive.",
+  "description": "Un désaccord d'ado, disproportionné comme il se doit, teste pour la première fois la solidité du lien.",
   "category": "childhood",
   "conditions": {},
-  "probabilities": { "weight": 1 },
+  "probabilities": {
+    "weight": 1
+  },
   "choices": [
     {
       "id": "conflit_ouvert",
       "title": "Vous vous engueulez, ça sort, puis ça passe",
       "description": "+ complicité à terme, - bonheur immédiat",
-      "effects": { "complicite": 6, "bonheur": -3 },
+      "effects": {
+        "complicite": 6,
+        "bonheur": -3
+      },
       "nextEvents": []
     },
     {
       "id": "silence",
       "title": "Vous laissez couler sans en parler",
       "description": "- complicité, + tranquillité apparente",
-      "effects": { "complicite": -5, "bonheur": 1 },
+      "effects": {
+        "complicite": -5,
+        "bonheur": 1
+      },
       "nextEvents": []
     },
     {
       "id": "mediation",
       "title": "Quelqu'un d'autre vous aide à en discuter",
       "description": "+ complicité, + santé",
-      "effects": { "complicite": 5, "sante": 3 },
+      "effects": {
+        "complicite": 5,
+        "sante": 3
+      },
       "nextEvents": []
     }
   ],

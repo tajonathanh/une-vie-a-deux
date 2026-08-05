@@ -1,1 +1,45 @@
-{"id":"bilan","slot":"bilan","title":"Le grand bilan : à quoi avez-vous donné la priorité ?","description":"Vous formulez la priorité qui résume votre parcours.","category":"retirement","conditions":{},"probabilities":{"weight":1},"choices":[{"id":"reussite","title":"La réussite matérielle, coûte que coûte","description":"+ argent, - complicité","effects":{"argent":9,"complicite":-3},"nextEvents":[]},{"id":"lien","title":"Le lien entre vous, avant tout","description":"+ complicité, - argent","effects":{"complicite":9,"argent":-3},"nextEvents":[]},{"id":"liberte","title":"La liberté individuelle de chacun","description":"+ bonheur, + santé, - complicité","effects":{"bonheur":4,"sante":4,"complicite":-4},"nextEvents":[]}],"nextEvents":[]}
+{
+  "id": "bilan",
+  "slot": "bilan",
+  "title": "Le grand bilan : si on devait tout résumer en une phrase ?",
+  "description": "Une vie entière derrière vous, et une seule priorité à retenir pour raconter votre histoire.",
+  "category": "retirement",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "reussite",
+      "title": "La réussite matérielle, coûte que coûte",
+      "description": "+ argent, - complicité",
+      "effects": {
+        "argent": 9,
+        "complicite": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "lien",
+      "title": "Le lien entre vous, avant tout",
+      "description": "+ complicité, - argent",
+      "effects": {
+        "complicite": 9,
+        "argent": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "liberte",
+      "title": "La liberté individuelle de chacun",
+      "description": "+ bonheur, + santé, - complicité",
+      "effects": {
+        "bonheur": 4,
+        "sante": 4,
+        "complicite": -4
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

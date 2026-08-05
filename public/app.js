@@ -111,26 +111,41 @@
   }
 
   function renderStage(state) {
-    el('progress-fill').style.width = (state.stageIndex / state.totalStages * 100) + '%';
-    el('stage-index').textContent = `ÉTAPE ${state.stageIndex + 1}/${state.totalStages}`;
+    el('stage-age').textContent = `À ${state.lifeState.age} ans`;
     el('stats-row').innerHTML = renderStats(state.stats);
     el('stage-title').textContent = state.stage.title;
-
-    const myChoice = state.phase === 'choosing' ? state.myChoice : null;
-    el('opt-list').innerHTML = state.stage.options.map((o) => {
-      const selected = state.phase !== 'choosing' ? false : myChoice === o.id;
-      const locked = state.phase === 'outcome' || (myChoice && myChoice !== o.id);
-      return `
-        <div class="opt ${selected ? 'selected' : ''} ${locked ? 'locked' : ''}" data-id="${o.id}">
-          <div class="t">${escapeHtml(o.t)}</div>
-          <div class="d">${escapeHtml(o.d)}</div>
-        </div>`;
-    }).join('');
+    el('stage-type').textContent = state.stage.shared ? 'Choix du duo' : 'Choix individuel';
 
     const waitSlot = el('wait-banner-slot');
     const outcomeSlot = el('outcome-slot');
+    let optsHtml = '';
 
-    if (state.phase === 'outcome') {
+    if (state.phase === 'choosing') {
+      const myChoice = state.myChoice;
+      optsHtml = state.stage.options.map((o) => {
+        const selected = myChoice === o.id;
+        const locked = state.phase !== 'choosing' || (myChoice && myChoice !== o.id);
+        return `
+          <div class="opt ${selected ? 'selected' : ''} ${locked ? 'locked' : ''}" data-id="${o.id}">
+            <div class="t">${escapeHtml(o.t)}</div>
+            <div class="d">${escapeHtml(o.d)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    el('opt-list').innerHTML = optsHtml;
+
+    if (state.phase === 'processing') {
+      waitSlot.innerHTML = !state.players.opponent.connected
+        ? `<div class="wait-banner">⚠️ ${escapeHtml(state.players.opponent.name)} est déconnecté·e — il/elle peut reprendre en rouvrant la page.</div>`
+        : '';
+      outcomeSlot.innerHTML = buildProcessingHTML(state);
+      const advanceBtn = el('btn-advance');
+      if (advanceBtn) advanceBtn.addEventListener('click', () => {
+        advanceBtn.disabled = true;
+        socket.emit('advance_stage', () => { /* le nouvel état arrive via state_update */ });
+      });
+    } else if (state.phase === 'outcome') {
       waitSlot.innerHTML = !state.players.opponent.connected
         ? `<div class="wait-banner">⚠️ ${escapeHtml(state.players.opponent.name)} est déconnecté·e — il/elle peut reprendre en rouvrant la page.</div>`
         : '';
@@ -153,9 +168,12 @@
 
   function buildOutcomeHTML(state) {
     const o = state.outcome;
-    const text = o.same
-      ? `Vous avez fait exactement le même choix, sans vous concerter : « ${escapeHtml(o.myOptionText)} ». Ce genre de coïncidence rapproche.`
-      : `Toi, tu as choisi « ${escapeHtml(o.myOptionText)} », ${escapeHtml(state.players.opponent.name)} plutôt « ${escapeHtml(o.opponentOptionText)} ». Vous avez composé avec vos deux visions.`;
+    const intro = state.stage.shared
+      ? 'Vous avez choisi ensemble cette étape.'
+      : o.same
+        ? `Vous avez fait exactement le même choix, sans vous concerter : « ${escapeHtml(o.myOptionText)} ». Ce genre de coïncidence rapproche.`
+        : `Toi, tu as choisi « ${escapeHtml(o.myOptionText)} », ${escapeHtml(state.players.opponent.name)} plutôt « ${escapeHtml(o.opponentOptionText)} ». Vous avez composé avec vos deux visions.`;
+    const text = state.stage.shared ? `${intro}` : intro;
     const nextLabel = o.isLast ? 'Voir le bilan final →' : 'Passer à la suite →';
     return `
       <div class="outcome-card">
@@ -164,6 +182,15 @@
         <div class="outcome-delta">Statistiques ajustées.</div>
       </div>
       <button class="btn-primary" id="btn-advance">${nextLabel}</button>`;
+  }
+
+  function buildProcessingHTML(state) {
+    return `
+      <div class="outcome-card processing-card">
+        <div class="who">En attendant le verdict...</div>
+        <p>${escapeHtml(state.processingJoke || 'On prépare le résultat pour vous.')}</p>
+        <button class="btn-primary" id="btn-advance">Voir le résultat →</button>
+      </div>`;
   }
 
   el('opt-list').addEventListener('click', (e) => {
@@ -210,7 +237,7 @@
   socket.on('state_update', (state) => {
     latestState = state;
     if (state.phase === 'waiting') { renderWaiting(state); switchScreen('screen-wait'); }
-    else if (state.phase === 'choosing' || state.phase === 'outcome') { renderStage(state); switchScreen('screen-stage'); }
+    else if (state.phase === 'choosing' || state.phase === 'processing' || state.phase === 'outcome') { renderStage(state); switchScreen('screen-stage'); }
     else if (state.phase === 'finished') { renderFinal(state); switchScreen('screen-final'); }
   });
 

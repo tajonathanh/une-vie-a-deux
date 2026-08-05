@@ -1,0 +1,44 @@
+{
+  "id": "rdm_belle_famille_improviste",
+  "slot": "aleatoire",
+  "title": "La belle-famille débarque sans prévenir un dimanche matin.",
+  "description": "Le café n'est pas encore passé que la sonnette retentit déjà.",
+  "category": "random",
+  "tone": "gênant",
+  "relationTypes": [
+    "couple"
+  ],
+  "conditions": {
+    "age": {
+      "min": 22
+    }
+  },
+  "probabilities": {
+    "weight": 0.7
+  },
+  "choices": [
+    {
+      "id": "brunch_improvise",
+      "title": "Vous improvisez un brunch impeccable",
+      "description": "+ complicité, - argent (les courses de dernière minute)",
+      "effects": {
+        "complicite": 4,
+        "argent": -2
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "panique_appartement",
+      "title": "C'est la panique dans l'appartement",
+      "description": "- santé, - bonheur (le stress avant l'arrivée)",
+      "effects": {
+        "sante": -3,
+        "bonheur": -2
+      },
+      "weight": 1,
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

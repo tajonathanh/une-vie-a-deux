@@ -1,0 +1,56 @@
+{
+  "id": "temoin_mariage",
+  "slot": "grande_decision",
+  "relationTypes": [
+    "friends"
+  ],
+  "title": "L'un de vous se marie, et le discours de témoin doit être écrit... pour hier.",
+  "description": "Entre l'envie de tout raconter et la peur de faire pleurer (ou fuir) la moitié de la salle, l'exercice est périlleux.",
+  "category": "relationships",
+  "tone": "drole",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "discours_no_limit",
+      "title": "Vous racontez absolument tout, sans filtre",
+      "description": "+ bonheur, + complicité, réputation qui vacille auprès de la belle-famille",
+      "effects": {
+        "bonheur": 6,
+        "complicite": 6
+      },
+      "stateEffects": {
+        "reputation": -2,
+        "traits": "humour"
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "discours_sage",
+      "title": "Vous optez pour un discours sage et élégant",
+      "description": "+ réputation, complicité modérée",
+      "effects": {
+        "complicite": 3
+      },
+      "stateEffects": {
+        "reputation": 3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "panique_derniere_minute",
+      "title": "Vous improvisez complètement au micro, panique totale",
+      "description": "résultat incertain, souvenir garanti",
+      "effects": {
+        "bonheur": "risky"
+      },
+      "stateEffects": {
+        "stress": 4
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

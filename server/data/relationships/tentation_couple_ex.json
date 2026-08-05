@@ -1,0 +1,50 @@
+{
+  "id": "tentation_couple_ex",
+  "slot": "tentation",
+  "relationTypes": [
+    "couple"
+  ],
+  "title": "Un ex réapparaît sur les réseaux, juste après un déménagement pratique dans le même quartier.",
+  "description": "\"Juste pour prendre des nouvelles\", dit le message. Votre couple doit décider comment gérer ce retour opportun.",
+  "category": "relationships",
+  "tone": "gênant",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "montrer_le_message",
+      "title": "Vous montrez le message tout de suite, sans rien cacher",
+      "description": "+ complicité, léger malaise passager",
+      "effects": {
+        "complicite": 7,
+        "bonheur": -1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "repondre_poliment_seul",
+      "title": "Vous répondez poliment, seul·e, sans en parler",
+      "description": "- complicité, - santé (secret qui pèse)",
+      "effects": {
+        "complicite": -6,
+        "sante": -2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "ignorer_message",
+      "title": "Vous ignorez complètement le message",
+      "description": "+ complicité modérée, petite tension latente",
+      "effects": {
+        "complicite": 3
+      },
+      "stateEffects": {
+        "stress": 2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

@@ -4,31 +4,54 @@
   "title": "Contrôle fiscal : le classeur 'à ranger plus tard' est retrouvé.",
   "description": "Votre entreprise attire l'attention de l'administration, qui semble avoir un humour très réglementaire.",
   "category": "crime",
-  "conditions": { "entreprise": true },
-  "probabilities": { "weight": 1 },
+  "tone": "gênant",
+  "conditions": {
+    "entreprise": true
+  },
+  "probabilities": {
+    "weight": 1
+  },
   "choices": [
     {
       "id": "expert",
       "title": "Vous appelez un expert-comptable avant d'appeler votre mère",
       "description": "- argent, + réputation",
-      "effects": { "argent": -4, "bonheur": 1 },
-      "stateEffects": { "reputation": 3, "stress": -2 },
+      "effects": {
+        "argent": -4,
+        "bonheur": 1
+      },
+      "stateEffects": {
+        "reputation": 3,
+        "stress": -2
+      },
       "nextEvents": []
     },
     {
       "id": "boite",
       "title": "Vous cherchez le reçu dans la boîte à chaussures",
       "description": "- argent, + stress",
-      "effects": { "argent": -7, "sante": -2 },
-      "stateEffects": { "reputation": -2, "stress": 5 },
+      "effects": {
+        "argent": -7,
+        "sante": -2
+      },
+      "stateEffects": {
+        "reputation": -2,
+        "stress": 5
+      },
       "nextEvents": []
     },
     {
       "id": "blague",
       "title": "Vous tentez une blague sur les déductions",
       "description": "+ bonheur, résultat incertain",
-      "effects": { "bonheur": 2, "argent": "risky" },
-      "stateEffects": { "traits": "humour", "stress": 1 },
+      "effects": {
+        "bonheur": 2,
+        "argent": "risky"
+      },
+      "stateEffects": {
+        "traits": "humour",
+        "stress": 1
+      },
       "nextEvents": []
     }
   ],

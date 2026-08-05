@@ -1,1 +1,59 @@
-{"id":"union_couple","slot":"engagement","relationTypes":["couple"],"title":"La question de vous engager pour de bon se pose.","description":"Vous décidez de la forme que prendra votre engagement.","category":"relationships","conditions":{},"probabilities":{"weight":1},"choices":[{"id":"total","title":"Mariage ou pacs, vous officialisez tout","description":"+ complicité, + argent (avantages fiscaux), - bonheur (pression)","effects":{"complicite":8,"argent":3,"bonheur":-2},"stateEffects":{"mariage":true},"nextEvents":["voyage_noces"]},{"id":"partiel","title":"Vous emménagez ensemble sans plus formaliser","description":"+ complicité, + bonheur","effects":{"complicite":5,"bonheur":3},"stateEffects":{"mariage":false},"nextEvents":[]},{"id":"non","title":"Vous préférez rester libres, chacun chez soi","description":"+ bonheur, - complicité","effects":{"bonheur":5,"complicite":-4},"stateEffects":{"mariage":false},"nextEvents":[]}],"nextEvents":[]}
+{
+  "id": "union_couple",
+  "slot": "engagement",
+  "relationTypes": [
+    "couple"
+  ],
+  "title": "La question de vous engager pour de bon se pose.",
+  "description": "Vous décidez de la forme que prendra votre engagement.",
+  "category": "relationships",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "total",
+      "title": "Mariage ou pacs, vous officialisez tout",
+      "description": "+ complicité, + argent (avantages fiscaux), - bonheur (pression)",
+      "effects": {
+        "complicite": 8,
+        "argent": 3,
+        "bonheur": -2
+      },
+      "stateEffects": {
+        "mariage": true
+      },
+      "nextEvents": [
+        "voyage_noces"
+      ]
+    },
+    {
+      "id": "partiel",
+      "title": "Vous emménagez ensemble sans plus formaliser",
+      "description": "+ complicité, + bonheur",
+      "effects": {
+        "complicite": 5,
+        "bonheur": 3
+      },
+      "stateEffects": {
+        "mariage": false
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "non",
+      "title": "Vous préférez rester libres, chacun chez soi",
+      "description": "+ bonheur, - complicité",
+      "effects": {
+        "bonheur": 5,
+        "complicite": -4
+      },
+      "stateEffects": {
+        "mariage": false
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

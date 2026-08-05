@@ -1,0 +1,47 @@
+{
+  "id": "orientation_stage_decouverte",
+  "slot": "orientation",
+  "title": "Un stage d'observation d'une semaine tourne à la révélation existentielle... ou au calvaire absolu.",
+  "description": "Entre le café à refaire toute la journée et la vraie passion découverte par hasard, l'expérience marque durablement.",
+  "category": "education",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "coup_de_coeur",
+      "title": "Coup de cœur inattendu pour un métier improbable",
+      "description": "+ bonheur, + intelligence (curiosité éveillée)",
+      "effects": {
+        "bonheur": 5,
+        "intelligence": 3
+      },
+      "stateEffects": {
+        "etudes": "professionnelle"
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "ennui_profond",
+      "title": "Ennui profond, la seule leçon retenue est ce qu'il ne faut surtout pas faire",
+      "description": "- bonheur, + intelligence (savoir ce qu'on ne veut pas, ça compte)",
+      "effects": {
+        "bonheur": -3,
+        "intelligence": 2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "stage_ensemble",
+      "title": "Vous convainquez l'entreprise de vous prendre tous les deux",
+      "description": "+ complicité, expérience partagée pour le meilleur ou pour le pire",
+      "effects": {
+        "complicite": 5,
+        "bonheur": 1
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

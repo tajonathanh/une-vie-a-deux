@@ -1,0 +1,40 @@
+{
+  "id": "rdm_heritage_surprise",
+  "slot": "aleatoire",
+  "title": "Un grand-oncle inconnu au bataillon vous lègue... quelque chose.",
+  "description": "Le notaire a l'air aussi surpris que vous que ce lien de parenté existe.",
+  "category": "random",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 25
+    }
+  },
+  "probabilities": {
+    "weight": 0.6
+  },
+  "choices": [
+    {
+      "id": "joli_pactole",
+      "title": "Un joli pactole tombe du ciel",
+      "description": "gain incertain mais prometteur",
+      "effects": {
+        "argent": "risky"
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "vieux_meuble_dette",
+      "title": "Un vieux meuble et une dette à régler",
+      "description": "- argent, un peu d'humour noir en prime",
+      "effects": {
+        "argent": -5,
+        "bonheur": 2
+      },
+      "weight": 1,
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

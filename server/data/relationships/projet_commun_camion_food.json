@@ -1,0 +1,53 @@
+{
+  "id": "projet_commun_camion_food",
+  "slot": "engagement",
+  "relationTypes": [
+    "friends"
+  ],
+  "title": "Après trois bières et un documentaire sur la street food, l'idée d'un camion à burgers semble soudain géniale.",
+  "description": "Le lendemain, l'idée tient toujours debout. Reste à savoir si vous y allez vraiment.",
+  "category": "relationships",
+  "tone": "drole",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "acheter_camion",
+      "title": "Vous achetez un vieux camion et le retapez vous-mêmes",
+      "description": "gain ou perte financier selon la chance, + complicité",
+      "effects": {
+        "argent": "risky",
+        "complicite": 6
+      },
+      "stateEffects": {
+        "entreprise": true
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "tester_marche",
+      "title": "Vous testez juste un marché ou deux avant de vous engager",
+      "description": "+ intelligence (prudence), petit effet financier",
+      "effects": {
+        "argent": 1,
+        "intelligence": 2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "rester_idee",
+      "title": "Ça reste une super idée... de soirée arrosée",
+      "description": "+ bonheur (souvenir de la soirée), aucun risque pris",
+      "effects": {
+        "bonheur": 3
+      },
+      "stateEffects": {
+        "traits": "humour"
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

@@ -16,38 +16,133 @@ function readJsonFiles(directory) {
   });
 }
 
+function validateChoiceList(choices, context) {
+  if (!Array.isArray(choices) || choices.length === 0) {
+    throw new Error(`Les choix doivent être une liste non vide (${context}).`);
+  }
+  for (const choice of choices) {
+    if (!choice.id || !choice.title || !choice.description || !choice.effects) {
+      throw new Error(`Choix invalide (${context}).`);
+    }
+    if (choice.conditions !== undefined && typeof choice.conditions !== 'object') {
+      throw new Error(`Le champ "conditions" d'un choix doit être un objet (${context}).`);
+    }
+  }
+}
+
+// Une étape "à perspectives" raconte deux scènes différentes (une par
+// rôle p1/p2, ensuite assignées aléatoirement aux joueurs A/B côté
+// gameStore) qui se rejoignent dans un même résultat. `title`/`description`
+// sont obligatoires pour chaque rôle (le texte diffère forcément). `choices`
+// est optionnel par rôle : s'il est omis, ce rôle utilise les `choices` de
+// la racine en repli — pratique pour un événement aléatoire où seule la
+// narration change d'un joueur à l'autre, mais où il n'y a de toute façon
+// aucun choix à faire (le hasard tranche pour tout le monde).
+function validatePerspectives(perspectives, filePath, eventId) {
+  const expectedRoles = ['p1', 'p2'];
+  const roles = Object.keys(perspectives);
+  if (roles.length !== 2 || !expectedRoles.every((role) => roles.includes(role))) {
+    throw new Error(`"perspectives" doit contenir exactement les rôles "p1" et "p2" pour "${eventId}" dans ${filePath}.`);
+  }
+  for (const role of expectedRoles) {
+    const perspective = perspectives[role];
+    if (!perspective || typeof perspective !== 'object' || Array.isArray(perspective)) {
+      throw new Error(`Perspective "${role}" invalide pour "${eventId}" dans ${filePath}.`);
+    }
+    if (!perspective.title || !perspective.description) {
+      throw new Error(`Perspective "${role}" doit avoir un "title" et une "description" pour "${eventId}" dans ${filePath}.`);
+    }
+    if (perspective.choices !== undefined) {
+      validateChoiceList(perspective.choices, `perspective "${role}" de "${eventId}"`);
+    }
+  }
+}
+
 function validateEvent(event, filePath) {
   if (!event || typeof event !== 'object' || Array.isArray(event)) {
     throw new Error(`Événement invalide dans ${filePath}.`);
   }
 
-  for (const field of ['id', 'title', 'description', 'category', 'slot', 'choices']) {
+  for (const field of ['id', 'title', 'description', 'category', 'slot']) {
     if (!event[field]) throw new Error(`Champ "${field}" manquant dans ${filePath}.`);
   }
 
-  if (!Array.isArray(event.choices) || event.choices.length === 0) {
-    throw new Error(`Les choix doivent être une liste non vide dans ${filePath}.`);
+  if (event.shared !== undefined && typeof event.shared !== 'boolean') {
+    throw new Error(`Le champ "shared" doit être booléen dans ${filePath}.`);
   }
 
-  for (const choice of event.choices) {
-    if (!choice.id || !choice.title || !choice.description || !choice.effects) {
-      throw new Error(`Choix invalide pour l'événement "${event.id}" dans ${filePath}.`);
+  const hasPerspectives = event.perspectives !== undefined;
+
+  if (!hasPerspectives) {
+    if (!event.choices) throw new Error(`Champ "choices" manquant dans ${filePath}.`);
+    validateChoiceList(event.choices, `racine de "${event.id}"`);
+    return;
+  }
+
+  if (typeof event.perspectives !== 'object' || Array.isArray(event.perspectives)) {
+    throw new Error(`Le champ "perspectives" doit être un objet dans ${filePath}.`);
+  }
+  validatePerspectives(event.perspectives, filePath, event.id);
+  if (event.choices !== undefined) validateChoiceList(event.choices, `racine de "${event.id}"`);
+
+  // Chaque rôle doit finir avec au moins un choix, soit le sien, soit celui
+  // hérité de la racine — sinon un joueur se retrouverait devant un écran
+  // de choix vide.
+  for (const role of ['p1', 'p2']) {
+    const effectiveChoices = event.perspectives[role].choices || event.choices;
+    if (!effectiveChoices || !effectiveChoices.length) {
+      throw new Error(`Perspective "${role}" n'a pas de choix, et aucun "choices" racine en repli, pour "${event.id}" dans ${filePath}.`);
     }
   }
 }
 
+function normalizeChoices(choices) {
+  return (choices || []).map((choice) => ({
+    id: choice.id,
+    t: choice.title,
+    d: choice.description,
+    effects: choice.effects,
+    stateEffects: choice.stateEffects || {},
+    conditions: choice.conditions || {},
+    nextEvents: choice.nextEvents || [],
+    // Optionnel : sert uniquement aux événements aléatoires, pour tirer au
+    // sort quelle variante se produit (les étapes normales continuent
+    // d'ignorer ce champ, les joueurs choisissant eux-mêmes leur option).
+    weight: choice.weight !== undefined ? choice.weight : 1,
+  }));
+}
+
 function normalizeEvent(event) {
-  return {
+  const hasPerspectives = !!event.perspectives;
+
+  const normalized = {
     ...event,
-    options: event.choices.map((choice) => ({
-      id: choice.id,
-      t: choice.title,
-      d: choice.description,
-      effects: choice.effects,
-      stateEffects: choice.stateEffects || {},
-      nextEvents: choice.nextEvents || [],
-    })),
+    shared: !!event.shared,
+    hasPerspectives,
+    // Repli "neutre" : utilisé tel quel pour les étapes classiques, comme
+    // base d'historique/badges/highlights même pour les étapes à
+    // perspectives, et comme pool de tirage pour les événements aléatoires
+    // (le hasard tranche une seule fois pour tout le monde, peu importe la
+    // perspective narrée à chaque joueur).
+    options: normalizeChoices(event.choices),
   };
+
+  if (hasPerspectives) {
+    normalized.perspectives = {};
+    for (const role of ['p1', 'p2']) {
+      const perspective = event.perspectives[role];
+      normalized.perspectives[role] = {
+        title: perspective.title,
+        description: perspective.description,
+        // Si ce rôle ne définit pas ses propres choix, il hérite de ceux de
+        // la racine (cas des événements aléatoires : narration différente,
+        // mais aucun choix à faire de toute façon).
+        options: normalizeChoices(perspective.choices || event.choices),
+      };
+    }
+  }
+
+  return normalized;
 }
 
 function loadEvents() {

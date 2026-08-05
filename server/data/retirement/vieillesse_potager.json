@@ -1,0 +1,46 @@
+{
+  "id": "vieillesse_potager",
+  "slot": "vieillesse",
+  "title": "Un potager, une nouvelle passion tardive, et une guerre ouverte contre les limaces du voisinage.",
+  "description": "Le rythme change. Reste à savoir vers quoi vous canalisez cette énergie retrouvée.",
+  "category": "retirement",
+  "tone": "drole",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "potager_acharne",
+      "title": "Vous vous lancez dans un potager beaucoup trop ambitieux",
+      "description": "+ santé, - argent (matériel de guerre anti-limaces)",
+      "effects": {
+        "sante": 6,
+        "argent": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "voyages_improvises",
+      "title": "Vous partez sur un coup de tête vers une destination jamais visitée",
+      "description": "+ bonheur, - argent, léger risque santé (fatigue)",
+      "effects": {
+        "bonheur": 7,
+        "argent": -5,
+        "sante": -1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "cours_du_soir",
+      "title": "Vous vous inscrivez ensemble à des cours improbables (poterie, tango...)",
+      "description": "+ complicité, + bonheur modéré",
+      "effects": {
+        "complicite": 6,
+        "bonheur": 3
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

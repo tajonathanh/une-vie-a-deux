@@ -1,0 +1,37 @@
+{
+  "id": "rdm_orage_monumental",
+  "slot": "aleatoire",
+  "title": "Un orage monumental s'invite au pire moment possible.",
+  "description": "Le ciel avait sa propre idée du planning de la journée, et elle ne correspondait pas au vôtre.",
+  "category": "random",
+  "tone": "drole",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "plan_b_bonne_humeur",
+      "title": "Vous improvisez un plan B ensemble, dans la bonne humeur",
+      "description": "+ complicité, petit accroc au moral",
+      "effects": {
+        "complicite": 5,
+        "bonheur": -1
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "chacun_dans_son_coin",
+      "title": "Chacun râle dans son coin",
+      "description": "- complicité, - santé (l'humidité n'aide pas)",
+      "effects": {
+        "complicite": -4,
+        "sante": -1
+      },
+      "weight": 1,
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

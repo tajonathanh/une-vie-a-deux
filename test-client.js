@@ -5,14 +5,12 @@ const URL = 'http://localhost:3001';
 function connect() {
   return io(URL, { transports: ['websocket'] });
 }
-
 function emitAsync(socket, event, payload) {
   return new Promise((resolve) => {
     if (payload === undefined) socket.emit(event, resolve);
     else socket.emit(event, payload, resolve);
   });
 }
-
 function waitFor(socket, event, predicate) {
   return new Promise((resolve) => {
     const handler = (state) => {
@@ -31,54 +29,96 @@ async function main() {
   await Promise.all([waitFor(a, 'connect'), waitFor(b, 'connect')]);
 
   const createRes = await emitAsync(a, 'create_game', { name: 'Alice', rel: 'couple' });
-  console.log('create_game ->', createRes);
   const code = createRes.code;
 
-  // Cet event "choosing" (stage 0) arrive dès que B rejoint : on le capture
-  // directement, on ne le réattend pas ensuite (sinon deadlock).
   const firstChoosingA = waitFor(a, 'state_update', (s) => s.phase === 'choosing');
-  const joinRes = await emitAsync(b, 'join_game', { name: 'Bob', code });
-  console.log('join_game ->', joinRes);
+  const firstChoosingB = waitFor(b, 'state_update', (s) => s.phase === 'choosing');
+  await emitAsync(b, 'join_game', { name: 'Bob', code });
   let stateA = await firstChoosingA;
+  let stateB = await firstChoosingB;
 
-  for (let i = 0; i < 6; i++) {
-    const options = stateA.stage.options;
-    const outcomeA = waitFor(a, 'state_update', (s) => s.phase === 'outcome');
-    const outcomeB = waitFor(b, 'state_update', (s) => s.phase === 'outcome');
+  let step = 0;
+  let sawPerspectiveDivergence = false;
+  let sawRandomEvent = false;
 
-    const choiceA = options[0].id;
-    const choiceB = i === 5 ? options[0].id : options[1].id; // divergent sauf dernière étape
+  while (step < 60) {
+    step += 1;
+    console.log(`-- step ${step} : phase=${stateA.phase}`);
 
-    await emitAsync(a, 'select_option', { optionId: choiceA });
-    await emitAsync(b, 'select_option', { optionId: choiceB });
+    if (stateA.phase === 'choosing') {
+      // Vérifie que A et B peuvent recevoir des scènes différentes (titre
+      // et/ou options) sur une même étape, et que chacun ne choisit que
+      // dans SA propre liste.
+      if (stateA.stage.title !== stateB.stage.title) {
+        sawPerspectiveDivergence = true;
+        console.log(`[étape ${stateA.stage.id}] A voit: "${stateA.stage.title}" | B voit: "${stateB.stage.title}"`);
+      }
 
-    const oa = await outcomeA;
-    await outcomeB;
-    console.log(`Étape ${i + 1} — stats:`, oa.stats, '| same:', oa.outcome.same, '| isLast:', oa.outcome.isLast);
+      const nextA = waitFor(a, 'state_update', (s) => s.phase !== 'choosing');
+      const nextB = waitFor(b, 'state_update', (s) => s.phase !== 'choosing');
+      const choiceA = stateA.stage.options[0].id;
+      const choiceB = stateB.stage.options[stateB.stage.options.length - 1].id;
+      const rA = await emitAsync(a, 'select_option', { optionId: choiceA });
+      const rB = await emitAsync(b, 'select_option', { optionId: choiceB });
+      if (!rA.ok || !rB.ok) throw new Error(`select_option a échoué: ${JSON.stringify({ rA, rB })}`);
+      stateA = await nextA;
+      stateB = await nextB;
+      continue;
+    }
 
-    const isLast = oa.outcome.isLast;
-    const nextEventA = waitFor(a, 'state_update', (s) => (isLast ? s.phase === 'finished' : s.phase === 'choosing'));
+    if (stateA.phase === 'processing') {
+      const nextA = waitFor(a, 'state_update', (s) => s.phase === 'outcome');
+      const nextB = waitFor(b, 'state_update', (s) => s.phase === 'outcome');
+      await emitAsync(a, 'advance_stage');
+      stateA = await nextA;
+      stateB = await nextB;
+      continue;
+    }
 
-    // Triple appel concurrent de "avancer" (double-clic + un troisième pour
-    // faire bonne mesure) : un seul doit réellement produire un effet.
-    const advanceResults = await Promise.all([
-      emitAsync(a, 'advance_stage'),
-      emitAsync(b, 'advance_stage'),
-      emitAsync(a, 'advance_stage'),
-    ]);
-    console.log('  advance_stage x3 (A,B,A) ->', advanceResults.map((r) => (r.ok ? 'ok' : r.error)));
+    if (stateA.phase === 'outcome') {
+      const isLast = stateA.outcome.isLast;
+      const nextA = waitFor(a, 'state_update', (s) => (isLast ? s.phase === 'finished' : s.phase === 'choosing' || s.phase === 'random_event'));
+      const nextB = waitFor(b, 'state_update', (s) => (isLast ? s.phase === 'finished' : s.phase === 'choosing' || s.phase === 'random_event'));
+      const results = await Promise.all([
+        emitAsync(a, 'advance_stage'),
+        emitAsync(b, 'advance_stage'),
+        emitAsync(a, 'advance_stage'), // double-clic volontaire : doit être un no-op silencieux
+      ]);
+      if (results.some((r) => r.ok === false && r.error !== 'Action impossible dans l\'état actuel de la partie.')) {
+        throw new Error(`advance_stage a échoué de façon inattendue: ${JSON.stringify(results)}`);
+      }
+      stateA = await nextA;
+      stateB = await nextB;
+      continue;
+    }
 
-    stateA = await nextEventA;
+    if (stateA.phase === 'random_event') {
+      sawRandomEvent = true;
+      if (stateA.randomEvent.title !== stateB.randomEvent.title) {
+        console.log(`[imprévu] A voit: "${stateA.randomEvent.title}" | B voit: "${stateB.randomEvent.title}"`);
+      } else {
+        console.log(`[imprévu] narration identique: "${stateA.randomEvent.title}"`);
+      }
+      const nextA = waitFor(a, 'state_update', (s) => s.phase === 'choosing' || s.phase === 'finished');
+      const nextB = waitFor(b, 'state_update', (s) => s.phase === 'choosing' || s.phase === 'finished');
+      await emitAsync(a, 'advance_stage');
+      stateA = await nextA;
+      stateB = await nextB;
+      continue;
+    }
+
+    if (stateA.phase === 'finished') break;
   }
 
   console.log('\n=== ÉTAT FINAL ===');
-  console.log('stageIndex final (doit être 6, pas plus):', stateA.stageIndex);
+  console.log('steps:', step, '| phase:', stateA.phase);
+  console.log('sawPerspectiveDivergence:', sawPerspectiveDivergence, '| sawRandomEvent:', sawRandomEvent);
   console.log('stats finales:', stateA.stats);
   console.log('ending:', stateA.ending);
-  console.log('badges:', stateA.badges);
+  console.log('badges:', (stateA.badges || []).map((x) => x.name));
 
   a.close(); b.close();
-  process.exit(0);
+  process.exit(stateA.phase === 'finished' ? 0 : 1);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

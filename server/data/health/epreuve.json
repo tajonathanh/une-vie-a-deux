@@ -1,1 +1,44 @@
-{"id":"epreuve","slot":"epreuve","title":"Une période difficile traverse votre lien.","description":"Vous devez choisir comment affronter une épreuve ensemble.","category":"health","conditions":{},"probabilities":{"weight":1},"choices":[{"id":"parler","title":"Vous en parlez ouvertement, quitte à ce que ça pique","description":"+ complicité, - bonheur court terme","effects":{"complicite":9,"bonheur":-3},"nextEvents":[]},{"id":"eviter","title":"Vous évitez le sujet, le temps arrangera les choses","description":"- complicité, - santé","effects":{"complicite":-6,"sante":-3},"nextEvents":[]},{"id":"aide","title":"Vous allez chercher de l'aide extérieure","description":"+ santé, + complicité","effects":{"sante":7,"complicite":4},"nextEvents":[]}],"nextEvents":[]}
+{
+  "id": "epreuve",
+  "slot": "epreuve",
+  "title": "Une période compliquée s'abat sur vous, sans mode d'emploi fourni.",
+  "description": "Rien de dramatique en apparence, mais tout s'accumule d'un coup et met votre lien à rude épreuve.",
+  "category": "health",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "parler",
+      "title": "Vous en parlez ouvertement, quitte à ce que ça pique",
+      "description": "+ complicité, - bonheur court terme",
+      "effects": {
+        "complicite": 9,
+        "bonheur": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "eviter",
+      "title": "Vous évitez le sujet, le temps arrangera les choses",
+      "description": "- complicité, - santé",
+      "effects": {
+        "complicite": -6,
+        "sante": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "aide",
+      "title": "Vous allez chercher de l'aide extérieure",
+      "description": "+ santé, + complicité",
+      "effects": {
+        "sante": 7,
+        "complicite": 4
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

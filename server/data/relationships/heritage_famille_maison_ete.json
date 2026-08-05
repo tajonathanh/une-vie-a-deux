@@ -1,0 +1,47 @@
+{
+  "id": "heritage_famille_maison_ete",
+  "slot": "engagement",
+  "relationTypes": [
+    "siblings"
+  ],
+  "title": "La maison de vacances familiale, pleine de souvenirs et de meubles qui grincent, doit changer de statut.",
+  "description": "Entre nostalgie et pragmatisme, il faut décider de l'avenir de ce lieu qui a vu grandir tout le monde.",
+  "category": "relationships",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "garder_ensemble",
+      "title": "Vous la gardez en copropriété, calendrier de réservation à l'appui",
+      "description": "+ complicité, - argent (entretien partagé)",
+      "effects": {
+        "complicite": 6,
+        "argent": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "louer_maison",
+      "title": "Vous la mettez en location une bonne partie de l'année",
+      "description": "+ argent, - complicité (moins de séjours improvisés)",
+      "effects": {
+        "argent": 7,
+        "complicite": -2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "vendre_maison_ete",
+      "title": "Vous la vendez, un chapitre se referme",
+      "description": "+ argent immédiat, - bonheur (nostalgie)",
+      "effects": {
+        "argent": 8,
+        "bonheur": -4
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

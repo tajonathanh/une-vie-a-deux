@@ -1,0 +1,50 @@
+{
+  "id": "querelle_heritage",
+  "slot": "grande_decision",
+  "relationTypes": [
+    "siblings"
+  ],
+  "title": "Un objet de famille sans grande valeur, mais chargé de souvenirs, devient l'enjeu d'une dispute absurde.",
+  "description": "Une horloge qui retarde depuis 1987 n'a jamais autant compté que dans cette négociation.",
+  "category": "relationships",
+  "tone": "drole",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "tirer_au_sort",
+      "title": "Vous tirez au sort, façon pile ou face, pour couper court",
+      "description": "+ complicité (bon esprit), un peu de suspense",
+      "effects": {
+        "complicite": 6,
+        "bonheur": 2
+      },
+      "stateEffects": {
+        "traits": "humour"
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "alternance_objet",
+      "title": "Vous instaurez une garde alternée de l'objet, six mois chacun",
+      "description": "+ complicité, un peu de logistique en plus",
+      "effects": {
+        "complicite": 5
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "laisser_tomber_objet",
+      "title": "Vous laissez tomber, l'un de vous cède sans discuter",
+      "description": "- complicité, tension qui couve",
+      "effects": {
+        "complicite": -5,
+        "bonheur": -1
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

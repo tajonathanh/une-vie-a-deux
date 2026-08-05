@@ -1,0 +1,61 @@
+{
+  "id": "enfants_combien",
+  "slot": "grande_decision",
+  "relationTypes": [
+    "couple"
+  ],
+  "title": "La discussion famille tombe sur un point précis : un enfant, ou toute une tribu ?",
+  "description": "Certains couples s'arrêtent à un, d'autres rêvent d'une tablée bruyante. Il faut trancher, au moins pour l'instant.",
+  "category": "relationships",
+  "conditions": {},
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "grande_tribu",
+      "title": "Vous visez une grande tribu, trois enfants ou plus",
+      "description": "+ complicité, - argent, - santé (le chaos organisé)",
+      "effects": {
+        "complicite": 7,
+        "argent": -7,
+        "sante": -4
+      },
+      "stateEffects": {
+        "enfants": 2,
+        "stress": 6
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "un_seul_suffit",
+      "title": "Un seul enfant, c'est déjà une aventure complète",
+      "description": "+ argent, + santé, léger doute qui persiste",
+      "effects": {
+        "argent": 5,
+        "sante": 3,
+        "bonheur": -1
+      },
+      "stateEffects": {
+        "enfants": 1,
+        "stress": 2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "adoption_envisagee",
+      "title": "Vous envisagez plutôt l'adoption pour agrandir la famille",
+      "description": "+ complicité, résultat incertain sur les démarches",
+      "effects": {
+        "complicite": 6,
+        "argent": "risky"
+      },
+      "stateEffects": {
+        "enfants": 1,
+        "stress": 3
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

@@ -7,6 +7,7 @@ const { Server } = require('socket.io');
 
 const { REL_LABELS } = require('./gameLogic');
 const store = require('./gameStore');
+const { getCompatibleOptions } = require('./services/eventEngine');
 
 const PORT = process.env.PORT || 3001;
 
@@ -42,8 +43,6 @@ function serializeState(game, slot) {
     rel: game.rel,
     relLabel: REL_LABELS[game.rel] || game.rel,
     phase: game.phase,
-    stageIndex: game.stageIndex,
-    totalStages: store.getTotalStages(),
     stats: game.stats,
     lifeState: game.lifeState,
     players: {
@@ -54,10 +53,20 @@ function serializeState(game, slot) {
 
   if (game.phase === 'waiting') return base;
 
+  const stageState = stage && {
+    ...stage,
+    options: getCompatibleOptions(stage.options, {
+      ...game.lifeState,
+      ...game.stats,
+      relation: game.rel,
+      historiqueChoix: game.history.flatMap((outcome) => [outcome.optionA.id, outcome.optionB.id]),
+    }),
+  };
   const publicStage = stage && {
-    id: stage.id,
-    title: stage.title,
-    options: stage.options.map((o) => ({ id: o.id, t: o.t, d: o.d })),
+    id: stageState.id,
+    title: stageState.title,
+    shared: stageState.shared,
+    options: stageState.options.map((o) => ({ id: o.id, t: o.t, d: o.d })),
   };
 
   if (game.phase === 'choosing') {
@@ -69,8 +78,20 @@ function serializeState(game, slot) {
     };
   }
 
+  if (game.phase === 'processing') {
+    return {
+      ...base,
+      stage: publicStage,
+      processingJoke: game.processingJoke,
+    };
+  }
+
   if (game.phase === 'outcome') {
     const o = game.lastOutcome;
+    // Chacun ne voit que ses propres tirages "risky" (ou ceux partagés
+    // quand les deux joueurs ont fait le même choix) : pas question de
+    // dévoiler le détail du pari de l'autre.
+    const myRiskyRolls = (o.riskyRolls || []).filter((r) => r.source === 'both' || r.source === slot);
     return {
       ...base,
       stage: publicStage,
@@ -78,7 +99,26 @@ function serializeState(game, slot) {
         same: o.same,
         myOptionText: slot === 'A' ? o.optionA.t : o.optionB.t,
         opponentOptionText: slot === 'A' ? o.optionB.t : o.optionA.t,
-        isLast: game.stageIndex === store.getTotalStages() - 1,
+        myRiskyRolls,
+        isLast: store.willEndAfterCurrentStage(game),
+      },
+    };
+  }
+
+  if (game.phase === 'random_event') {
+    // Un imprévu, indépendant des choix des joueurs : les deux voient
+    // exactement la même chose, il n'y a rien à décider, juste à en prendre
+    // connaissance avant de continuer.
+    const o = game.lastRandomEvent;
+    return {
+      ...base,
+      randomEvent: {
+        title: o.stageTitle,
+        description: o.stageDescription,
+        outcomeText: o.chosenOption.t,
+        outcomeDetail: o.chosenOption.d,
+        appliedEffects: o.appliedEffects,
+        riskyRolls: o.riskyRolls,
       },
     };
   }
@@ -88,6 +128,7 @@ function serializeState(game, slot) {
       ...base,
       ending: game.ending,
       badges: game.badges,
+      highlights: game.highlights || [],
     };
   }
 

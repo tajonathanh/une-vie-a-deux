@@ -1,0 +1,41 @@
+{
+  "id": "rdm_fou_rire_public",
+  "slot": "aleatoire",
+  "title": "Un fou rire nerveux vous prend au pire moment, en public, impossible à arrêter.",
+  "description": "Plus vous essayez de vous calmer, pire c'est.",
+  "category": "random",
+  "tone": "gênant",
+  "conditions": {
+    "age": {
+      "min": 12
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "plonger_ensemble",
+      "title": "Vous plongez ensemble dedans, tant pis pour la dignité",
+      "description": "+ complicité, + bonheur",
+      "effects": {
+        "complicite": 6,
+        "bonheur": 4
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "un_seul_craque",
+      "title": "L'un de vous craque, l'autre tente de garder son sérieux",
+      "description": "petit décalage assumé",
+      "effects": {
+        "complicite": -2,
+        "bonheur": 2
+      },
+      "weight": 1,
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}
