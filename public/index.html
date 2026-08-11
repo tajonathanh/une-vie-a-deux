@@ -14,6 +14,13 @@
 
   <!-- SCREEN: HOME -->
   <section class="screen active" id="screen-home">
+    <div class="hero-duo" aria-hidden="true">
+      <svg viewBox="0 0 200 90">
+        <path class="hero-path p-a" d="M10,45 C55,5 85,85 100,45 C115,5 145,85 190,45" />
+        <path class="hero-path p-b" d="M10,45 C55,85 85,5 100,45 C115,85 145,5 190,45" />
+        <circle class="hero-dot" cx="100" cy="45" r="5" fill="var(--violet)" />
+      </svg>
+    </div>
     <div class="eyebrow">Simulation à deux</div>
     <h1>Vivez une <em>vie commune</em>.</h1>
     <p class="sub">Toi et une autre personne, chacun sur votre écran. À chaque étape, vous choisissez sans voir le choix de l'autre — puis votre histoire s'écrit à partir des deux.</p>
@@ -65,6 +72,7 @@
     <div class="card">
       <div class="stage-age" id="stage-age">À 8 ans</div>
       <div class="stage-title" id="stage-title">—</div>
+      <div class="stage-desc" id="stage-desc"></div>
       <div class="stage-type" id="stage-type">Choix du duo</div>
       <div class="opt-list" id="opt-list"></div>
       <div id="wait-banner-slot"></div>
@@ -85,15 +93,23 @@
       <div class="ending-box" id="ending-box"></div>
       <div class="badges-row" id="badges-row"></div>
       <div class="final-stats" id="final-stats"></div>
+      <div class="score-box" id="final-score"></div>
+      <div class="confetti-layer" id="confetti-layer"></div>
     </div>
+    <p class="rank-line" id="final-rank"></p>
     <button class="btn-primary btn-download" id="btn-download">↓ Télécharger la carte à partager</button>
     <button class="btn-outline" id="btn-replay">Rejouer une nouvelle vie</button>
+    <div class="leaderboard-box">
+      <div class="eyebrow">Classement de toutes les parties</div>
+      <div class="board-list" id="final-leaderboard"></div>
+    </div>
     <p class="source-note">Chaque effet de choix est calculé par le serveur, pas par votre écran. Fiction, purement ludique.</p>
   </section>
 
 </div>
 
 <script src="/socket.io/socket.io.js"></script>
+<script src="/motion.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

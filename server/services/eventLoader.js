@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { getFragmentsForFile } = require('./eventFragments');
 
 const EVENTS_DIRECTORY = path.join(__dirname, '..', 'data');
 
@@ -96,7 +97,7 @@ function validateEvent(event, filePath) {
   }
 }
 
-function normalizeChoices(choices) {
+function normalizeChoices(choices, fragments = {}) {
   return (choices || []).map((choice) => ({
     id: choice.id,
     t: choice.title,
@@ -105,6 +106,12 @@ function normalizeChoices(choices) {
     stateEffects: choice.stateEffects || {},
     conditions: choice.conditions || {},
     nextEvents: choice.nextEvents || [],
+    // Groupe nominal court ("la franchise, cash et sans détour") utilisé
+    // pour composer une phrase de résultat commune aux deux joueurs. Pas de
+    // conjugaison à accorder : ça évite d'avoir à gérer l'accord "l'un/l'une"
+    // selon qui a choisi quoi. Optionnel : sans lui, le client retombe sur
+    // un texte générique citant les titres des options choisies.
+    outcomeFragment: choice.outcomeFragment || fragments[choice.id] || null,
     // Optionnel : sert uniquement aux événements aléatoires, pour tirer au
     // sort quelle variante se produit (les étapes normales continuent
     // d'ignorer ce champ, les joueurs choisissant eux-mêmes leur option).
@@ -112,8 +119,9 @@ function normalizeChoices(choices) {
   }));
 }
 
-function normalizeEvent(event) {
+function normalizeEvent(event, filePath) {
   const hasPerspectives = !!event.perspectives;
+  const fragments = getFragmentsForFile(filePath);
 
   const normalized = {
     ...event,
@@ -124,7 +132,7 @@ function normalizeEvent(event) {
     // perspectives, et comme pool de tirage pour les événements aléatoires
     // (le hasard tranche une seule fois pour tout le monde, peu importe la
     // perspective narrée à chaque joueur).
-    options: normalizeChoices(event.choices),
+    options: normalizeChoices(event.choices, fragments),
   };
 
   if (hasPerspectives) {
@@ -137,7 +145,7 @@ function normalizeEvent(event) {
         // Si ce rôle ne définit pas ses propres choix, il hérite de ceux de
         // la racine (cas des événements aléatoires : narration différente,
         // mais aucun choix à faire de toute façon).
-        options: normalizeChoices(perspective.choices || event.choices),
+        options: normalizeChoices(perspective.choices || event.choices, fragments),
       };
     }
   }
@@ -157,7 +165,7 @@ function loadEvents() {
       validateEvent(event, filePath);
       if (ids.has(event.id)) throw new Error(`ID d'événement dupliqué : "${event.id}".`);
       ids.add(event.id);
-      events.push(normalizeEvent(event));
+      events.push(normalizeEvent(event, filePath));
     }
   }
 

@@ -25,6 +25,8 @@ const {
   getSlotCandidates,
   selectWeightedEvent,
 } = require('./services/eventEngine');
+const { computeFinalScore } = require('./services/scoring');
+const leaderboard = require('./services/leaderboard');
 
 // Probabilité qu'un événement aléatoire s'invite entre deux étapes de la
 // timeline normale. Volontairement modeste : un imprévu de temps en temps,
@@ -358,6 +360,17 @@ function finishGame(game, ending) {
   game.ending = ending;
   game.badges = computeBadges(game.history, game.stats);
   game.highlights = computeHighlights(game.history);
+  game.score = computeFinalScore({ stats: game.stats, badges: game.badges, ending });
+  // Chaque partie terminée s'ajoute au classement global, tout de suite :
+  // pas de bouton "publier", pas de choix à faire, ça fait juste partie du
+  // bilan — cohérent avec le reste du jeu qui ne demande jamais confirmation.
+  game.rankInfo = leaderboard.addScore({
+    names: [game.players.A.name, game.players.B.name].filter(Boolean),
+    rel: game.rel,
+    score: game.score,
+    endingName: ending.name,
+    age: game.lifeState.age,
+  });
   game.phase = 'finished';
   return { game };
 }
@@ -422,6 +435,10 @@ function relLabel(rel) {
   return REL_LABELS[rel] || rel;
 }
 
+function getTopScores(n = 10) {
+  return leaderboard.getTop(n);
+}
+
 module.exports = {
   createGame,
   getGame,
@@ -437,4 +454,5 @@ module.exports = {
   selectOption,
   advanceStage,
   relLabel,
+  getTopScores,
 };

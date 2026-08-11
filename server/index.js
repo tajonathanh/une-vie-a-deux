@@ -53,20 +53,22 @@ function serializeState(game, slot) {
 
   if (game.phase === 'waiting') return base;
 
-  const stageState = stage && {
-    ...stage,
-    options: getCompatibleOptions(stage.options, {
-      ...game.lifeState,
-      ...game.stats,
-      relation: game.rel,
-      historiqueChoix: game.history.flatMap((outcome) => [outcome.optionA.id, outcome.optionB.id]),
-    }),
-  };
+  // La vue (titre, description, options) n'est plus forcément la même pour
+  // les deux joueurs : si l'étape a des perspectives, chacun reçoit SA
+  // scène — jamais celle de l'adversaire, même en lecture seule.
+  const myView = stage && store.getStageViewForSlot(game, slot);
+  const visibleOptions = myView && getCompatibleOptions(myView.options, {
+    ...game.lifeState,
+    ...game.stats,
+    relation: game.rel,
+    historiqueChoix: game.history.flatMap((outcome) => [outcome.optionA.id, outcome.optionB.id]),
+  });
   const publicStage = stage && {
-    id: stageState.id,
-    title: stageState.title,
-    shared: stageState.shared,
-    options: stageState.options.map((o) => ({ id: o.id, t: o.t, d: o.d })),
+    id: stage.id,
+    title: myView.title,
+    description: myView.description,
+    shared: stage.shared,
+    options: visibleOptions.map((o) => ({ id: o.id, t: o.t, d: o.d })),
   };
 
   if (game.phase === 'choosing') {
@@ -92,13 +94,17 @@ function serializeState(game, slot) {
     // quand les deux joueurs ont fait le même choix) : pas question de
     // dévoiler le détail du pari de l'autre.
     const myRiskyRolls = (o.riskyRolls || []).filter((r) => r.source === 'both' || r.source === slot);
+    const myOption = slot === 'A' ? o.optionA : o.optionB;
+    const opponentOption = slot === 'A' ? o.optionB : o.optionA;
     return {
       ...base,
       stage: publicStage,
       outcome: {
         same: o.same,
-        myOptionText: slot === 'A' ? o.optionA.t : o.optionB.t,
-        opponentOptionText: slot === 'A' ? o.optionB.t : o.optionA.t,
+        myOptionText: myOption.t,
+        opponentOptionText: opponentOption.t,
+        myOutcomeFragment: myOption.outcomeFragment || null,
+        opponentOutcomeFragment: opponentOption.outcomeFragment || null,
         myRiskyRolls,
         isLast: store.willEndAfterCurrentStage(game),
       },
@@ -106,17 +112,20 @@ function serializeState(game, slot) {
   }
 
   if (game.phase === 'random_event') {
-    // Un imprévu, indépendant des choix des joueurs : les deux voient
-    // exactement la même chose, il n'y a rien à décider, juste à en prendre
-    // connaissance avant de continuer.
+    // Un imprévu, indépendant des choix des joueurs : le résultat (effets,
+    // stats) est strictement identique pour les deux, il n'y a rien à
+    // décider. Seule la narration peut différer si l'événement a des
+    // perspectives (ex : chacun vit un angle différent du même imprévu).
     const o = game.lastRandomEvent;
+    const view = store.getRandomEventViewForSlot(game, slot);
     return {
       ...base,
       randomEvent: {
-        title: o.stageTitle,
-        description: o.stageDescription,
+        title: view.title,
+        description: view.description,
         outcomeText: o.chosenOption.t,
         outcomeDetail: o.chosenOption.d,
+        outcomeFragment: o.chosenOption.outcomeFragment || null,
         appliedEffects: o.appliedEffects,
         riskyRolls: o.riskyRolls,
       },
@@ -129,6 +138,9 @@ function serializeState(game, slot) {
       ending: game.ending,
       badges: game.badges,
       highlights: game.highlights || [],
+      score: game.score,
+      rankInfo: game.rankInfo, // { rank, total, percentile }
+      topScores: store.getTopScores(5),
     };
   }
 

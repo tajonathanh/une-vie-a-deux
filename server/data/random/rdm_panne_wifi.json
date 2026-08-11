@@ -5,22 +5,24 @@
   "description": "Le silence numérique est brutal, presque assourdissant.",
   "category": "random",
   "tone": "drole",
-  "conditions": {
-    "age": {
-      "min": 14
+  "conditions": { "age": { "min": 14 } },
+  "probabilities": { "weight": 1 },
+  "perspectives": {
+    "p1": {
+      "title": "Votre appel en visio coupe en pleine phrase.",
+      "description": "Et impossible de le relancer : plus une barre de réseau nulle part dans l'appartement."
+    },
+    "p2": {
+      "title": "Votre série s'arrête net, en plein cliffhanger.",
+      "description": "Vous rechargez la page trois fois avant de comprendre : c'est bien le wifi qui a lâché."
     }
-  },
-  "probabilities": {
-    "weight": 1
   },
   "choices": [
     {
       "id": "conversation_a_l_ancienne",
       "title": "Vous (re)découvrez la conversation, à l'ancienne",
       "description": "+ complicité, soirée improvisée",
-      "effects": {
-        "complicite": 5
-      },
+      "effects": { "complicite": 5 },
       "weight": 2,
       "nextEvents": []
     },
@@ -28,10 +30,7 @@
       "id": "humeur_execrable",
       "title": "Vous êtes chacun d'humeur exécrable toute la soirée",
       "description": "- complicité, - santé (nerfs à vif)",
-      "effects": {
-        "complicite": -3,
-        "sante": -1
-      },
+      "effects": { "complicite": -3, "sante": -1 },
       "weight": 1,
       "nextEvents": []
     }
