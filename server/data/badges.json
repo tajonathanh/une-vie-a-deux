@@ -1,0 +1,34 @@
+[
+  {
+    "id": "premiere_vie",
+    "icon": "🎂",
+    "name": "Premier souffle",
+    "description": "Vous avez vécu une vie à deux. Bravo, c'est déjà ça.",
+    "secret": false,
+    "conditions": {}
+  },
+  {
+    "id": "riche_pigeons",
+    "icon": "💰",
+    "name": "Riche comme un pigeon de Rothschild",
+    "description": "Plus de 100 000 euros sur le compte.",
+    "secret": false,
+    "conditions": {
+      "argent": {
+        "min": 100000
+      }
+    }
+  },
+  {
+    "id": "ami_pigeons",
+    "icon": "🕊️",
+    "name": "Le Pigeon-Whisperer",
+    "description": "Vous parliez aux pigeons. Ils vous ont répondu.",
+    "secret": true,
+    "conditions": {
+      "traits": {
+        "includes": "parle_aux_pigeons"
+      }
+    }
+  }
+]

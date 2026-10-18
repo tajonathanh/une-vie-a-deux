@@ -1,0 +1,17 @@
+[
+  {
+    "id": "autre_placeholder",
+    "menu": "autre",
+    "title": "Regarder le plafond",
+    "description": "Il y a quelques fissures intéressantes.",
+    "outcomes": [
+      {
+        "weight": 1,
+        "text": "Le plafond vous a appris la patience.",
+        "effects": {
+          "intelligence": 1
+        }
+      }
+    ]
+  }
+]

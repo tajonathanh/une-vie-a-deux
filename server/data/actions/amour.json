@@ -1,0 +1,17 @@
+[
+  {
+    "id": "amour_placeholder",
+    "menu": "amour",
+    "title": "Faire un compliment",
+    "description": "Dire un truc gentil sans rougir. Difficile.",
+    "outcomes": [
+      {
+        "weight": 1,
+        "text": "Le compliment atterrit mal, mais l'intention est notée.",
+        "effects": {
+          "duo.complicite": 2
+        }
+      }
+    ]
+  }
+]

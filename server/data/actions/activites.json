@@ -1,0 +1,17 @@
+[
+  {
+    "id": "activites_placeholder",
+    "menu": "activites",
+    "title": "Faire des trucs",
+    "description": "Une activité qui compte comme du sport si on le dit assez fort.",
+    "outcomes": [
+      {
+        "weight": 1,
+        "text": "Vous avez fait quelque chose. Les voisins n'en reviennent pas.",
+        "effects": {
+          "bonheur": 2
+        }
+      }
+    ]
+  }
+]

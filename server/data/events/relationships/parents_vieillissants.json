@@ -1,0 +1,53 @@
+{
+  "id": "parents_vieillissants",
+  "relationTypes": [
+    "siblings"
+  ],
+  "title": "Vos parents vieillissent et ont besoin de plus en plus d’aide.",
+  "description": "Vous devez organiser la responsabilité familiale.",
+  "category": "relationships",
+  "conditions": {
+    "age": {
+      "min": 30,
+      "max": 60
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "partage",
+      "title": "Vous vous répartissez la charge équitablement",
+      "description": "+ complicité, - santé",
+      "effects": {
+        "duo.complicite": 7,
+        "sante": -4
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "un_seul_2",
+      "title": "L'un de vous prend l'essentiel en charge",
+      "description": "- complicité, + argent (l’autre compense financièrement)",
+      "effects": {
+        "duo.complicite": -6,
+        "argent": 3000
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "aide_ext",
+      "title": "Vous faites appel à une aide extérieure",
+      "description": "- argent, + santé, + complicité",
+      "effects": {
+        "argent": -6000,
+        "sante": 5,
+        "duo.complicite": 3
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

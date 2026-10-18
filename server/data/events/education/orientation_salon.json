@@ -1,0 +1,51 @@
+{
+  "id": "orientation_salon",
+  "title": "Le salon de l'orientation : un stand promet \"un métier d'avenir\" avec un ballon gonflable en forme de cerveau.",
+  "description": "Entre les brochures glacées et les conseillers trop enthousiastes, il faut choisir une direction — ensemble ou pas.",
+  "category": "education",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 16,
+      "max": 19
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "meme_ecole",
+      "title": "Vous visez la même école, pour ne pas vous quitter",
+      "description": "+ complicité, - intelligence (choix par confort plutôt que vocation)",
+      "effects": {
+        "duo.complicite": 6,
+        "bonheur": 2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "voies_opposees",
+      "title": "Vous partez chacun dans une voie totalement opposée",
+      "description": "+ intelligence (vraie découverte de soi), - complicité",
+      "effects": {
+        "duo.complicite": -5,
+        "argent": 2000,
+        "intelligence": 4
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "metier_avenir",
+      "title": "Vous tombez dans le panneau du \"métier d'avenir\" garanti",
+      "description": "résultat incertain, mais quel enthousiasme",
+      "effects": {
+        "argent": "risky",
+        "bonheur": 3
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

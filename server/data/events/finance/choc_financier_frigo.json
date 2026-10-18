@@ -1,0 +1,50 @@
+{
+  "id": "choc_financier_frigo",
+  "title": "Le frigo lâche un mardi soir, en pleine préparation d'un repas pour douze personnes.",
+  "description": "Entre le frigo neuf hors de prix et la nourriture qui fond à vue d'œil, une décision financière s'impose vite.",
+  "category": "finance",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 20,
+      "max": 50
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "frigo_neuf",
+      "title": "Vous craquez pour le frigo tout équipé, écran compris",
+      "description": "- argent, + bonheur (gadgets inutiles mais ravissants)",
+      "effects": {
+        "argent": -8000,
+        "bonheur": 5
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "frigo_occasion",
+      "title": "Vous trouvez un frigo d'occasion qui fait un bruit suspect",
+      "description": "petite économie, un peu de stress sonore",
+      "effects": {
+        "argent": -2000,
+        "sante": -1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "glaciere_de_secours",
+      "title": "Vous improvisez avec une glacière et des sacs de glaçons",
+      "description": "résultat incertain sur la nourriture sauvée, complicité renforcée",
+      "effects": {
+        "argent": "risky",
+        "duo.complicite": 4
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

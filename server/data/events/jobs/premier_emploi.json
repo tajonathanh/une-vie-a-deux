@@ -1,0 +1,49 @@
+{
+  "id": "premier_emploi",
+  "title": "Le premier emploi : le CV est prêt, la lettre de motivation ment un tout petit peu.",
+  "description": "Entre stabilité rassurante, passion précaire et indépendance totale, votre vie professionnelle commence.",
+  "category": "jobs",
+  "conditions": {
+    "age": {
+      "min": 18,
+      "max": 25
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "securite",
+      "title": "Un CDI stable, même un peu ennuyeux",
+      "description": "+ argent, - bonheur",
+      "effects": {
+        "argent": 6000,
+        "bonheur": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "passion",
+      "title": "Un job précaire mais qui vous passionne",
+      "description": "+ bonheur, - argent",
+      "effects": {
+        "bonheur": 7,
+        "argent": -4000
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "independant",
+      "title": "Vous vous lancez en freelance à deux",
+      "description": "gain ou perte selon la chance",
+      "effects": {
+        "argent": "risky",
+        "duo.complicite": 3
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "adolescence_groupe_musique",
+  "title": "Vous montez un groupe de musique avec deux accords de guitare et énormément d'ambition.",
+  "description": "Le nom du groupe change chaque semaine, mais l'envie de monter sur scène, elle, ne bouge pas.",
+  "category": "childhood",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 12,
+      "max": 17
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "concert_college",
+      "title": "Vous vous produisez à la fête du collège, catastrophe assumée",
+      "description": "+ bonheur, + complicité, réputation qui vacille un peu",
+      "effects": {
+        "bonheur": 6,
+        "duo.complicite": 5
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "repetitions_seulement",
+      "title": "Vous restez dans le garage, la scène ce sera pour plus tard",
+      "description": "+ complicité tranquille, pas de risque",
+      "effects": {
+        "duo.complicite": 4
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "dissolution",
+      "title": "Le groupe se dissout après une engueulade sur le nom",
+      "description": "- complicité, une leçon sur l'ego",
+      "effects": {
+        "duo.complicite": -6,
+        "intelligence": 2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

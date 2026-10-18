@@ -1,0 +1,49 @@
+{
+  "id": "choc_financier",
+  "title": "Le premier vrai choc financier débarque, sans prévenir, un lundi.",
+  "description": "Une facture, une panne ou une mauvaise surprise bancaire met vos finances communes sous pression.",
+  "category": "finance",
+  "conditions": {
+    "age": {
+      "min": 20,
+      "max": 50
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "epargne",
+      "title": "Vous serrez la ceinture et épargnez ensemble",
+      "description": "+ argent, - bonheur",
+      "effects": {
+        "argent": 9000,
+        "bonheur": -4
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "depense",
+      "title": "Vous profitez, advienne que pourra",
+      "description": "+ bonheur, - argent",
+      "effects": {
+        "bonheur": 8,
+        "argent": -7000
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "invest",
+      "title": "Vous tentez un petit investissement risqué",
+      "description": "gain ou perte selon la chance",
+      "effects": {
+        "argent": "risky",
+        "sante": -2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

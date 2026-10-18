@@ -1,0 +1,49 @@
+{
+  "id": "bilan_capsule_temporelle",
+  "title": "Vous retrouvez une capsule temporelle enterrée il y a des décennies, remplie de promesses d'ados.",
+  "description": "Une liste de vœux jaunie ressurgit : l'heure est venue de faire le compte de ce qui s'est vraiment réalisé.",
+  "category": "retirement",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 75,
+      "max": 110
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "presque_tout_realise",
+      "title": "Vous cochez presque toute la liste, fiers comme des paons",
+      "description": "+ bonheur, + complicité",
+      "effects": {
+        "bonheur": 6,
+        "duo.complicite": 5
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "rien_realise_mais_mieux",
+      "title": "Rien ne s'est passé comme prévu, et c'est tant mieux ainsi",
+      "description": "+ intelligence (sagesse), bonheur modéré",
+      "effects": {
+        "bonheur": 3,
+        "intelligence": 3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "nouvelle_capsule",
+      "title": "Vous enterrez une nouvelle capsule pour dans vingt ans",
+      "description": "+ complicité, un brin de nostalgie anticipée",
+      "effects": {
+        "duo.complicite": 6
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

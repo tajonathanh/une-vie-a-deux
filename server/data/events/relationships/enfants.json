@@ -1,0 +1,55 @@
+{
+  "id": "enfants",
+  "relationTypes": [
+    "couple"
+  ],
+  "title": "La question d'avoir des enfants se pose sérieusement.",
+  "description": "Vous choisissez si et quand agrandir votre famille.",
+  "category": "relationships",
+  "conditions": {
+    "age": {
+      "min": 30,
+      "max": 60
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "oui",
+      "title": "Vous vous lancez",
+      "description": "+ complicité, + bonheur, - argent, - santé (fatigue)",
+      "effects": {
+        "duo.complicite": 6,
+        "bonheur": 4,
+        "argent": -6000,
+        "sante": -3,
+        "enfants": 1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "non",
+      "title": "Vous choisissez de ne pas en avoir",
+      "description": "+ argent, + liberté (bonheur), risque de jugement extérieur",
+      "effects": {
+        "argent": 6000,
+        "bonheur": 3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "pas_encore",
+      "title": "Vous repoussez la décision",
+      "description": "petit effet neutre, un peu de tension",
+      "effects": {
+        "duo.complicite": -2,
+        "bonheur": -1
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

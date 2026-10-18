@@ -1,0 +1,17 @@
+[
+  {
+    "id": "argent_placeholder",
+    "menu": "argent",
+    "title": "Compter ses sous",
+    "description": "Les compter deux fois, au cas où ils se seraient multipliés.",
+    "outcomes": [
+      {
+        "weight": 1,
+        "text": "Ils n'ont pas bougé. Mais vous vous sentez plus riche.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  }
+]

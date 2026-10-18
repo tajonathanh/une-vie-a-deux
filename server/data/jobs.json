@@ -1,0 +1,42 @@
+[
+  {
+    "id": "serveur",
+    "label": "Serveur",
+    "salaire": 1600
+  },
+  {
+    "id": "testeur_matelas",
+    "label": "Testeur de matelas professionnel",
+    "salaire": 1900
+  },
+  {
+    "id": "dresseur_pigeons",
+    "label": "Dresseur de pigeons",
+    "salaire": 1400
+  },
+  {
+    "id": "influenceur_cactus",
+    "label": "Influenceur de cactus",
+    "salaire": 2200,
+    "conditions": {
+      "apparence": {
+        "min": 40
+      }
+    }
+  },
+  {
+    "id": "comptable",
+    "label": "Comptable",
+    "salaire": 2600,
+    "conditions": {
+      "intelligence": {
+        "min": 40
+      }
+    }
+  },
+  {
+    "id": "chauffeur_vtc",
+    "label": "Chauffeur VTC",
+    "salaire": 2000
+  }
+]

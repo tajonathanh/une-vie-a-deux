@@ -1,0 +1,49 @@
+{
+  "id": "choc_financier_loterie",
+  "title": "Un ticket à gratter oublié dans une veste révèle un gain... ou une désillusion totale.",
+  "description": "Le suspense est réel : trois symboles à découvrir, et une décision à prendre avant même de savoir le montant.",
+  "category": "finance",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 20,
+      "max": 50
+    }
+  },
+  "probabilities": {
+    "weight": 0.4
+  },
+  "choices": [
+    {
+      "id": "tout_miser",
+      "title": "Vous grattez ensemble, cœur battant, sans filet",
+      "description": "gain ou perte selon la chance, mais quel frisson",
+      "effects": {
+        "argent": "risky",
+        "bonheur": 3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "grattage_prudent",
+      "title": "Un seul d'entre vous gratte, l'autre se cache les yeux",
+      "description": "petit effet, complicité renforcée par le suspense partagé",
+      "effects": {
+        "argent": "risky",
+        "duo.complicite": 3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "donner_ticket",
+      "title": "Vous offrez le ticket à quelqu'un d'autre, par superstition",
+      "description": "+ bonheur (karma), aucun gain matériel",
+      "effects": {
+        "bonheur": 4
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

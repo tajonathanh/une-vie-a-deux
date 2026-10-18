@@ -1,0 +1,17 @@
+[
+  {
+    "id": "crime_placeholder",
+    "menu": "crime",
+    "title": "Voler un nain de jardin",
+    "description": "Un petit crime, un grand risque de remords.",
+    "outcomes": [
+      {
+        "weight": 1,
+        "text": "Le nain est à vous. Il vous juge en silence.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "id": "rdm_chute_escalier",
+  "title": "Une chute idiote dans un escalier finit aux urgences, plus de peur que de mal.",
+  "description": "La marche du bas était visiblement plus traîtresse que prévu.",
+  "category": "random",
+  "tone": "gênant",
+  "conditions": {
+    "age": {
+      "min": 10
+    }
+  },
+  "probabilities": {
+    "weight": 0.7
+  },
+  "choices": [
+    {
+      "id": "en_rire_deja",
+      "title": "Vous en riez déjà, entre deux points de suture",
+      "description": "+ bonheur, l'état de santé reste incertain",
+      "effects": {
+        "bonheur": 2,
+        "sante": "risky"
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "panique_totale",
+      "title": "La panique prend le dessus",
+      "description": "- santé, mais + complicité (on se serre les coudes)",
+      "effects": {
+        "sante": -4,
+        "duo.complicite": 3
+      },
+      "weight": 1,
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

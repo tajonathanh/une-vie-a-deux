@@ -1,0 +1,31 @@
+{
+  "id": "coup_de_foudre",
+  "title": "Et si vous n'étiez pas juste amis ?",
+  "category": "relationships",
+  "target": "duo",
+  "relationTypes": [
+    "couple"
+  ],
+  "description": "Un regard un peu trop long au-dessus d'une barquette de frites, et soudain tout devient suspect.",
+  "conditions": {
+    "age": {
+      "min": 15,
+      "max": 25
+    },
+    "duo.statut": "amis_enfance"
+  },
+  "choices": [
+    {
+      "id": "se_lancer",
+      "title": "Vous vous lancez, frites comprises",
+      "description": "Le début d'une histoire (ou d'une gastro).",
+      "effects": {
+        "duo.statut": "couple",
+        "duo.complicite": 10,
+        "bonheur": 6
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": []
+}

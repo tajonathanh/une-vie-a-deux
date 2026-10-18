@@ -1,0 +1,54 @@
+{
+  "id": "tentation_tiers",
+  "relationTypes": [
+    "siblings",
+    "friends"
+  ],
+  "title": "Une nouvelle personne commence à compter énormément pour l’un de vous.",
+  "description": "Votre duo doit trouver sa place face à ce nouveau lien.",
+  "category": "relationships",
+  "tone": "gênant",
+  "conditions": {
+    "age": {
+      "min": 18,
+      "max": 50
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "inclure",
+      "title": "Vous l'intégrez pleinement dans votre duo",
+      "description": "+ bonheur, - complicité (le duo s’élargit)",
+      "effects": {
+        "bonheur": 5,
+        "duo.complicite": -4
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "ecarter",
+      "title": "Vous gardez vos distances avec cette personne",
+      "description": "+ complicité, - bonheur",
+      "effects": {
+        "duo.complicite": 5,
+        "bonheur": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "equilibre",
+      "title": "Vous trouvez un rythme qui laisse de la place à tout le monde",
+      "description": "petit effet des deux côtés",
+      "effects": {
+        "bonheur": 2,
+        "duo.complicite": 2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

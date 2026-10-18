@@ -1,0 +1,49 @@
+{
+  "id": "depart",
+  "title": "Une opportunité en or tombe... à l'autre bout du pays.",
+  "description": "Un job de rêve, une ville inconnue, et votre duo qui doit décider si l'aventure vaut le grand saut.",
+  "category": "relationships",
+  "conditions": {
+    "age": {
+      "min": 18,
+      "max": 30
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "partir",
+      "title": "Vous tentez le grand départ",
+      "description": "+ bonheur, - complicité",
+      "effects": {
+        "bonheur": 7,
+        "duo.complicite": -5
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "rester",
+      "title": "Vous restez, la stabilité d'abord",
+      "description": "+ complicité, - bonheur",
+      "effects": {
+        "duo.complicite": 6,
+        "bonheur": -2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "moitie",
+      "title": "Un compromis à mi-chemin",
+      "description": "petit effet des deux côtés",
+      "effects": {
+        "bonheur": 2,
+        "duo.complicite": 2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "adolescence",
+  "title": "L'adolescence : la porte claque, le premier vrai clash arrive.",
+  "description": "Un désaccord d'ado, disproportionné comme il se doit, teste pour la première fois la solidité du lien.",
+  "category": "childhood",
+  "conditions": {
+    "age": {
+      "min": 12,
+      "max": 17
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "conflit_ouvert",
+      "title": "Vous vous engueulez, ça sort, puis ça passe",
+      "description": "+ complicité à terme, - bonheur immédiat",
+      "effects": {
+        "duo.complicite": 6,
+        "bonheur": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "silence",
+      "title": "Vous laissez couler sans en parler",
+      "description": "- complicité, + tranquillité apparente",
+      "effects": {
+        "duo.complicite": -5,
+        "bonheur": 1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "mediation",
+      "title": "Quelqu'un d'autre vous aide à en discuter",
+      "description": "+ complicité, + santé",
+      "effects": {
+        "duo.complicite": 5,
+        "sante": 3
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

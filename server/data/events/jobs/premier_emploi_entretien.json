@@ -1,0 +1,50 @@
+{
+  "id": "premier_emploi_entretien",
+  "title": "L'entretien d'embauche part de travers : le recruteur demande \"où vous voyez-vous dans 10 ans ?\" et personne n'a de réponse.",
+  "description": "Il faut improviser un avenir professionnel crédible, si possible sans rire au mauvais moment.",
+  "category": "jobs",
+  "tone": "gênant",
+  "conditions": {
+    "age": {
+      "min": 18,
+      "max": 25
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "reponse_ambitieuse",
+      "title": "Vous inventez un plan de carrière hyper ambitieux",
+      "description": "+ argent (ça impressionne), + stress",
+      "effects": {
+        "argent": 5000,
+        "bonheur": -1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "honnete_direct",
+      "title": "Vous répondez honnêtement : \"aucune idée, on avise\"",
+      "description": "+ bonheur (soulagement), risque sur l'embauche",
+      "effects": {
+        "bonheur": 4,
+        "argent": "risky"
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "eclat_de_rire",
+      "title": "Vous partez dans un fou rire nerveux incontrôlable",
+      "description": "+ complicité, - réputation professionnelle",
+      "effects": {
+        "duo.complicite": 6,
+        "argent": -3000
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

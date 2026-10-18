@@ -1,0 +1,17 @@
+[
+  {
+    "id": "travail_placeholder",
+    "menu": "travail",
+    "title": "Faire semblant de travailler",
+    "description": "Ouvrir un tableur et hocher la tête.",
+    "outcomes": [
+      {
+        "weight": 1,
+        "text": "Votre patron vous félicite pour une réunion que vous avez à peine suivie.",
+        "effects": {
+          "argent": 50
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "id": "funerailles",
+  "title": "Les funérailles de {autre}",
+  "category": "deuil",
+  "target": "reaction",
+  "conditions": {},
+  "description": "{autre} a quitté ce monde. Le curé a oublié son prénom, mais pas le buffet.",
+  "choices": [
+    {
+      "id": "pleurer",
+      "title": "Pleurer dignement",
+      "description": "Mouchoir en tissu, regard au loin.",
+      "effects": {
+        "bonheur": -8,
+        "sante": -2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "testament",
+      "title": "Lire le testament avant la fin de la messe",
+      "description": "On ne sait jamais, il y a peut-être un chat à hériter.",
+      "effects": {
+        "argent": 5000,
+        "bonheur": -3
+      },
+      "nextEvents": []
+    }
+  ]
+}

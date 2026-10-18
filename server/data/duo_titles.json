@@ -1,0 +1,43 @@
+[
+  {
+    "conditions": {
+      "duo.complicite": {
+        "min": 80
+      }
+    },
+    "title": "Les âmes sœurs",
+    "desc": "Vous finissez les phrases l'un de l'autre, et les sandwichs aussi."
+  },
+  {
+    "conditions": {
+      "duo.rivalite": {
+        "min": 70
+      }
+    },
+    "title": "Les meilleurs ennemis",
+    "desc": "Chaque jeu de société a fini en procès-verbal."
+  },
+  {
+    "conditions": {
+      "duo.dette": {
+        "min": 5000
+      }
+    },
+    "title": "Les débiteurs éternels",
+    "desc": "Le \"je te rembourse demain\" a duré toute une vie."
+  },
+  {
+    "conditions": {
+      "duo.confiance": {
+        "min": 80
+      }
+    },
+    "title": "Les complices de toujours",
+    "desc": "Vous partagez tout, même les mots de passe Netflix."
+  },
+  {
+    "conditions": {},
+    "title": "Un duo comme un autre",
+    "desc": "Ni légende ni catastrophe. Juste deux personnes et un canapé."
+  }
+]

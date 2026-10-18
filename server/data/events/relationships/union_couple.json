@@ -1,0 +1,55 @@
+{
+  "id": "union_couple",
+  "relationTypes": [
+    "couple"
+  ],
+  "title": "La question de vous engager pour de bon se pose.",
+  "description": "Vous décidez de la forme que prendra votre engagement.",
+  "category": "relationships",
+  "conditions": {
+    "age": {
+      "min": 22,
+      "max": 40
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "total",
+      "title": "Mariage ou pacs, vous officialisez tout",
+      "description": "+ complicité, + argent (avantages fiscaux), - bonheur (pression)",
+      "effects": {
+        "duo.complicite": 8,
+        "argent": 3000,
+        "bonheur": -2
+      },
+      "nextEvents": [
+        "voyage_noces"
+      ]
+    },
+    {
+      "id": "partiel",
+      "title": "Vous emménagez ensemble sans plus formaliser",
+      "description": "+ complicité, + bonheur",
+      "effects": {
+        "duo.complicite": 5,
+        "bonheur": 3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "non",
+      "title": "Vous préférez rester libres, chacun chez soi",
+      "description": "+ bonheur, - complicité",
+      "effects": {
+        "bonheur": 5,
+        "duo.complicite": -4
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

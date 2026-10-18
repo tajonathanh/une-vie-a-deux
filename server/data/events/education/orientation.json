@@ -1,0 +1,50 @@
+{
+  "id": "orientation",
+  "title": "Le lycée : le conseiller d'orientation dégaine son fameux test de personnalité.",
+  "description": "Vingt questions douteuses plus tard, il faut choisir une voie entre sécurité, ouverture et passion pure.",
+  "category": "education",
+  "conditions": {
+    "age": {
+      "min": 16,
+      "max": 19
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "filiere_pro",
+      "title": "Une filière courte, concrète, qui rassure",
+      "description": "+ argent, - bonheur",
+      "effects": {
+        "argent": 7000,
+        "bonheur": -2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "filiere_gen",
+      "title": "Une filière générale, ouverte, incertaine",
+      "description": "équilibré, léger risque",
+      "effects": {
+        "argent": 2000,
+        "bonheur": 2,
+        "intelligence": 2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "filiere_art",
+      "title": "Une voie artistique, contre l'avis de tous",
+      "description": "+ bonheur, - argent",
+      "effects": {
+        "bonheur": 8,
+        "argent": -6000
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

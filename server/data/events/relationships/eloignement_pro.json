@@ -1,0 +1,52 @@
+{
+  "id": "eloignement_pro",
+  "relationTypes": [
+    "friends"
+  ],
+  "title": "Vos carrières respectives vous éloignent géographiquement.",
+  "description": "Vous choisissez l’effort à consacrer au maintien de votre amitié.",
+  "category": "relationships",
+  "conditions": {
+    "age": {
+      "min": 30,
+      "max": 60
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "maintenir",
+      "title": "Vous vous donnez les moyens de garder le lien (appels, visites)",
+      "description": "+ complicité, - argent (déplacements)",
+      "effects": {
+        "duo.complicite": 6,
+        "argent": -4000
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "laisser_filer",
+      "title": "Vous laissez la relation s’espacer naturellement",
+      "description": "- complicité, + santé (moins d’effort)",
+      "effects": {
+        "duo.complicite": -7,
+        "sante": 2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "redemenager",
+      "title": "L'un de vous refuse une opportunité pour rester proche",
+      "description": "- argent, + complicité",
+      "effects": {
+        "argent": -5000,
+        "duo.complicite": 6
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

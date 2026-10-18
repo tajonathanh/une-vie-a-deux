@@ -1,0 +1,27 @@
+[
+  {
+    "id": "humour",
+    "label": "Plein d'humour",
+    "description": "Rit de ses propres blagues, parfois seul."
+  },
+  {
+    "id": "allergique_lundis",
+    "label": "Allergique aux lundis",
+    "description": "Éternue dès que le réveil sonne en début de semaine."
+  },
+  {
+    "id": "parle_aux_pigeons",
+    "label": "Parle aux pigeons",
+    "description": "Les pigeons répondent, paraît-il."
+  },
+  {
+    "id": "chanceux_grattage",
+    "label": "Chanceux au grattage",
+    "description": "Gagne 2 euros une fois sur trois. Se croit millionnaire."
+  },
+  {
+    "id": "radin",
+    "label": "Radin légendaire",
+    "description": "Garde les tickets de caisse de 1998."
+  }
+]

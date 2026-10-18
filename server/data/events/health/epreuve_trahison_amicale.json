@@ -1,0 +1,53 @@
+{
+  "id": "epreuve_trahison_amicale",
+  "relationTypes": [
+    "friends"
+  ],
+  "title": "Une confidence partagée en toute confiance se retrouve, on ne sait comment, dans la bouche de tout le monde.",
+  "description": "La confiance en prend un coup. Il faut décider comment votre amitié encaisse ce genre de choses.",
+  "category": "health",
+  "tone": "gênant",
+  "conditions": {
+    "age": {
+      "min": 25,
+      "max": 60
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "clash_direct",
+      "title": "Vous mettez les choses au clair, cash, quitte à ce que ça chauffe",
+      "description": "+ complicité à terme, - bonheur immédiat",
+      "effects": {
+        "duo.complicite": 7,
+        "bonheur": -3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "pardon_rapide",
+      "title": "Vous passez l'éponge rapidement, la vie est trop courte",
+      "description": "+ bonheur, complicité qui reste un peu fragile",
+      "effects": {
+        "bonheur": 4,
+        "duo.complicite": -1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "periode_test",
+      "title": "Vous instaurez une période de test avant de revenir à la normale",
+      "description": "+ intelligence (prudence), petit effet complicité",
+      "effects": {
+        "intelligence": 2,
+        "duo.complicite": 2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "premier_emploi_open_space",
+  "title": "Premier jour dans un open space où personne ne sait où se trouvent les toilettes, ni le café.",
+  "description": "Entre le badge qui ne fonctionne pas et le nom mal orthographié sur la porte, il faut trouver ses marques.",
+  "category": "jobs",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 18,
+      "max": 25
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "s_integrer_vite",
+      "title": "Vous vous intégrez à toute vitesse, apéro d'équipe compris dès le soir même",
+      "description": "+ bonheur, + réputation, un peu de fatigue",
+      "effects": {
+        "bonheur": 5,
+        "sante": -1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "rester_discret",
+      "title": "Vous restez discret·e les premières semaines, observation avant action",
+      "description": "+ santé (moins de pression), progression plus lente",
+      "effects": {
+        "sante": 4,
+        "argent": -1000
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "poser_question_gaffe",
+      "title": "Vous posez LA question qui révèle que vous n'avez rien suivi en réunion",
+      "description": "moment gênant, résultat social incertain",
+      "effects": {
+        "bonheur": "risky"
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

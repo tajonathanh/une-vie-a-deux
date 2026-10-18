@@ -1,0 +1,50 @@
+{
+  "id": "rdm_voisin_bruyant",
+  "title": "Un nouveau voisin teste (fort) sa batterie tous les soirs.",
+  "description": "Le mur mitoyen n'a visiblement pas été conçu pour ça.",
+  "category": "random",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 18
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "discussion_calme",
+      "title": "Vous allez lui parler calmement",
+      "description": "+ santé, un peu de courage social",
+      "effects": {
+        "sante": 3
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "vengeance_operatique",
+      "title": "Vous vous vengez avec une playlist d'opéra à fond",
+      "description": "+ bonheur, + complicité, aucun regret",
+      "effects": {
+        "bonheur": 4,
+        "duo.complicite": 6
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "boules_quies",
+      "title": "Vous emménagez des boules Quiès et espérez que ça passe",
+      "description": "- santé (nuits hachées)",
+      "effects": {
+        "sante": -2
+      },
+      "weight": 1,
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

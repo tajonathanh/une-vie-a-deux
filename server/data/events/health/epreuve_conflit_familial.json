@@ -1,0 +1,52 @@
+{
+  "id": "epreuve_conflit_familial",
+  "relationTypes": [
+    "siblings"
+  ],
+  "title": "Un conflit familial plus large (belle-famille, cousins, tontons) menace de vous éclabousser tous les deux.",
+  "description": "Rester unis dans la tempête familiale, ou chacun choisir son camp : la fratrie doit se positionner.",
+  "category": "health",
+  "conditions": {
+    "age": {
+      "min": 25,
+      "max": 60
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "front_uni",
+      "title": "Vous faites front commun, coûte que coûte",
+      "description": "+ complicité, tension avec le reste de la famille",
+      "effects": {
+        "duo.complicite": 8,
+        "bonheur": -2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "rester_neutres",
+      "title": "Vous restez neutres, chacun dans son coin",
+      "description": "+ santé (moins de stress), - complicité",
+      "effects": {
+        "sante": 4,
+        "duo.complicite": -4
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "mediateurs_famille",
+      "title": "Vous jouez les médiateurs pour calmer tout le monde",
+      "description": "+ complicité, - santé (rôle épuisant)",
+      "effects": {
+        "duo.complicite": 5,
+        "sante": -2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

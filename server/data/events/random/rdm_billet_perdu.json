@@ -1,0 +1,40 @@
+{
+  "id": "rdm_billet_perdu",
+  "title": "Un billet de loterie oublié refait surface au fond d'une poche.",
+  "description": "Personne ne se souvient de l'avoir acheté, mais le voilà, chiffonné et plein de promesses.",
+  "category": "random",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 16
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "gratter_tout_de_suite",
+      "title": "Vous le grattez tout de suite, fébriles",
+      "description": "gain ou déception, mais quel suspense",
+      "effects": {
+        "argent": "risky",
+        "bonheur": 2
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "garder_precieusement",
+      "title": "Vous le gardez précieusement pour plus tard",
+      "description": "un petit espoir qui traîne dans un tiroir",
+      "effects": {
+        "bonheur": 1
+      },
+      "weight": 1,
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

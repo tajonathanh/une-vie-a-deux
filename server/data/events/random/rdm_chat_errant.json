@@ -1,0 +1,46 @@
+{
+  "id": "rdm_chat_errant",
+  "title": "Un chat errant élit domicile chez vous du jour au lendemain.",
+  "description": "Il ne demande pas la permission, et semble déjà avoir choisi son fauteuil préféré.",
+  "category": "random",
+  "tone": "drole",
+  "conditions": {},
+  "probabilities": {
+    "weight": 0.8
+  },
+  "choices": [
+    {
+      "id": "adoption_immediate",
+      "title": "Vous l'adoptez sans réfléchir",
+      "description": "+ bonheur, - argent (croquettes et vétérinaire)",
+      "effects": {
+        "bonheur": 6,
+        "argent": -2000
+      },
+      "weight": 2,
+      "nextEvents": []
+    },
+    {
+      "id": "recherche_proprietaire",
+      "title": "Vous cherchez son propriétaire avec sérieux",
+      "description": "+ complicité (enquête menée à deux)",
+      "effects": {
+        "duo.complicite": 4
+      },
+      "weight": 1,
+      "nextEvents": []
+    },
+    {
+      "id": "laisser_repartir",
+      "title": "Vous le laissez repartir, un peu tristes",
+      "description": "petit coup de blues partagé",
+      "effects": {
+        "bonheur": -2
+      },
+      "weight": 1,
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

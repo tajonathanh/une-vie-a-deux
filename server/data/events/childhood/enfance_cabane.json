@@ -1,0 +1,50 @@
+{
+  "id": "enfance_cabane",
+  "title": "Un projet de cabane dans le jardin dégénère en chantier de trois semaines.",
+  "description": "Ce qui devait être un après-midi de bricolage devient une obsession commune, planches de récup' et clous tordus compris.",
+  "category": "childhood",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 6,
+      "max": 11
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "aller_au_bout",
+      "title": "Vous allez jusqu'au bout, même quand ça penche dangereusement",
+      "description": "+ complicité, petit risque santé (chute probable)",
+      "effects": {
+        "duo.complicite": 7,
+        "sante": -2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "demander_aide_adulte",
+      "title": "Vous embauchez un adulte du quartier comme contremaître",
+      "description": "+ santé (structure plus solide), un peu moins d'aventure",
+      "effects": {
+        "sante": 4,
+        "bonheur": 1
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "abandonner_cabane",
+      "title": "Vous abandonnez à la première pluie qui traverse le toit",
+      "description": "- complicité, retour au calme",
+      "effects": {
+        "duo.complicite": -4,
+        "sante": 2
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sante_placeholder",
+    "menu": "sante",
+    "title": "Boire un grand verre d'eau",
+    "description": "Le geste santé ultime, d'après Internet.",
+    "outcomes": [
+      {
+        "weight": 1,
+        "text": "Vous vous sentez 3% plus hydraté et 100% plus fier.",
+        "effects": {
+          "sante": 2
+        }
+      }
+    ]
+  }
+]

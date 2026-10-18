@@ -1,0 +1,50 @@
+{
+  "id": "adolescence_soiree",
+  "title": "Une soirée chez quelqu'un dont les parents sont \"censés rentrer tard\".",
+  "description": "Ils rentrent tôt. Beaucoup trop tôt. Vous devez décider comment vous en sortir, à deux.",
+  "category": "childhood",
+  "tone": "gênant",
+  "conditions": {
+    "age": {
+      "min": 12,
+      "max": 17
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "fuite_par_le_jardin",
+      "title": "Fuite organisée par le jardin, sac à dos et tout",
+      "description": "+ complicité (souvenir mémorable), un peu de stress",
+      "effects": {
+        "duo.complicite": 7,
+        "bonheur": 2
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "assumer",
+      "title": "Vous assumez, tête haute, discours préparé sur place",
+      "description": "+ intelligence (débrouille), résultat social incertain",
+      "effects": {
+        "bonheur": "risky",
+        "intelligence": 3
+      },
+      "nextEvents": []
+    },
+    {
+      "id": "chacun_pour_soi",
+      "title": "Chacun invente sa propre excuse, séparément",
+      "description": "- complicité, on sauve sa peau individuellement",
+      "effects": {
+        "duo.complicite": -6,
+        "sante": 1
+      },
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "duo"
+}
