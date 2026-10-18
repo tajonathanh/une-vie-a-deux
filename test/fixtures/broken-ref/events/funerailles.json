@@ -1,0 +1,8 @@
+{
+  "id": "funerailles",
+  "title": "Funérailles",
+  "description": "{autre.mere} nous a quittés.",
+  "category": "deuil",
+  "target": "reaction",
+  "choices": [ { "id": "pleurer", "title": "Pleurer", "description": "Faire son deuil.", "effects": { "bonheur": -5 } } ]
+}

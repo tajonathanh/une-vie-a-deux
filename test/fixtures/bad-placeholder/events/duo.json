@@ -1,0 +1,21 @@
+{
+  "id": "dispute",
+  "title": "Une dispute avec {autre.chien}",
+  "description": "{moi} et {autre} se disputent.",
+  "category": "couple",
+  "target": "duo",
+  "conditions": { "duo.flags": { "has": ["en_couple"] }, "flags": { "has": ["motive"] }, "traits": { "includes": "calme" } },
+  "perspectives": {
+    "p1": { "title": "Tu cries", "description": "{moi} élève la voix." },
+    "p2": { "title": "Tu encaisses", "description": "{autre} encaisse." }
+  },
+  "choices": [
+    { "id": "excuses", "title": "S'excuser", "description": "Faire la paix.",
+      "effects": { "duo.complicite": 5, "setDuoFlags": ["en_couple"], "autre.bonheur": 2 } },
+    { "id": "hasard", "title": "Laisser faire", "description": "Voir.", "notifyOther": "funerailles",
+      "outcomes": [
+        { "weight": 1, "text": "Ça passe.", "effects": { "duo.confiance": 1 } },
+        { "weight": 1, "text": "Ça casse.", "effects": { "duo.dette": 10 }, "notifyOther": "funerailles" }
+      ] }
+  ]
+}

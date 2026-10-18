@@ -1,0 +1,10 @@
+{
+  "id": "reveil",
+  "title": "Un matin calme",
+  "description": "{moi} se réveille avec une idée en tête.",
+  "category": "quotidien",
+  "choices": [
+    { "id": "agir", "title": "Se lancer", "description": "Foncer.", "effects": { "bonheur": 5, "setFlags": ["motive"], "metier": "dev" } },
+    { "id": "dormir", "title": "Dormir", "description": "Rien faire.", "effects": { "sante": 2, "setFlags": ["malade"] } }
+  ]
+}

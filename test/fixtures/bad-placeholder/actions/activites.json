@@ -1,0 +1,5 @@
+[
+  { "id": "balade", "menu": "activites", "title": "Balade", "description": "Prendre l'air.",
+    "conditions": { "flags": { "not": ["malade"] } },
+    "outcomes": [ { "weight": 1, "text": "Belle journée.", "effects": { "bonheur": 3, "argent": -5, "compteurs": { "balades": 1 } } } ] }
+]

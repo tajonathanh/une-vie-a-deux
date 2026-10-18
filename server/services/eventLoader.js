@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { getFragmentsForFile } = require('./eventFragments');
 
+// Repli pour l'ancien code (gameLogic) ; le nouveau code passe toujours le dossier.
 const EVENTS_DIRECTORY = path.join(__dirname, '..', 'data');
 
 function readJsonFiles(directory) {
@@ -22,7 +23,7 @@ function validateChoiceList(choices, context) {
     throw new Error(`Les choix doivent être une liste non vide (${context}).`);
   }
   for (const choice of choices) {
-    if (!choice.id || !choice.title || !choice.description || !choice.effects) {
+    if (!choice.id || !choice.title || !choice.description || (!choice.effects && !choice.outcomes)) {
       throw new Error(`Choix invalide (${context}).`);
     }
     if (choice.conditions !== undefined && typeof choice.conditions !== 'object') {
@@ -64,7 +65,7 @@ function validateEvent(event, filePath) {
     throw new Error(`Événement invalide dans ${filePath}.`);
   }
 
-  for (const field of ['id', 'title', 'description', 'category', 'slot']) {
+  for (const field of ['id', 'title', 'description', 'category']) {
     if (!event[field]) throw new Error(`Champ "${field}" manquant dans ${filePath}.`);
   }
 
@@ -102,7 +103,11 @@ function normalizeChoices(choices, fragments = {}) {
     id: choice.id,
     t: choice.title,
     d: choice.description,
-    effects: choice.effects,
+    effects: choice.effects || {},
+    outcomes: choice.outcomes
+      ? choice.outcomes.map((o) => ({ weight: o.weight !== undefined ? o.weight : 1, text: o.text, effects: o.effects || {}, notifyOther: o.notifyOther || null }))
+      : null,
+    notifyOther: choice.notifyOther || null,
     stateEffects: choice.stateEffects || {},
     conditions: choice.conditions || {},
     nextEvents: choice.nextEvents || [],
@@ -126,6 +131,11 @@ function normalizeEvent(event, filePath) {
   const normalized = {
     ...event,
     shared: !!event.shared,
+    file: filePath,
+    target: event.target || 'solo',
+    conditions: event.conditions || {},
+    weight: (event.probabilities && event.probabilities.weight !== undefined) ? event.probabilities.weight : (event.weight !== undefined ? event.weight : 1),
+    repeatable: !!event.repeatable,
     hasPerspectives,
     // Repli "neutre" : utilisé tel quel pour les étapes classiques, comme
     // base d'historique/badges/highlights même pour les étapes à
@@ -153,11 +163,11 @@ function normalizeEvent(event, filePath) {
   return normalized;
 }
 
-function loadEvents() {
+function loadEvents(eventsDir = EVENTS_DIRECTORY) {
   const events = [];
   const ids = new Set();
 
-  for (const filePath of readJsonFiles(EVENTS_DIRECTORY)) {
+  for (const filePath of readJsonFiles(eventsDir)) {
     const content = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     const fileEvents = Array.isArray(content) ? content : [content];
 
