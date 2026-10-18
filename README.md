@@ -1,6 +1,6 @@
 # Une vie à deux
 
-Simulation de vie à la BitLife pour deux joueurs, en ligne, en français (Node.js, Express, Socket.io). Chacun vit sa propre vie année après année, en même temps que l'autre : événements, actions libres, événements partagés (duo), coups bas entre joueurs, prison, mort, mode fantôme, fin de partie avec titre de duo et badges. Une partie complète dure 15 à 25 minutes.
+Simulation de vie à la BitLife pour deux joueurs, en ligne, en français (Node.js, Express, Socket.io). Chacun vit sa propre vie année après année, en même temps que l'autre : événements, actions libres, événements partagés (duo), coups bas entre joueurs, prison, mort, mode fantôme, fin de partie avec titre de duo et badges. La durée visée est de 15 à 25 minutes (environ 35 à 45 tours), non chronométrée à ce jour.
 
 ## Lancer le projet
 
@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-Ouvre `http://localhost:3001` dans deux onglets ou deux navigateurs : un joueur crée la partie (couple, fratrie ou amis), l'autre la rejoint avec le code à 6 lettres. La page Collection liste tous les badges ; les badges débloqués sont gardés dans le `localStorage` de chaque appareil.
+Ouvre `http://localhost:3001` dans deux onglets ou deux navigateurs : un joueur crée la partie (couple, fratrie ou amis), l'autre la rejoint avec le code à 6 caractères. La page Collection liste tous les badges ; les badges débloqués sont gardés dans le `localStorage` de chaque appareil.
 
 ## Tester
 
@@ -47,11 +47,11 @@ En prison, le menu est remplacé par les actions du menu `prison`, et seuls les 
 - `server/services/badges.js`, `scoring.js`, `leaderboard.js` : badges, score, top 10 dans `server/runtime/leaderboard.json` (ignoré par git).
 - `public/` : client (aucune règle de jeu, il envoie des intentions).
 
-Le serveur est la seule source de vérité. Un intent invalide (mauvaise phase, id inconnu, 4e action) renvoie `{ error }` sans changer l'état. Un contenu invalide empêche le serveur de démarrer, avec un message précis.
+Le serveur seul décide. Un intent invalide (mauvaise phase, id inconnu, 4e action) renvoie `{ error }` sans changer l'état. Un contenu invalide empêche le serveur de démarrer, avec un message précis.
 
 ## Contenu (`server/data/`)
 
-Tout est du JSON, sans code à toucher. `events/` est lu récursivement (un fichier = un objet ou une liste d'objets), `actions/*.json` aussi.
+Tout est du JSON. `events/` est lu récursivement (un fichier = un objet ou une liste d'objets), `actions/*.json` aussi.
 
 | Fichier | Forme |
 |---|---|
@@ -95,7 +95,7 @@ Les `id` sont uniques par type. L'événement `funerailles` est obligatoire (jou
 ```
 
 - Obligatoires : `id`, `title`, `description`, `category` (texte libre), `choices`. Un choix a `id`, `title`, `description` et `effects` ou `outcomes`.
-- `target` : `solo` (défaut), `duo` (les deux joueurs répondent), `reaction` (atteignable seulement par `notifyOther` ou `nextEvents`). Les événements de `category: "chaos"` solo sont tirés à part : environ 10 % de chance par tour, plus avec la rivalité (50 % maximum).
+- `target` : `solo` (défaut), `duo` (les deux joueurs répondent), `reaction` (atteignable seulement par `notifyOther` ou `nextEvents`). Les événements solo de `category: "chaos"` sont tirés à part : un par tour au plus, avec 10 % de chance à rivalité 0 jusqu'à 30 % à rivalité 100.
 - `probabilities.weight` (ou `weight`) : poids du tirage, 1 par défaut. `repeatable` : peut revenir dans la même partie. `relationTypes` : limite à `couple`, `siblings` ou `friends`. `causeMort` : cause affichée si l'événement tue (sinon le titre).
 - `conditions` de l'événement et de chaque choix : l'événement n'apparaît que si au moins un choix est jouable.
 - `nextEvents` : événements à enchaîner. Un solo ou une réaction part chez le joueur au tour suivant ; pour un duo, la suite n'est retenue que si les deux joueurs l'ont listée.
