@@ -122,6 +122,7 @@ test('rejoin restores the current event', async () => {
     assert.equal(b2.state.duoEvent?.answered, prev.duoEvent?.answered);
     assert.equal(b2.state.actionsLeft, prev.actionsLeft);
     assert.equal(b2.state.me.nom, 'Bob');
+    assert.equal(b2.state.slot, 'B');
     assert.equal(b2.state.autre.connected, true);
     b2.socket.close();
     const intrus = bot();

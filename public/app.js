@@ -112,7 +112,7 @@
   };
   let activeTab = null;
   const money = (n) => new Intl.NumberFormat('fr-FR').format(n) + ' €';
-  const prettyJob = (m) => (m ? m.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) : 'Sans emploi');
+  let inflight = false; // une intention est partie, pas encore de state_update
 
   // Construit un élément ; le texte passe par textContent (noms = saisie utilisateur).
   function h(tag, cls, text, attrs) {
@@ -135,9 +135,12 @@
   // Envoie une intention ; le bouton reste désactivé jusqu'au prochain state_update.
   function send(btn, evt, payload) {
     btn.disabled = true;
+    inflight = true;
     const cb = (res) => {
       if (res && res.ok) return;
+      inflight = false;
       btn.disabled = false;
+      if (latestState && latestState.phase === 'playing') renderYear(latestState);
       toast((res && res.error) || 'Une erreur est survenue.');
     };
     if (payload === undefined) socket.emit(evt, cb); else socket.emit(evt, payload, cb);
@@ -148,6 +151,7 @@
     b.appendChild(h('span', 'bar-l', label));
     const track = h('span', 'bar-t');
     const fill = h('span', 'bar-f');
+    value = Number(value) || 0;
     fill.style.width = Math.max(0, Math.min(100, value)) + '%';
     track.appendChild(fill);
     b.appendChild(track);
@@ -163,12 +167,12 @@
     el('y-name').textContent = me.nom + (me.fantome ? ' 👻' : '');
     el('y-age').textContent = `${me.age} ans`;
     el('y-money').textContent = money(me.argent);
-    el('y-job').textContent = ' · ' + prettyJob(me.metier);
+    el('y-job').textContent = ' · ' + (me.metier || 'Sans emploi');
     el('y-prison').hidden = !(me.prison > 0);
     el('y-prison').textContent = `🔒 prison (${me.prison} an${me.prison > 1 ? 's' : ''})`;
     const stats = el('y-stats');
     stats.replaceChildren(...PERSO.map(([k, l]) => bar(l, me[k])));
-    if (prevStats) PERSO.forEach(([k], i) => { if (prevStats[k] !== me[k]) bumpStat(stats.children[i]); });
+    if (prevStats && typeof bumpStat === 'function') PERSO.forEach(([k], i) => { if (prevStats[k] !== me[k]) bumpStat(stats.children[i]); });
     prevStats = {};
     PERSO.forEach(([k]) => { prevStats[k] = me[k]; });
 
@@ -208,6 +212,8 @@
     const { me, autre } = state;
     const main = el('y-main');
     main.replaceChildren();
+
+    if (me.fantome) main.appendChild(h('p', 'ghost-banner', `👻 Tu hantes désormais la vie de ${autre.nom}`));
 
     const de = state.duoEvent;
     if (de) {
@@ -249,6 +255,8 @@
       btn.addEventListener('click', () => send(btn, 'ready', { turn: state.turn }));
     }
     main.appendChild(btn);
+    // un re-rendu (changement d'onglet) ne doit pas réactiver un bouton dont l'envoi est en cours
+    if (inflight) main.querySelectorAll('button:not(.menu-tab)').forEach((b) => { b.disabled = true; });
   }
 
   function renderMenus(state, keys) {
@@ -279,21 +287,87 @@
     return wrap;
   }
 
+  /* ---------------- Badges (localStorage + catalogue) ---------------- */
+  const BADGES_KEY = 'uvad-badges';
+  function loadBadges() {
+    try {
+      const o = JSON.parse(localStorage.getItem(BADGES_KEY));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveBadges(o) {
+    try { localStorage.setItem(BADGES_KEY, JSON.stringify(o)); } catch (e) { /* mode privé : on ignore */ }
+  }
+  let catalogPromise;
+  function getCatalog() {
+    if (!catalogPromise) {
+      catalogPromise = fetch('/api/badges').then((r) => r.json()).then((a) => (Array.isArray(a) ? a : []))
+        .catch(() => { catalogPromise = null; return []; });
+    }
+    return catalogPromise;
+  }
+
   /* ---------------- Final screen ---------------- */
+  let finalKey = null;
+  let finalFresh = new Set();
+
+  function obituaryCard(o, isMe) {
+    const c = h('div', 'obit');
+    c.appendChild(h('div', 'obit-name', `${o.nom} · ${o.age} ans${isMe ? ' (toi)' : ''}`));
+    c.appendChild(h('div', 'obit-cause', o.causeMort || ''));
+    const bits = [o.metier || 'Sans emploi', money(o.argent)];
+    if (o.casier) bits.push(`casier ${o.casier}`);
+    if (o.enfants) bits.push(`${o.enfants} enfant${o.enfants > 1 ? 's' : ''}`);
+    c.appendChild(h('div', 'obit-bits', bits.join(' · ')));
+    if (o.moment) c.appendChild(h('div', 'obit-moment', `« ${o.moment} »`));
+    return c;
+  }
+
   function renderFinal(state) {
     const end = state.ending || {};
+    const slot = state.slot;
+    const other = slot === 'A' ? 'B' : 'A';
+    const mine = (end.badges && end.badges[slot]) || [];
     el('final-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
     el('duo-title').textContent = `${state.me.nom} & ${state.autre.nom}`;
     el('duo-sub').textContent = `Une vie vécue ${state.relLabel}`;
     el('ending-box').replaceChildren(...(end.duoTitle ? [h('div', 't', end.duoTitle.title), h('div', 'p', end.duoTitle.desc)] : []));
-    el('badges-row').replaceChildren();
+    const ob = end.obituaries || {};
+    el('obits').replaceChildren(...[[slot, true], [other, false]].filter(([k]) => ob[k]).map(([k, isMe]) => obituaryCard(ob[k], isMe)));
+
+    // "Nouveau" est calculé une seule fois par fin de partie, avant d'écrire dans le stockage
+    const key = state.code + '|' + mine.join(',');
+    if (key !== finalKey) {
+      finalKey = key;
+      const stored = loadBadges();
+      const fresh = new Set(mine.filter((id) => !stored[id]));
+      const date = new Date().toISOString();
+      const duo = `${state.me.nom} & ${state.autre.nom}`;
+      fresh.forEach((id) => { stored[id] = { date, duo }; });
+      if (fresh.size) saveBadges(stored);
+      finalFresh = fresh;
+    }
+    getCatalog().then((cat) => {
+      if (latestState !== state) return;
+      const byId = new Map(cat.map((b) => [b.id, b]));
+      el('badges-row').replaceChildren(...mine.map((id) => {
+        const b = byId.get(id);
+        const p = h('div', 'badge-pill');
+        p.appendChild(h('span', null, b && !b.secret ? b.icon : '🏅'));
+        p.appendChild(h('span', null, b ? (b.secret ? 'Badge secret' : b.name) : id));
+        if (finalFresh.has(id)) p.appendChild(h('span', 'badge-new', '✨ Nouveau !'));
+        return p;
+      }));
+    });
+
     el('final-stats').replaceChildren(...[['bonheur', 'Bonheur'], ['argent', 'Argent'], ['sante', 'Santé'], ['intelligence', 'Intel.']].map(([k, l]) => {
       const f = h('div', 'fstat');
       f.append(h('div', 'v', String(state.me[k])), h('div', 'l', l));
       return f;
     }));
     el('final-score').replaceChildren(...(typeof end.score === 'number' ? [h('div', 'score-value', String(end.score)), h('div', 'score-label', 'points')] : []));
-    el('final-rank').textContent = '';
+    const ri = end.rankInfo;
+    el('final-rank').textContent = ri ? `Rang ${ri.rank} sur ${ri.total} partie${ri.total > 1 ? 's' : ''}` : '';
     el('final-leaderboard').replaceChildren(...(state.topScores || []).map((e, i) => {
       const r = h('div', 'board-row');
       r.append(h('span', 'board-rank', `#${i + 1}`), h('span', 'board-names', (e.names || []).join(' & ') || 'Anonymes'), h('span', 'board-score', String(e.score)));
@@ -311,17 +385,51 @@
     });
   });
 
-  el('btn-replay').addEventListener('click', () => {
-    clearSession();
-    location.reload();
+  el('btn-replay').addEventListener('click', (e) => send(e.currentTarget, 'replay'));
+
+  /* ---------------- Collection ---------------- */
+  function openCollection() {
+    switchScreen('screen-collection');
+    el('collection-grid').replaceChildren(h('p', 'fine', 'Chargement…'));
+    getCatalog().then(renderCollection);
+  }
+  function renderCollection(cat) {
+    const stored = loadBadges();
+    const plain = cat.filter((b) => !b.secret);
+    const secrets = cat.filter((b) => b.secret);
+    const n = (a) => a.filter((b) => stored[b.id]).length;
+    el('collection-count').textContent = `${n(plain)} / ${plain.length} débloqués · ${n(secrets)} / ${secrets.length} secrets`;
+    el('collection-grid').replaceChildren(...cat.map((b) => {
+      const got = stored[b.id];
+      const c = h('div', 'badge-card ' + (got ? 'got' : 'locked'));
+      c.appendChild(h('div', 'bc-icon', got && b.secret ? '🏅' : b.icon));
+      c.appendChild(h('div', 'bc-name', got && b.secret ? 'Secret débloqué' : b.name));
+      const txt = b.secret ? b.hint : b.description;
+      if (txt) c.appendChild(h('div', 'bc-desc', txt));
+      if (got && got.duo) c.appendChild(h('div', 'bc-duo', `${got.duo} · ${String(got.date || '').slice(0, 10)}`));
+      return c;
+    }));
+  }
+  el('btn-collection-home').addEventListener('click', openCollection);
+  el('btn-collection-final').addEventListener('click', openCollection);
+  el('btn-collection-back').addEventListener('click', () => {
+    if (latestState) renderByPhase(latestState); else switchScreen('screen-home');
   });
 
   /* ---------------- Socket wiring ---------------- */
-  socket.on('state_update', (state) => {
-    latestState = state;
+  function renderByPhase(state) {
     if (state.phase === 'waiting') { renderWaiting(state); switchScreen('screen-wait'); }
     else if (state.phase === 'playing') { renderYear(state); switchScreen('screen-year'); }
     else if (state.phase === 'finished') { renderFinal(state); switchScreen('screen-final'); }
+  }
+
+  socket.on('state_update', (state) => {
+    latestState = state;
+    inflight = false;
+    if (state.phase === 'playing') finalKey = null;
+    // la collection reste ouverte : on ne change pas d'écran
+    if (el('screen-collection').classList.contains('active')) return;
+    renderByPhase(state);
   });
 
   socket.on('connect', () => {

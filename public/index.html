@@ -50,6 +50,7 @@
 
       <button class="btn-primary" id="home-btn">Créer la partie →</button>
       <div id="home-error"></div>
+      <button class="btn-outline" id="btn-collection-home" type="button">Collection 🏅</button>
       <p class="fine">Chaque partie est identifiée par un code à 6 caractères. Ne le partage qu'avec la personne avec qui tu joues.</p>
     </div>
   </section>
@@ -95,6 +96,7 @@
       <div class="duo-title" id="duo-title">—</div>
       <div class="duo-sub" id="duo-sub">—</div>
       <div class="ending-box" id="ending-box"></div>
+      <div class="obits" id="obits"></div>
       <div class="badges-row" id="badges-row"></div>
       <div class="final-stats" id="final-stats"></div>
       <div class="score-box" id="final-score"></div>
@@ -102,12 +104,22 @@
     </div>
     <p class="rank-line" id="final-rank"></p>
     <button class="btn-primary btn-download" id="btn-download">↓ Télécharger la carte à partager</button>
-    <button class="btn-outline" id="btn-replay">Rejouer une nouvelle vie</button>
+    <button class="btn-outline" id="btn-replay">Rejouer</button>
+    <button class="btn-outline" id="btn-collection-final" type="button">Collection 🏅</button>
     <div class="leaderboard-box">
       <div class="eyebrow">Classement de toutes les parties</div>
       <div class="board-list" id="final-leaderboard"></div>
     </div>
     <p class="source-note">Chaque effet de choix est calculé par le serveur, pas par votre écran. Fiction, purement ludique.</p>
+  </section>
+
+  <!-- SCREEN: COLLECTION -->
+  <section class="screen" id="screen-collection">
+    <div class="eyebrow">Collection</div>
+    <h1>Tes badges.</h1>
+    <p class="sub" id="collection-count">…</p>
+    <div class="badge-grid" id="collection-grid"></div>
+    <button class="btn-outline" id="btn-collection-back" type="button">← Retour</button>
   </section>
 
 </div>

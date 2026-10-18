@@ -230,4 +230,19 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px;}
 .btn-age{margin-top:6px;min-height:52px;}
 .toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:448px;margin:0 auto;background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:12px;font-size:14px;z-index:10;}
 .toast[hidden]{display:none;}
-@media (max-width:480px){body{padding:16px 16px 80px;}}
+body{padding-bottom:96px;} /* le toast ne doit pas masquer Vieillir */
+@media (max-width:480px){body{padding:16px 16px 96px;}}
+.ghost-banner{background:var(--violet-soft);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-weight:600;}
+.obits{display:flex;flex-direction:column;gap:8px;position:relative;margin-bottom:14px;}
+.obit{background:rgba(255,255,255,.08);border-radius:12px;padding:12px;font-size:12.5px;overflow-wrap:anywhere;}
+.obit-name{font-weight:700;font-size:14px;}
+.obit-cause,.obit-bits{opacity:.85;margin-top:2px;}
+.obit-moment{font-style:italic;opacity:.85;margin-top:4px;}
+.badge-new{color:var(--yellow);font-weight:600;}
+.badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px;}
+.badge-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;overflow-wrap:anywhere;}
+.badge-card.locked{opacity:.55;filter:grayscale(1);}
+.bc-icon{font-size:28px;}
+.bc-name{font-weight:600;font-size:13.5px;margin-top:4px;}
+.bc-desc,.bc-duo{font-size:11.5px;color:var(--ink-soft);margin-top:4px;}
+

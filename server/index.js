@@ -77,7 +77,8 @@ function serializeState(game, slot) {
     relLabel: REL_LABELS[game.rel] || game.rel,
     phase: game.phase,
     turn: game.turn,
-    me,
+    slot,
+    me: { ...me, metier: jobsById.get(me.metier)?.label ?? null },
     autre: playing ? {
       nom: other.nom, age: other.age, vivant: other.vivant, fantome: other.fantome,
       metier: jobsById.get(other.metier)?.label ?? null, argent: other.argent, prison: other.prison,
