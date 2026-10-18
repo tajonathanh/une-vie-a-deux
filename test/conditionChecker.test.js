@@ -55,3 +55,11 @@ test('null scalar: not true, equals/oneOf/min false', () => {
 test('exists:false with other keys and null value is true', () => {
   assert.equal(areConditionsMet({ metier: { exists: false, not: 'x' } }, { metier: null }), true);
 });
+
+test('contains: string match, no match, null and number values', () => {
+  const c = { causeMort: { contains: 'rire' } };
+  assert.equal(areConditionsMet(c, { causeMort: 'Ana meurt de rire' }), true);
+  assert.equal(areConditionsMet(c, { causeMort: 'mort de vieillesse' }), false);
+  assert.equal(areConditionsMet(c, { causeMort: null }), false);
+  assert.equal(areConditionsMet(c, { causeMort: 42 }), false);
+});

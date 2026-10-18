@@ -141,3 +141,12 @@ test('hystérésis fâché', () => {
   const set = (v) => { d.complicite = v; d.confiance = v; L.updateDuoStatus(d); return d.fache; };
   assert.equal(set(14), true); assert.equal(set(20), true); assert.equal(set(26), false);
 });
+
+test('killPlayer flags a death during body swap', () => {
+  const g = mk();
+  L.killPlayer(g, 'A', 'x');
+  assert.ok(!g.players.A.flags.includes('mort_pendant_echange'));
+  g.duo.flags.push('echange_corps');
+  L.killPlayer(g, 'B', 'y');
+  assert.ok(g.players.B.flags.includes('mort_pendant_echange'));
+});

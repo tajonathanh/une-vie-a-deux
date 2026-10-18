@@ -50,6 +50,7 @@ function killPlayer(game, slot, cause) {
   p.fantome = true;
   p.causeMort = cause || null;
   p.ageMort = p.age; // les fantômes continuent de vieillir
+  if (game.duo.flags.includes('echange_corps')) addUnique(p.flags, ['mort_pendant_echange']); // le flag duo disparaît en fin de tour
   // `mort` : la nécrologie ne reprend pas cette ligne (doublon de causeMort).
   p.moments.push({ age: p.age, text: `Mort${cause ? ` : ${cause}` : ''}`, mort: true });
 }

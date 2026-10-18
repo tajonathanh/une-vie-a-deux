@@ -8,7 +8,7 @@ const PERSONAL_STATS = ['bonheur', 'sante', 'intelligence', 'apparence', 'celebr
 const DUO_STATS = ['complicite', 'confiance', 'rivalite'];
 const MENUS = ['activites', 'travail', 'amour', 'argent', 'crime', 'sante', 'autre', 'prison', 'fantome'];
 const NPC_ROLES = ['mere', 'pere', 'conjoint', 'ex', 'patron', 'ami', 'enfant'];
-const SYSTEM_FLAGS = ['echange_corps'];
+const SYSTEM_FLAGS = ['echange_corps', 'mort_pendant_echange'];
 const SYSTEM_COUNTERS = ['prison']; // tenus par le moteur (condamnation)
 const REQUIRED_EVENT_IDS = ['funerailles'];
 

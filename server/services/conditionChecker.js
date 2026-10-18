@@ -6,6 +6,7 @@ function matchesNumber(value, condition) {
   if (condition.min !== undefined && value < condition.min) return false;
   if (condition.max !== undefined && value > condition.max) return false;
   if (condition.equals !== undefined && value !== condition.equals) return false;
+  if (condition.contains !== undefined) return false; // contains : chaînes seulement
   return true;
 }
 

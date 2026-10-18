@@ -53,8 +53,7 @@
     "description": "Cent bougies, un seul souffle, zéro pompier.",
     "secret": false,
     "conditions": {
-      "vivant": true,
-      "age": {
+      "ageMort": {
         "min": 100
       }
     }
@@ -569,12 +568,12 @@
     "id": "rancunier",
     "icon": "👻",
     "name": "Rancunier d'outre-tombe",
-    "description": "Plus de 20 hantises. La mort n'a pas calmé votre rancune.",
+    "description": "Plus de 5 hantises. La mort n'a pas calmé votre rancune.",
     "hint": "Même mort, vous ne lâchez rien.",
     "secret": true,
     "conditions": {
       "compteurs.hantises": {
-        "min": 20
+        "min": 5
       }
     }
   },
@@ -646,10 +645,9 @@
     "hint": "Mourir au mauvais endroit.",
     "secret": true,
     "conditions": {
-      "vivant": false,
-      "duo.flags": {
+      "flags": {
         "has": [
-          "echange_corps"
+          "mort_pendant_echange"
         ]
       }
     }
