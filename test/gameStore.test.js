@@ -1,7 +1,13 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const os = require('os');
+const path = require('path');
 const store = require('../server/gameStore');
+const { createLeaderboard } = require('../server/services/leaderboard');
+
+// Classement jetable : les fins de partie n'écrivent jamais dans server/runtime/.
+store._setLeaderboard(createLeaderboard(path.join(os.tmpdir(), `lb-${process.pid}.json`)));
 
 // PRNG déterministe (mulberry32) pour des parties reproductibles.
 function seeded(seed) {
@@ -157,7 +163,8 @@ test('death mid-turn marks ready; both dead finishes', () => {
   store.doAction(game, 'A', 'jouer', () => 0.5);
   assert.equal(game.players.A.vivant, false);
   assert.equal(game.turn, 2); // A mort = prêt, B déjà prêt → fin de tour
-  assert.equal(game.players.A.ready, true);
+  assert.equal(game.players.A.ready, false); // fantôme : une action au tour 2
+  assert.equal(game.players.A.actionsLeft, 1);
   assert.equal(game.players.A.queue.length, 0);
   game.players.B.age = 109;
   game.players.A.age = 109;

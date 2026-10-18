@@ -3,7 +3,7 @@
 const { customAlphabet } = require('nanoid');
 const {
   REL_LABELS, BODY_STATS, otherSlot, createDuo, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer,
-  updateDuoStatus,
+  updateDuoStatus, rollValue,
 } = require('./gameLogic');
 const { loadContent } = require('./services/contentLoader');
 const { areConditionsMet } = require('./services/conditionChecker');
@@ -11,6 +11,9 @@ const { drawEvents } = require('./services/eventEngine');
 const { createPlayer, renderText, canRender } = require('./services/npcs');
 const { findAvailableAction } = require('./services/actions');
 const { yearStep, deathProbability, pickDeathCause } = require('./services/death');
+const { evaluateBadges } = require('./services/badges');
+const { computeFinalScore } = require('./services/scoring');
+const leaderboards = require('./services/leaderboard');
 
 const ACTIONS_PER_TURN = 3;
 const MAX_AGE = 110;
@@ -25,12 +28,14 @@ const games = new Map(); // code -> game
 let content = null;
 const getContent = () => content || (content = loadContent());
 function _setContent(c) { content = c; } // tests uniquement ; null = recharger le vrai contenu
+let leaderboard = leaderboards.default;
+function _setLeaderboard(lb) { leaderboard = lb; } // tests uniquement : jamais d'écriture dans server/runtime/
 
 function newPlayer(nom, random) {
   return {
     ...createPlayer(nom, getContent(), random),
     connected: true,
-    queue: [], deferred: [], seen: [], actionsLeft: 0, ready: false, results: [],
+    queue: [], deferred: [], seen: [], actionsLeft: 0, ready: false, results: [], enterre: false,
   };
 }
 
@@ -72,6 +77,7 @@ function createGame(rel, nom, random = Math.random) {
     duoEvent: null, // { eventId, perspectiveMap, answers: { A, B } }
     nextDuoEventId: null,
     seenDuo: [], // événements duo déjà joués dans cette partie
+    ending: null, // rempli par finishGame
     players: { A: newPlayer(nom, random), B: null },
     sockets: { A: null, B: null }, // socket.id courant par slot
     createdAt: Date.now(),
@@ -108,11 +114,16 @@ function markDisconnected(game, slot) {
   }
 }
 
-// Un mort n'a plus rien à jouer ce tour-ci (les actions de fantôme arrivent plus tard).
-function clearTurn(player) {
-  player.queue = [];
-  player.actionsLeft = 0;
-  player.ready = true;
+// Mort fraîche : plus rien à jouer ce tour-ci ; le survivant aura les funérailles
+// en tête de son prochain tour (une seule fois par mort).
+function buryDead(game) {
+  for (const slot of SLOTS) {
+    const p = game.players[slot];
+    if (p.vivant || p.enterre) continue;
+    Object.assign(p, { queue: [], actionsLeft: 0, ready: true, enterre: true });
+    const other = game.players[otherSlot(slot)];
+    if (other.vivant) other.deferred.unshift({ eventId: 'funerailles', from: slot });
+  }
 }
 
 function startTurn(game, random = Math.random) {
@@ -120,7 +131,8 @@ function startTurn(game, random = Math.random) {
   for (const slot of SLOTS) {
     const p = game.players[slot];
     p.results = [];
-    if (!p.vivant) { clearTurn(p); p.deferred = []; continue; }
+    // Fantôme : une seule action, aucun événement.
+    if (!p.vivant) { Object.assign(p, { queue: [], deferred: [], actionsLeft: 1, ready: false }); continue; }
     const deferred = p.deferred.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
     const r = random();
     const count = r < 0.3 ? 0 : r < 0.8 ? 1 : 2;
@@ -149,7 +161,7 @@ function drawDuoEvent(game, random) {
   game.nextDuoEventId = null;
   if (!SLOTS.every((s) => game.players[s].vivant)) return;
   const roll = random();
-  let event = forced && isDuoCandidate(forced, game) ? forced : null;
+  let event = forced && isDuoCandidate(forced, game) && (forced.repeatable || !game.seenDuo.includes(forced.id)) ? forced : null;
   if (!event && roll < 0.3) [event] = drawEvents(events.filter((e) => isDuoCandidate(e, game)), 1, game.seenDuo, random);
   if (!event) return;
   let map = assignPerspectiveMap(event, random);
@@ -195,8 +207,9 @@ function play(game, slot, res, title, cause, random) {
   if (res.notifyOther) queueReaction(game, slot, res.notifyOther);
 }
 
-// Les deux ont répondu : chacun subit ses effets perso ; les effets duo.* des deux
-// choix sont moyennés et appliqués une seule fois.
+// Les vivants ont répondu : chacun subit ses effets perso ; les effets duo.* des deux
+// choix sont moyennés et appliqués une seule fois. Si l'un est mort, seul le survivant
+// compte (rien pour le mort, duo.* non moyennés, ni bonus ni malus).
 function resolveDuoEvent(game, random) {
   const { eventsById } = getContent();
   const { eventId, perspectiveMap: map, answers } = game.duoEvent;
@@ -207,11 +220,14 @@ function resolveDuoEvent(game, random) {
   const sums = {};
   const shared = {};
   const choices = {};
-  for (const slot of SLOTS) {
+  const slots = SLOTS.filter((s) => game.players[s].vivant);
+  const solo = slots.length === 1;
+  for (const slot of slots) {
     const choice = viewOf(event, map, slot).options.find((o) => o.id === answers[slot]);
     const res = resolveChoice(choice, random);
     const own = {};
-    for (const [k, v] of Object.entries(res.effects || {})) {
+    for (const [k, raw] of Object.entries(res.effects || {})) {
+      const v = k.startsWith('duo.') ? rollValue(k, raw, random) : raw;
       if (!k.startsWith('duo.')) own[k] = v;
       // duo.dette est stockée du point de vue de A : on retourne celle de B.
       else if (typeof v === 'number') sums[k] = (sums[k] || 0) + (k === 'duo.dette' && slot === 'B' ? -v : v);
@@ -220,31 +236,33 @@ function resolveDuoEvent(game, random) {
     choices[slot] = choice;
     play(game, slot, { ...res, effects: own }, choice.t, cause, random);
   }
-  for (const [k, v] of Object.entries(sums)) shared[k] = Math.round(v / 2);
-  if (!map) shared['duo.complicite'] = (shared['duo.complicite'] || 0) + (answers.A === answers.B ? 5 : -3);
+  for (const [k, v] of Object.entries(sums)) shared[k] = solo ? v : Math.round(v / 2);
+  if (!map && !solo) shared['duo.complicite'] = (shared['duo.complicite'] || 0) + (answers.A === answers.B ? 5 : -3);
   applyEffects(game, 'A', shared, getContent(), { cause }, random);
-  const common = choices.A.nextEvents.filter((id) => choices.B.nextEvents.includes(id));
-  for (const slot of SLOTS) routeNext(game, slot, choices[slot].nextEvents, common);
+  const common = solo ? [] : choices.A.nextEvents.filter((id) => choices.B.nextEvents.includes(id));
+  for (const slot of slots) routeNext(game, slot, choices[slot].nextEvents, common);
 }
 
-// Après des effets : on retire les événements devenus injouables, un mort est prêt
-// d'office ; deux morts = fin ; tous prêts = fin de tour.
+// Après des effets : le duo se résout dès que tous les vivants ont répondu, on retire
+// les événements devenus injouables, un mort frais est prêt d'office ; deux morts = fin ;
+// tous prêts = fin de tour.
 function settle(game, random) {
   const { eventsById } = getContent();
+  const alive = (s) => game.players[s].vivant;
+  const d = game.duoEvent;
+  if (d) {
+    const duoEv = eventsById.get(d.eventId);
+    // Devenu injouable pour un vivant qui n'a pas répondu : abandonné (sinon blocage).
+    if (SLOTS.some((s) => d.answers[s] === null && alive(s) && !isEligible(duoEv, game, s, viewOf(duoEv, d.perspectiveMap, s)))) {
+      game.duoEvent = null;
+    } else if (SLOTS.some(alive) && SLOTS.every((s) => d.answers[s] !== null || !alive(s))) resolveDuoEvent(game, random);
+  }
   for (const slot of SLOTS) {
     const p = game.players[slot];
-    if (!p.vivant) { clearTurn(p); continue; }
-    p.queue = p.queue.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
+    if (p.vivant) p.queue = p.queue.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
   }
-  // Duo devenu injouable pour qui n'a pas encore répondu : abandonné (sinon blocage).
-  // shortcut: un mort annule aussi le duo ; Task 11 le résoudra avec une seule réponse.
-  const d = game.duoEvent;
-  const duoEv = d && eventsById.get(d.eventId);
-  if (d && SLOTS.some((s) => d.answers[s] === null
-    && (!game.players[s].vivant || !isEligible(duoEv, game, s, viewOf(duoEv, d.perspectiveMap, s))))) {
-    game.duoEvent = null;
-  }
-  if (SLOTS.every((s) => !game.players[s].vivant)) return finishGame(game);
+  buryDead(game);
+  if (!SLOTS.some(alive)) return finishGame(game, random);
   if (SLOTS.every((s) => game.players[s].ready)) endTurn(game, random);
 }
 
@@ -276,7 +294,6 @@ function answerDuoEvent(game, slot, choiceId, random = Math.random) {
   if (!choice || !areConditionsMet(choice.conditions, buildContext(game, slot))) return { error: 'option_invalide' };
 
   d.answers[slot] = choiceId;
-  if (SLOTS.every((s) => d.answers[s] !== null)) resolveDuoEvent(game, random);
   settle(game, random);
   return { ok: true };
 }
@@ -291,6 +308,7 @@ function doAction(game, slot, actionId, random = Math.random) {
 
   p.actionsLeft -= 1;
   play(game, slot, resolveChoice(action, random), action.title, action.causeMort || action.title, random);
+  if (!p.vivant) p.ready = true; // fantôme : une action puis prêt d'office
   settle(game, random);
   return { ok: true };
 }
@@ -341,13 +359,57 @@ function endTurn(game, random = Math.random) {
   if (game.players.A.age >= MAX_AGE) {
     for (const slot of SLOTS) killPlayer(game, slot, `a atteint ${MAX_AGE} ans`);
   }
-  if (SLOTS.every((s) => !game.players[s].vivant)) return finishGame(game);
+  buryDead(game);
+  if (SLOTS.every((s) => !game.players[s].vivant)) return finishGame(game, random);
   startTurn(game, random);
 }
 
-// Fin de partie minimale ; la vraie conclusion (titres, badges...) viendra s'y greffer.
-function finishGame(game) {
+const momentText = (m) => (typeof m === 'string' ? m : m.text);
+
+function obituary(p, content, random) {
+  const m = p.moments.length ? p.moments[Math.floor(random() * p.moments.length)] : null;
+  return {
+    nom: p.nom, age: p.age, causeMort: p.causeMort, metier: content.jobsById.get(p.metier)?.label ?? null,
+    argent: p.argent, casier: p.casier, enfants: p.enfants, moment: m && momentText(m),
+  };
+}
+
+// Fin de partie : nécrologies, titre du duo, badges, score et classement. Idempotente
+// (un seul ajout au classement).
+function finishGame(game, random = Math.random) {
   game.phase = 'finished';
+  if (game.ending) return;
+  const content = getContent();
+  const { A, B } = game.players;
+  const badges = {};
+  const obituaries = {};
+  for (const slot of SLOTS) {
+    const p = game.players[slot];
+    badges[slot] = evaluateBadges(content.badges, { ...buildContext(game, slot), causeMort: p.causeMort });
+    obituaries[slot] = obituary(p, content, random);
+  }
+  const titleCtx = { duo: game.duo, age: Math.max(A.age, B.age) };
+  const t = content.duoTitles.find((d) => areConditionsMet(d.conditions, titleCtx)) || content.duoTitles.at(-1);
+  const score = computeFinalScore({ players: [A, B], duo: game.duo, badgeCount: badges.A.length + badges.B.length });
+  let rankInfo = null;
+  try {
+    rankInfo = leaderboard.addScore({ names: [A.nom, B.nom], rel: game.rel, score, date: new Date().toISOString() });
+  } catch (err) {
+    console.error('[leaderboard] ajout impossible :', err.message);
+  }
+  game.ending = { obituaries, duoTitle: t ? { title: t.title, desc: t.desc } : null, badges, score, rankInfo };
+}
+
+// Rejouer : mêmes noms, mêmes sockets, nouvelle vie pour les deux.
+function replay(game, random = Math.random) {
+  if (game.phase !== 'finished') return { error: 'phase_invalide' };
+  for (const slot of SLOTS) {
+    const { nom, connected } = game.players[slot];
+    game.players[slot] = { ...newPlayer(nom, random), connected };
+  }
+  Object.assign(game, { phase: 'playing', turn: 1, duo: createDuo(game.rel), duoEvent: null, nextDuoEventId: null, seenDuo: [], ending: null });
+  startTurn(game, random);
+  return { ok: true };
 }
 
 function relLabel(rel) {
@@ -368,6 +430,8 @@ module.exports = {
   setReady,
   endTurn,
   finishGame,
+  replay,
   relLabel,
   _setContent,
+  _setLeaderboard,
 };

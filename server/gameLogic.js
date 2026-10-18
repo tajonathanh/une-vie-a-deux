@@ -8,6 +8,9 @@ const REL_LABELS = { couple: 'en couple', siblings: 'frère et sœur', friends: 
 const otherSlot = (slot) => (slot === 'A' ? 'B' : 'A');
 const clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
 const risky = (random) => Math.floor(random() * 31) - 12;
+// Valeur 'risky' tirée au sort ; en euros (×1000) pour l'argent et la dette.
+const MONEY_KEYS = ['argent', 'autre.argent', 'duo.dette'];
+const rollValue = (key, v, random) => (v === 'risky' ? risky(random) * (MONEY_KEYS.includes(key) ? 1000 : 1) : v);
 const BODY_STATS = ['bonheur', 'sante', 'intelligence', 'apparence'];
 
 function createDuo(rel) {
@@ -60,12 +63,11 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
   const me = game.players[slot];
   const other = game.players[otherSlot(slot)];
   const deltas = {};
-  const val = (v, mult = 1) => (v === 'risky' ? risky(random) * mult : v);
 
   const setMoney = (p, v) => { p.argent = Math.round(p.argent + v); p.argentMax = Math.max(p.argentMax, p.argent); };
   const stat = (obj, key, v, name) => {
     const before = obj[key];
-    obj[key] = clamp(before + val(v));
+    obj[key] = clamp(before + rollValue(name, v, random));
     deltas[name] = obj[key] - before;
   };
 
@@ -74,9 +76,9 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
     else if (key.startsWith('duo.') && DUO_STATS.includes(key.slice(4))) stat(game.duo, key.slice(4), raw, key);
     // Un mort (fantôme) ne reçoit plus de changements venant de l'autre joueur.
     else if (key.startsWith('autre.') && key !== 'autre.argent') { if (other.vivant) stat(other, key.slice(6), raw, key); }
-    else if (key === 'argent') { const v = val(raw, 1000); setMoney(me, v); deltas[key] = v; }
-    else if (key === 'autre.argent') { if (other.vivant) { const v = val(raw, 1000); setMoney(other, v); deltas[key] = v; } }
-    else if (key === 'duo.dette') { const v = Math.round(val(raw)); game.duo.dette += slot === 'A' ? v : -v; deltas[key] = v; }
+    else if (key === 'argent') { const v = rollValue(key, raw, random); setMoney(me, v); deltas[key] = v; }
+    else if (key === 'autre.argent') { if (other.vivant) { const v = rollValue(key, raw, random); setMoney(other, v); deltas[key] = v; } }
+    else if (key === 'duo.dette') { const v = Math.round(rollValue(key, raw, random)); game.duo.dette += slot === 'A' ? v : -v; deltas[key] = v; }
     else if (key === 'duo.statut') game.duo.statut = raw;
     else if (key === 'setFlags') addUnique(me.flags, raw);
     else if (key === 'setDuoFlags') addUnique(game.duo.flags, raw);
@@ -98,6 +100,6 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
 }
 
 module.exports = {
-  REL_LABELS, otherSlot, createDuo, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer, updateDuoStatus, BODY_STATS,
+  REL_LABELS, otherSlot, createDuo, rollValue, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer, updateDuoStatus, BODY_STATS,
   PERSONAL_STATS, DUO_STATS, MENUS, NPC_ROLES, SYSTEM_FLAGS, REQUIRED_EVENT_IDS,
 };
