@@ -147,7 +147,8 @@ test('game finishes when both dead, ending has both obituaries and a duo title',
   assert.equal(e.obituaries.A.metier, 'Clown');
   assert.equal(e.obituaries.A.age, 60);
   assert.equal(e.obituaries.A.causeMort, 'sauter');
-  assert.equal(typeof e.obituaries.A.moment, 'string');
+  assert.equal(e.obituaries.A.moment, 'A gagné au loto'); // jamais la ligne « Mort : … »
+  assert.equal(e.obituaries.B.moment, null);
   assert.equal(e.obituaries.B.nom, 'Bob');
   assert.equal(e.obituaries.B.metier, null);
   for (const k of ['argent', 'casier', 'enfants']) assert.equal(typeof e.obituaries.B[k], 'number');
@@ -158,6 +159,20 @@ test('game finishes when both dead, ending has both obituaries and a duo title',
   store.finishGame(game, mid); // idempotent : pas de 2e entrée au classement
   assert.equal(game.ending, e);
   assert.equal(e.rankInfo.total, 1);
+});
+
+test('obituary age is the age at death', () => {
+  const game = newGame(mid);
+  store.doAction(game, 'A', 'sauter', mid);
+  store.setReady(game, 'B', 1, mid);
+  assert.equal(game.turn, 2);
+  assert.ok(game.players.A.age > 20); // le fantôme a vieilli
+  store.answerEvent(game, 'B', 'funerailles', 'pleurer', mid);
+  store.doAction(game, 'B', 'sauter', mid);
+  const { A, B } = game.ending.obituaries;
+  assert.equal(A.age, 20);
+  assert.equal(B.age, game.players.B.age);
+  assert.notEqual(A.age, B.age);
 });
 
 test('replay resets ages and keeps names', () => {

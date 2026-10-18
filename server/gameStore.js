@@ -367,9 +367,10 @@ function endTurn(game, random = Math.random) {
 const momentText = (m) => (typeof m === 'string' ? m : m.text);
 
 function obituary(p, content, random) {
-  const m = p.moments.length ? p.moments[Math.floor(random() * p.moments.length)] : null;
+  const moments = p.moments.filter((m) => !m.mort);
+  const m = moments.length ? moments[Math.floor(random() * moments.length)] : null;
   return {
-    nom: p.nom, age: p.age, causeMort: p.causeMort, metier: content.jobsById.get(p.metier)?.label ?? null,
+    nom: p.nom, age: p.ageMort ?? p.age, causeMort: p.causeMort, metier: content.jobsById.get(p.metier)?.label ?? null,
     argent: p.argent, casier: p.casier, enfants: p.enfants, moment: m && momentText(m),
   };
 }

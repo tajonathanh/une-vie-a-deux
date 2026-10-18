@@ -27,7 +27,7 @@ function createPlayer(nom, content, random = Math.random) {
     nom, age: 0, vivant: true, fantome: false,
     bonheur: birthStat(random), sante: birthStat(random), intelligence: birthStat(random), apparence: birthStat(random),
     celebrite: 0, argent: 0, argentMax: 0, etudes: 'aucune', metier: null, salaire: 0, casier: 0, prison: 0, enfants: 0,
-    traits: [pick(content.traits, random).id], flags: [], compteurs: {}, pnj: {}, causeMort: null, moments: [],
+    traits: [pick(content.traits, random).id], flags: [], compteurs: {}, pnj: {}, causeMort: null, ageMort: null, moments: [],
   };
   addNpc(player, 'mere', content, random);
   addNpc(player, 'pere', content, random);

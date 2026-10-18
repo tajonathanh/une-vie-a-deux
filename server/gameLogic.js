@@ -49,7 +49,9 @@ function killPlayer(game, slot, cause) {
   p.vivant = false;
   p.fantome = true;
   p.causeMort = cause || null;
-  p.moments.push({ age: p.age, text: `Mort${cause ? ` : ${cause}` : ''}` });
+  p.ageMort = p.age; // les fantômes continuent de vieillir
+  // `mort` : la nécrologie ne reprend pas cette ligne (doublon de causeMort).
+  p.moments.push({ age: p.age, text: `Mort${cause ? ` : ${cause}` : ''}`, mort: true });
 }
 
 function updateDuoStatus(duo) {
