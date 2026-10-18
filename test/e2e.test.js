@@ -95,16 +95,31 @@ test('full life ends', { timeout: 60000 }, async () => {
   }
 });
 
+// Prochain state_update reçu par ce bot (ou échec après 2 s).
+const nextState = (b) => new Promise((resolve, reject) => {
+  const t = setTimeout(() => reject(new Error('aucun state_update reçu')), 2000);
+  b.socket.once('state_update', (s) => { clearTimeout(t); resolve(s); });
+});
+
 test('rejoin restores the current event', async () => {
   const { a, b, code } = await pair();
   try {
-    await tick();
+    // On joue (A normalement, B sans toucher à ses événements) jusqu'à ce que B en ait un en attente.
+    const pending = (s) => s.currentEvent || (s.duoEvent && !s.duoEvent.answered);
+    for (let i = 0; i < 2000 && !pending(b.state) && b.state.phase === 'playing'; i += 1) {
+      const moved = (await step(a)) | (await step(b));
+      if (!moved) await tick();
+    }
     const prev = b.state;
+    assert.ok(pending(prev), 'B doit avoir un événement en attente');
     b.socket.close();
     const b2 = bot();
     const res = await b2.emit('rejoin', { code, slot: 'B', name: 'Bob' });
     assert.equal(res.ok, true);
+    assert.equal(b2.state.turn, prev.turn);
     assert.equal(b2.state.currentEvent?.id, prev.currentEvent?.id);
+    assert.equal(b2.state.duoEvent?.id, prev.duoEvent?.id);
+    assert.equal(b2.state.duoEvent?.answered, prev.duoEvent?.answered);
     assert.equal(b2.state.actionsLeft, prev.actionsLeft);
     assert.equal(b2.state.me.nom, 'Bob');
     assert.equal(b2.state.autre.connected, true);
@@ -115,6 +130,44 @@ test('rejoin restores the current event', async () => {
     assert.equal(wrong.ok, false);
   } finally {
     a.socket.close();
+  }
+});
+
+test('late disconnect of the old socket does not kick the rejoined one', async () => {
+  const { a, b, code } = await pair();
+  const b2 = bot();
+  try {
+    assert.equal((await b2.emit('rejoin', { code, slot: 'B', name: 'Bob' })).ok, true);
+    b.socket.close(); // l'ancien socket se déconnecte APRÈS la reprise
+    await new Promise((r) => setTimeout(r, 100));
+    const update = nextState(b2);
+    await a.emit('ready', { turn: -1 }); // tour périmé : no-op, mais diffuse l'état
+    assert.equal((await update).me.connected, true);
+    assert.equal(a.state.autre.connected, true);
+  } finally {
+    a.socket.close();
+    b2.socket.close();
+  }
+});
+
+test('malformed packets do not crash the server', async () => {
+  const raw = bot();
+  try {
+    raw.socket.emit('create_game', null);
+    raw.socket.emit('create_game', { name: 'X' }, 'pas une fonction');
+    raw.socket.emit('join_game', null);
+    raw.socket.emit('rejoin', null);
+    raw.socket.emit('answer_event', null);
+    raw.socket.emit('ready', 42, 'pas une fonction');
+    assert.equal((await raw.emit('join_game', null)).ok, false);
+    assert.equal((await raw.emit('rejoin', null)).ok, false);
+    assert.equal((await raw.emit('do_action', null)).ok, false);
+    const { a, b } = await pair(); // le serveur répond toujours
+    assert.equal(a.state.phase, 'playing');
+    a.socket.close();
+    b.socket.close();
+  } finally {
+    raw.socket.close();
   }
 });
 

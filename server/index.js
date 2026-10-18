@@ -109,23 +109,37 @@ function cleanName(raw) {
   return (raw || '').toString().trim().slice(0, 16);
 }
 
-// Intention de jeu : on retrouve la partie du socket, on applique, puis on diffuse
-// l'état AVANT l'accusé de réception (le client a déjà le nouvel état quand cb arrive).
-function intent(socket, apply) {
+// Un paquet malformé (payload null, cb absent ou pas une fonction) ne doit jamais
+// faire tomber le serveur : payload toujours objet, cb toujours appelable, erreurs loguées.
+function safe(handler) {
   return (payload, cb) => {
     if (typeof payload === 'function') [payload, cb] = [{}, payload];
-    const { code, slot } = socket.data;
-    const game = code && store.getGame(code);
-    if (!game || !slot) return cb && cb(err('session_invalide'));
-    const result = apply(game, slot, payload || {});
-    if (result.error) return cb && cb(err(result.error));
-    broadcastState(game);
-    cb && cb({ ok: true });
+    const reply = (res) => typeof cb === 'function' && cb(res);
+    try {
+      handler(payload && typeof payload === 'object' ? payload : {}, reply);
+    } catch (e) {
+      console.error('[socket] erreur :', e);
+      reply(err());
+    }
   };
 }
 
+// Intention de jeu : on retrouve la partie du socket, on applique, puis on diffuse
+// l'état AVANT l'accusé de réception (le client a déjà le nouvel état quand cb arrive).
+function intent(socket, apply) {
+  return safe((payload, cb) => {
+    const { code, slot } = socket.data;
+    const game = code && store.getGame(code);
+    if (!game || !slot) return cb(err('session_invalide'));
+    const result = apply(game, slot, payload);
+    if (result.error) return cb(err(result.error));
+    broadcastState(game);
+    cb({ ok: true });
+  });
+}
+
 io.on('connection', (socket) => {
-  socket.on('create_game', ({ name, rel } = {}, cb) => {
+  socket.on('create_game', safe(({ name, rel }, cb) => {
     const cleanedName = cleanName(name) || 'Joueur 1';
     const validRel = ['couple', 'siblings', 'friends'].includes(rel) ? rel : 'couple';
 
@@ -136,16 +150,16 @@ io.on('connection', (socket) => {
     socket.data.slot = 'A';
 
     broadcastState(game);
-    cb && cb({ ok: true, code: game.code, slot: 'A' });
-  });
+    cb({ ok: true, code: game.code, slot: 'A' });
+  }));
 
-  socket.on('join_game', ({ name, code } = {}, cb) => {
+  socket.on('join_game', safe(({ name, code }, cb) => {
     const cleanedName = cleanName(name);
-    if (!cleanedName) return cb && cb(err('nom_manquant'));
+    if (!cleanedName) return cb(err('nom_manquant'));
     const normalizedCode = (code || '').toString().trim().toUpperCase();
 
     const result = store.joinGame(normalizedCode, cleanedName);
-    if (result.error) return cb && cb(err(result.error));
+    if (result.error) return cb(err(result.error));
 
     store.attachSocket(result.game, 'B', socket.id);
     socket.join(`game:${normalizedCode}`);
@@ -153,16 +167,16 @@ io.on('connection', (socket) => {
     socket.data.slot = 'B';
 
     broadcastState(result.game);
-    cb && cb({ ok: true, code: normalizedCode, slot: 'B' });
-  });
+    cb({ ok: true, code: normalizedCode, slot: 'B' });
+  }));
 
   // Permet de reprendre une partie après un rafraîchissement de page :
   // le client garde code/slot/nom en local et tente une reconnexion.
-  socket.on('rejoin', ({ code, slot, name } = {}, cb) => {
+  socket.on('rejoin', safe(({ code, slot, name }, cb) => {
     const normalizedCode = (code || '').toString().trim().toUpperCase();
     const game = store.getGame(normalizedCode);
     if (!game || !['A', 'B'].includes(slot) || game.players[slot]?.nom !== cleanName(name)) {
-      return cb && cb(err('session_invalide'));
+      return cb(err('session_invalide'));
     }
     store.attachSocket(game, slot, socket.id);
     socket.join(`game:${normalizedCode}`);
@@ -170,8 +184,8 @@ io.on('connection', (socket) => {
     socket.data.slot = slot;
 
     broadcastState(game);
-    cb && cb({ ok: true, code: normalizedCode, slot });
-  });
+    cb({ ok: true, code: normalizedCode, slot });
+  }));
 
   socket.on('answer_event', intent(socket, (game, slot, { eventId, choiceId }) => store.answerEvent(game, slot, eventId, choiceId)));
   socket.on('answer_duo_event', intent(socket, (game, slot, { choiceId }) => store.answerDuoEvent(game, slot, choiceId)));
@@ -183,7 +197,8 @@ io.on('connection', (socket) => {
   socket.on('disconnect', () => {
     const { code, slot } = socket.data;
     const game = code && store.getGame(code);
-    if (!game || !slot) return;
+    // Un ancien socket qui tombe après une reprise ne doit pas déconnecter le nouveau.
+    if (!game || !slot || game.sockets[slot] !== socket.id) return;
     store.markDisconnected(game, slot);
     broadcastState(game);
   });

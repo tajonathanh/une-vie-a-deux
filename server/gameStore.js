@@ -200,7 +200,7 @@ function deltasSummary(deltas) {
 // effets, ligne de résultat, moment marquant, réaction chez l'autre.
 function play(game, slot, res, title, cause, random) {
   const p = game.players[slot];
-  const { deltas } = applyEffects(game, slot, res.effects, getContent(), { cause }, random);
+  const { deltas } = applyEffects(game, slot, res.effects, getContent(), { cause: renderText(cause, game, slot) }, random);
   const line = renderText(res.text || title, game, slot) + deltasSummary(deltas);
   p.results.push(line);
   if (res.improbable) p.moments.push({ age: p.age, text: line });
@@ -238,7 +238,8 @@ function resolveDuoEvent(game, random) {
   }
   for (const [k, v] of Object.entries(sums)) shared[k] = solo ? v : Math.round(v / 2);
   if (!map && !solo) shared['duo.complicite'] = (shared['duo.complicite'] || 0) + (answers.A === answers.B ? 5 : -3);
-  applyEffects(game, 'A', shared, getContent(), { cause }, random);
+  // shortcut: cause rendue du point de vue de A, même si l'effet partagé tue B ; à séparer si un duo.* mortel apparaît.
+  applyEffects(game, 'A', shared, getContent(), { cause: renderText(cause, game, 'A') }, random);
   const common = solo ? [] : choices.A.nextEvents.filter((id) => choices.B.nextEvents.includes(id));
   for (const slot of slots) routeNext(game, slot, choices[slot].nextEvents, common);
 }

@@ -221,3 +221,11 @@ test('age stops at 110', () => {
   assert.equal(game.players.B.causeMort, 'a atteint 110 ans');
   assert.equal(game.phase, 'finished');
 });
+
+test('death cause is rendered (no raw placeholder in causeMort)', () => {
+  store._setContent(makeContent([ev('fatal', { causeMort: 'Tué par {autre}', options: [{ id: 'a', t: 'Oups', d: '', effects: { mort: 1 }, outcomes: null, nextEvents: [], notifyOther: null, conditions: {} }] })]));
+  const game = newGame(() => 0.5);
+  store.answerEvent(game, 'A', 'fatal', 'a', () => 0.5);
+  assert.equal(game.players.A.vivant, false);
+  assert.equal(game.players.A.causeMort, 'Tué par Bob');
+});
