@@ -433,6 +433,8 @@ module.exports = {
   finishGame,
   replay,
   relLabel,
+  getContent,
+  getTopScores: (n) => leaderboard.getTop(n),
   _setContent,
   _setLeaderboard,
 };

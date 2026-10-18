@@ -5,14 +5,17 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 
-const { REL_LABELS } = require('./gameLogic');
+const { REL_LABELS, otherSlot, buildContext } = require('./gameLogic');
 const store = require('./gameStore');
-const { getCompatibleOptions } = require('./services/eventEngine');
-
-const PORT = process.env.PORT || 3001;
+const { getAvailableActions } = require('./services/actions');
+const { renderText, resolvePlaceholder } = require('./services/npcs');
+const { publicCatalog } = require('./services/badges');
+const { areConditionsMet } = require('./services/conditionChecker');
 
 const app = express();
 app.use(express.static(path.join(__dirname, '..', 'public')));
+// Catalogue public : jamais les conditions, secrets masqués.
+app.get('/api/badges', (req, res) => res.json(publicCatalog(store.getContent().badges)));
 
 const server = http.createServer(app);
 const io = new Server(server);
@@ -21,130 +24,76 @@ const ERROR_MESSAGES = {
   introuvable: 'Code de partie introuvable.',
   complet: 'Cette partie a déjà deux joueurs.',
   phase_invalide: "Action impossible dans l'état actuel de la partie.",
-  etape_introuvable: 'Aucune étape compatible avec l’état actuel de la partie.',
   option_invalide: 'Option inconnue.',
-  deja_choisi: 'Choix déjà enregistré pour cette étape.',
   session_invalide: 'Impossible de reprendre cette session.',
   nom_manquant: 'Merci de choisir un prénom.',
+  evenement_invalide: "Cet événement n'est plus d'actualité.",
+  pas_d_evenement_duo: "Aucun événement à deux en cours.",
+  deja_repondu: 'Réponse déjà enregistrée.',
+  mort: 'Les morts ne votent plus.',
+  evenements_en_attente: "Réponds d'abord à tes événements.",
+  evenement_duo_en_attente: "Réponds d'abord à l'événement à deux.",
+  plus_d_actions: "Plus d'actions disponibles cette année.",
+  action_invalide: 'Action indisponible.',
 };
 
 function err(code) {
   return { ok: false, error: ERROR_MESSAGES[code] || 'Une erreur est survenue.' };
 }
 
-// Construit l'état à envoyer à UN joueur précis : jamais le choix de
-// l'adversaire tant que les deux n'ont pas choisi (on ne veut pas influencer).
-function serializeState(game, slot) {
-  const otherSlot = slot === 'A' ? 'B' : 'A';
-  const stage = store.getCurrentStage(game);
+// Titre, description et options visibles par CE joueur (conditions vérifiées, textes rendus).
+function renderView(view, game, slot) {
+  const ctx = buildContext(game, slot);
+  const r = (text) => renderText(text, game, slot);
+  return {
+    title: r(view.title),
+    description: r(view.description),
+    options: view.options.filter((o) => areConditionsMet(o.conditions, ctx)).map((o) => ({ id: o.id, t: r(o.t), d: r(o.d) })),
+  };
+}
 
-  const base = {
+// Construit l'état à envoyer à UN joueur précis : jamais le choix de l'autre
+// pour l'événement duo, jamais la file d'événements de l'autre.
+function serializeState(game, slot) {
+  const { eventsById, jobsById } = store.getContent();
+  const { queue, deferred, seen, ...me } = game.players[slot];
+  const other = game.players[otherSlot(slot)];
+  const playing = !!other; // false tant que B n'a pas rejoint
+
+  const q = queue[0];
+  const currentEvent = playing && q ? { id: q.eventId, from: q.from, ...renderView(eventsById.get(q.eventId), game, slot) } : null;
+
+  const d = game.duoEvent;
+  let duoEvent = null;
+  if (playing && d) {
+    const event = eventsById.get(d.eventId);
+    const view = d.perspectiveMap ? event.perspectives[d.perspectiveMap[slot]] : event;
+    duoEvent = { id: d.eventId, ...renderView(view, game, slot), answered: !!d.answers[slot], otherAnswered: !!d.answers[otherSlot(slot)] };
+  }
+
+  return {
     code: game.code,
     rel: game.rel,
     relLabel: REL_LABELS[game.rel] || game.rel,
     phase: game.phase,
-    stats: game.stats,
-    lifeState: game.lifeState,
-    players: {
-      me: { name: game.players[slot].name, connected: game.players[slot].connected },
-      opponent: { name: game.players[otherSlot].name, connected: game.players[otherSlot].connected },
-    },
+    turn: game.turn,
+    me,
+    autre: playing ? {
+      nom: other.nom, age: other.age, vivant: other.vivant, fantome: other.fantome,
+      metier: jobsById.get(other.metier)?.label ?? null, argent: other.argent, prison: other.prison,
+      conjoint: resolvePlaceholder('autre.conjoint', game, slot), connected: other.connected,
+    } : null,
+    duo: playing ? buildContext(game, slot).duo : null, // dette vue de ce joueur
+    currentEvent,
+    duoEvent,
+    actions: playing && game.phase === 'playing' && !queue.length && me.actionsLeft > 0 ? getAvailableActions(store.getContent(), game, slot) : {},
+    actionsLeft: me.actionsLeft,
+    ready: me.ready,
+    otherReady: playing && other.ready,
+    results: me.results,
+    ending: game.ending,
+    topScores: store.getTopScores(5),
   };
-
-  if (game.phase === 'waiting') return base;
-
-  // La vue (titre, description, options) n'est plus forcément la même pour
-  // les deux joueurs : si l'étape a des perspectives, chacun reçoit SA
-  // scène — jamais celle de l'adversaire, même en lecture seule.
-  const myView = stage && store.getStageViewForSlot(game, slot);
-  const visibleOptions = myView && getCompatibleOptions(myView.options, {
-    ...game.lifeState,
-    ...game.stats,
-    relation: game.rel,
-    historiqueChoix: game.history.flatMap((outcome) => [outcome.optionA.id, outcome.optionB.id]),
-  });
-  const publicStage = stage && {
-    id: stage.id,
-    title: myView.title,
-    description: myView.description,
-    shared: stage.shared,
-    options: visibleOptions.map((o) => ({ id: o.id, t: o.t, d: o.d })),
-  };
-
-  if (game.phase === 'choosing') {
-    return {
-      ...base,
-      stage: publicStage,
-      myChoice: game.pending[slot],
-      opponentChosen: !!game.pending[otherSlot],
-    };
-  }
-
-  if (game.phase === 'processing') {
-    return {
-      ...base,
-      stage: publicStage,
-      processingJoke: game.processingJoke,
-    };
-  }
-
-  if (game.phase === 'outcome') {
-    const o = game.lastOutcome;
-    // Chacun ne voit que ses propres tirages "risky" (ou ceux partagés
-    // quand les deux joueurs ont fait le même choix) : pas question de
-    // dévoiler le détail du pari de l'autre.
-    const myRiskyRolls = (o.riskyRolls || []).filter((r) => r.source === 'both' || r.source === slot);
-    const myOption = slot === 'A' ? o.optionA : o.optionB;
-    const opponentOption = slot === 'A' ? o.optionB : o.optionA;
-    return {
-      ...base,
-      stage: publicStage,
-      outcome: {
-        same: o.same,
-        myOptionText: myOption.t,
-        opponentOptionText: opponentOption.t,
-        myOutcomeFragment: myOption.outcomeFragment || null,
-        opponentOutcomeFragment: opponentOption.outcomeFragment || null,
-        myRiskyRolls,
-        isLast: store.willEndAfterCurrentStage(game),
-      },
-    };
-  }
-
-  if (game.phase === 'random_event') {
-    // Un imprévu, indépendant des choix des joueurs : le résultat (effets,
-    // stats) est strictement identique pour les deux, il n'y a rien à
-    // décider. Seule la narration peut différer si l'événement a des
-    // perspectives (ex : chacun vit un angle différent du même imprévu).
-    const o = game.lastRandomEvent;
-    const view = store.getRandomEventViewForSlot(game, slot);
-    return {
-      ...base,
-      randomEvent: {
-        title: view.title,
-        description: view.description,
-        outcomeText: o.chosenOption.t,
-        outcomeDetail: o.chosenOption.d,
-        outcomeFragment: o.chosenOption.outcomeFragment || null,
-        appliedEffects: o.appliedEffects,
-        riskyRolls: o.riskyRolls,
-      },
-    };
-  }
-
-  if (game.phase === 'finished') {
-    return {
-      ...base,
-      ending: game.ending,
-      badges: game.badges,
-      highlights: game.highlights || [],
-      score: game.score,
-      rankInfo: game.rankInfo, // { rank, total, percentile }
-      topScores: store.getTopScores(5),
-    };
-  }
-
-  return base;
 }
 
 function broadcastState(game) {
@@ -160,6 +109,21 @@ function cleanName(raw) {
   return (raw || '').toString().trim().slice(0, 16);
 }
 
+// Intention de jeu : on retrouve la partie du socket, on applique, puis on diffuse
+// l'état AVANT l'accusé de réception (le client a déjà le nouvel état quand cb arrive).
+function intent(socket, apply) {
+  return (payload, cb) => {
+    if (typeof payload === 'function') [payload, cb] = [{}, payload];
+    const { code, slot } = socket.data;
+    const game = code && store.getGame(code);
+    if (!game || !slot) return cb && cb(err('session_invalide'));
+    const result = apply(game, slot, payload || {});
+    if (result.error) return cb && cb(err(result.error));
+    broadcastState(game);
+    cb && cb({ ok: true });
+  };
+}
+
 io.on('connection', (socket) => {
   socket.on('create_game', ({ name, rel } = {}, cb) => {
     const cleanedName = cleanName(name) || 'Joueur 1';
@@ -171,8 +135,8 @@ io.on('connection', (socket) => {
     socket.data.code = game.code;
     socket.data.slot = 'A';
 
-    cb && cb({ ok: true, code: game.code, slot: 'A' });
     broadcastState(game);
+    cb && cb({ ok: true, code: game.code, slot: 'A' });
   });
 
   socket.on('join_game', ({ name, code } = {}, cb) => {
@@ -188,8 +152,8 @@ io.on('connection', (socket) => {
     socket.data.code = normalizedCode;
     socket.data.slot = 'B';
 
-    cb && cb({ ok: true, code: normalizedCode, slot: 'B' });
     broadcastState(result.game);
+    cb && cb({ ok: true, code: normalizedCode, slot: 'B' });
   });
 
   // Permet de reprendre une partie après un rafraîchissement de page :
@@ -197,7 +161,7 @@ io.on('connection', (socket) => {
   socket.on('rejoin', ({ code, slot, name } = {}, cb) => {
     const normalizedCode = (code || '').toString().trim().toUpperCase();
     const game = store.getGame(normalizedCode);
-    if (!game || !['A', 'B'].includes(slot) || game.players[slot].name !== cleanName(name)) {
+    if (!game || !['A', 'B'].includes(slot) || game.players[slot]?.nom !== cleanName(name)) {
       return cb && cb(err('session_invalide'));
     }
     store.attachSocket(game, slot, socket.id);
@@ -205,32 +169,16 @@ io.on('connection', (socket) => {
     socket.data.code = normalizedCode;
     socket.data.slot = slot;
 
+    broadcastState(game);
     cb && cb({ ok: true, code: normalizedCode, slot });
-    broadcastState(game);
   });
 
-  socket.on('select_option', ({ optionId } = {}, cb) => {
-    const { code, slot } = socket.data;
-    const game = code && store.getGame(code);
-    if (!game || !slot) return cb && cb(err('session_invalide'));
-
-    const result = store.selectOption(game, slot, optionId);
-    if (result.error) return cb && cb(err(result.error));
-
-    cb && cb({ ok: true });
-    broadcastState(game);
-  });
-
-  socket.on('advance_stage', (cb) => {
-    const { code } = socket.data;
-    const game = code && store.getGame(code);
-    if (!game) return cb && cb(err('session_invalide'));
-
-    const result = store.advanceStage(game);
-    if (result.error) return cb && cb(err(result.error)); // double-clic : no-op silencieux
-    cb && cb({ ok: true });
-    broadcastState(game);
-  });
+  socket.on('answer_event', intent(socket, (game, slot, { eventId, choiceId }) => store.answerEvent(game, slot, eventId, choiceId)));
+  socket.on('answer_duo_event', intent(socket, (game, slot, { choiceId }) => store.answerDuoEvent(game, slot, choiceId)));
+  // Aussi utilisé par les fantômes (menu "fantome").
+  socket.on('do_action', intent(socket, (game, slot, { actionId }) => store.doAction(game, slot, actionId)));
+  socket.on('ready', intent(socket, (game, slot, { turn }) => store.setReady(game, slot, turn)));
+  socket.on('replay', intent(socket, (game) => store.replay(game)));
 
   socket.on('disconnect', () => {
     const { code, slot } = socket.data;
@@ -241,6 +189,20 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`Une vie à deux — serveur sur http://localhost:${PORT}`);
-});
+function start(port) {
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, () => resolve({
+      port: server.address().port,
+      close: () => new Promise((done) => io.close(() => done())), // io.close ferme aussi le serveur http
+    }));
+  });
+}
+
+if (require.main === module) {
+  start(process.env.PORT || 3001).then(({ port }) => {
+    console.log(`Une vie à deux — serveur sur http://localhost:${port}`);
+  });
+}
+
+module.exports = { start, serializeState };
