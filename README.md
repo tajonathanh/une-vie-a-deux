@@ -1,6 +1,6 @@
 # Une vie à deux
 
-Simulation de vie coopérative en temps réel pour deux joueurs, construite avec Node.js, Express et Socket.io.
+Simulation de vie à la BitLife pour deux joueurs, en ligne, en français (Node.js, Express, Socket.io). Chacun vit sa propre vie année après année, en même temps que l'autre : événements, actions libres, événements partagés (duo), coups bas entre joueurs, prison, mort, mode fantôme, fin de partie avec titre de duo et badges. Une partie complète dure 15 à 25 minutes.
 
 ## Lancer le projet
 
@@ -9,105 +9,172 @@ npm install
 npm start
 ```
 
-Ouvre ensuite `http://localhost:3001` dans deux onglets ou navigateurs : un joueur crée la partie et l’autre la rejoint avec le code affiché.
+Ouvre `http://localhost:3001` dans deux onglets ou deux navigateurs : un joueur crée la partie (couple, fratrie ou amis), l'autre la rejoint avec le code à 6 lettres. La page Collection liste tous les badges ; les badges débloqués sont gardés dans le `localStorage` de chaque appareil.
 
 ## Tester
 
-Le test démarre deux clients Socket.io, joue plusieurs étapes et vérifie notamment que les doubles clics sur l’avancement n’appliquent pas deux transitions.
-
 ```bash
-npm test
+npm test   # node --test "test/**/*.test.js"
 ```
+
+Les tests couvrent le chargeur de contenu (fixtures valides et cassées dans `test/fixtures/`), les conditions, la mort, les actions, les badges, le score, le classement, les PNJ, la logique de jeu, et un test e2e où deux bots jouent une vie entière jusqu'à la mort des deux. Le test e2e vérifie aussi qu'un double `ready` n'avance pas deux tours.
+
+## Déroulement d'une partie
+
+Les deux joueurs ont toujours le même âge. Un tour fait avancer le temps de 6 ans à la naissance (0 → 6), puis de 2 ans (6–17), 1 an (18–29), 2 ans (30–59) et 3 ans (60+). Si un joueur est mort, le pas est doublé. La partie s'arrête quand les deux sont morts ou à 110 ans.
+
+À chaque tour, chaque joueur :
+
+1. répond à ses événements (0 à 2 événements solo tirés au sort, plus les réactions et suites en attente, plus parfois un événement de chaos) ;
+2. répond à l'événement duo du tour, s'il y en a un (30 % de chance par tour, les deux joueurs répondent en même temps) ;
+3. fait jusqu'à 3 actions dans les menus (activités, travail, amour, argent, crime, santé, et le menu « autre joueur ») ;
+4. clique sur « Vieillir » ; le tour avance quand les deux sont prêts.
+
+En prison, le menu est remplacé par les actions du menu `prison`, et seuls les événements dont les `conditions` contiennent la clé `prison` sont tirés (les réactions passent toujours). Un joueur mort devient fantôme : une seule action par tour, du menu `fantome`, via `do_action`. Les salaires sont des euros par an, versés à chaque année écoulée hors prison.
 
 ## Architecture serveur
 
-- `server/index.js` : API Socket.io et état envoyé au client.
-- `server/gameStore.js` : parties en mémoire, étapes actives, progression d’âge et application des effets d’état.
-- `server/gameLogic.js` : calcul des statistiques, fins et badges.
-- `server/services/eventLoader.js` : chargement et validation des événements JSON.
-- `server/services/conditionChecker.js` : vérification des conditions d’un événement.
-- `server/services/eventEngine.js` : sélection des événements compatibles et pondérés.
-- `server/data/` : contenu du jeu, organisé par catégories.
+- `server/index.js` : API Socket.io (`create_game`, `join_game`, `rejoin`, `answer_event`, `answer_duo_event`, `do_action`, `ready`, `replay`) et `GET /api/badges` (catalogue public, secrets masqués).
+- `server/gameStore.js` : parties en mémoire, tours, files d'événements et de réactions, événement duo, fin de tour, fin de partie.
+- `server/gameLogic.js` : contexte de conditions (`buildContext`), résolution des choix, application des effets, mort.
+- `server/services/contentLoader.js` : charge et valide tout le contenu au démarrage.
+- `server/services/eventLoader.js` : lecture des événements (récursive dans `server/data/events/`).
+- `server/services/conditionChecker.js` : opérateurs de conditions.
+- `server/services/eventEngine.js` : tirage pondéré, sans doublon sauf `repeatable`.
+- `server/services/actions.js` : menus ouverts et actions disponibles. Âge minimum des menus : activités 6, travail 6, santé 6, autre 6, crime 12, amour 14, argent 18.
+- `server/services/npcs.js` : PNJ (mère et père à la naissance) et placeholders.
+- `server/services/death.js` : pas d'années, probabilité de mort, morts absurdes.
+- `server/services/badges.js`, `scoring.js`, `leaderboard.js` : badges, score, top 10 dans `server/runtime/leaderboard.json` (ignoré par git).
+- `public/` : client (aucune règle de jeu, il envoie des intentions).
 
-Le serveur reste la seule source de vérité : le client envoie des intentions et n’effectue aucun calcul de règle de jeu.
+Le serveur est la seule source de vérité. Un intent invalide (mauvaise phase, id inconnu, 4e action) renvoie `{ error }` sans changer l'état. Un contenu invalide empêche le serveur de démarrer, avec un message précis.
 
-## Événements JSON
+## Contenu (`server/data/`)
 
-Chaque fichier JSON de `server/data/` décrit un événement. Le moteur charge automatiquement tous les fichiers `.json` des sous-dossiers.
+Tout est du JSON, sans code à toucher. `events/` est lu récursivement (un fichier = un objet ou une liste d'objets), `actions/*.json` aussi.
+
+| Fichier | Forme |
+|---|---|
+| `events/**/*.json` | événements (voir ci-dessous) |
+| `actions/*.json` | actions, une liste par menu |
+| `jobs.json` | `{ id, label, salaire }` (salaire en € par an) |
+| `traits.json` | `{ id, label, description }` (un trait tiré au hasard à la naissance) |
+| `deaths.json` | `{ id, text, conditions? }` (mort absurde, 20 % des morts) |
+| `duo_titles.json` | `{ conditions, title, desc }`, le premier qui correspond gagne, le dernier doit avoir des `conditions` vides |
+| `badges.json` | `{ id, icon, name, description, hint?, secret, conditions }` |
+| `names.json` | `{ "prenoms": [...] }` pour les PNJ |
+
+Les `id` sont uniques par type. L'événement `funerailles` est obligatoire (joué par le survivant après une mort).
+
+### Événements
 
 ```json
 {
-  "id": "mon_evenement",
-  "slot": "jobs",
-  "title": "Un titre",
-  "description": "Le contexte de l'événement.",
-  "category": "jobs",
-  "conditions": {
-    "age": { "min": 18 },
-    "stress": { "max": 70 },
-    "traits": { "includes": "humour" }
-  },
+  "id": "date_mere_autre",
+  "title": "Le dîner chez la mère de {autre}",
+  "description": "{moi} est invité, et {autre.mere} a l'air très contente de le voir.",
+  "category": "chaos",
+  "target": "solo",
+  "conditions": { "age": { "min": 18 }, "autre.pnj.mere": { "exists": true } },
   "probabilities": { "weight": 2 },
+  "repeatable": false,
+  "relationTypes": ["couple", "friends"],
+  "causeMort": "Mort d'un dîner trop tendu",
   "choices": [
     {
-      "id": "choix_a",
-      "title": "Faire un choix",
-      "description": "Son résumé côté joueur.",
-      "effects": { "bonheur": 3, "argent": -2 },
-      "stateEffects": { "metier": "freelance", "stress": 2 },
-      "nextEvents": ["evenement_suivant"]
+      "id": "assumer",
+      "title": "Assumer",
+      "description": "Résumé affiché au joueur.",
+      "conditions": { "argent": { "min": 100 } },
+      "effects": { "bonheur": 5, "argent": -100, "setFlags": ["drague_la_mere"] },
+      "notifyOther": "reaction_dragueur",
+      "nextEvents": ["autre_evenement"]
     }
-  ],
-  "nextEvents": []
+  ]
 }
 ```
 
-Les conditions peuvent utiliser l’âge, les statistiques, le stress, l’intelligence, la réputation, les études, le métier, la relation, le mariage, les enfants, l’entreprise, les traits et l’historique des choix.
+- Obligatoires : `id`, `title`, `description`, `category` (texte libre), `choices`. Un choix a `id`, `title`, `description` et `effects` ou `outcomes`.
+- `target` : `solo` (défaut), `duo` (les deux joueurs répondent), `reaction` (atteignable seulement par `notifyOther` ou `nextEvents`). Les événements de `category: "chaos"` solo sont tirés à part : environ 10 % de chance par tour, plus avec la rivalité (50 % maximum).
+- `probabilities.weight` (ou `weight`) : poids du tirage, 1 par défaut. `repeatable` : peut revenir dans la même partie. `relationTypes` : limite à `couple`, `siblings` ou `friends`. `causeMort` : cause affichée si l'événement tue (sinon le titre).
+- `conditions` de l'événement et de chaque choix : l'événement n'apparaît que si au moins un choix est jouable.
+- `nextEvents` : événements à enchaîner. Un solo ou une réaction part chez le joueur au tour suivant ; pour un duo, la suite n'est retenue que si les deux joueurs l'ont listée.
+- `notifyOther` : met en file une réaction chez l'autre joueur (s'il est vivant), au tour suivant s'il est déjà prêt.
+- `outcomes` (dans un choix ou une action) : `[{ "weight", "text", "effects", "notifyOther"? }]`, un résultat tiré selon les poids.
+- Duo avec `perspectives` : `{ "p1": { title, description, choices? }, "p2": { ... } }`, les rôles sont tirés au sort. Chaque rôle doit avoir `title` et `description`, et ses `choices` ou ceux de la racine. Les effets `duo.*` des deux choix sont moyennés, les autres s'appliquent à chacun. Sans `perspectives`, deux réponses identiques donnent +5 complicité, sinon −3.
 
-`effects` modifie les statistiques de jeu. `stateEffects` modifie l’état de vie partagé. Lorsqu’un même `nextEvents` est choisi par les deux joueurs, il remplace l’étape suivante si ses conditions sont remplies.
-
-## Étapes à perspectives
-
-Par défaut, une étape est symétrique : les deux joueurs voient le même titre, la même description, et choisissent dans la même liste `choices`. Une étape peut aussi être **à perspectives** : deux mini-scènes séparées (rôles `p1` / `p2`), chacune avec son propre texte et — pour les étapes normales de la timeline — ses propres options, qui se rejoignent ensuite dans un seul résultat. Les rôles sont assignés aléatoirement aux deux joueurs à chaque fois que l'étape devient active (pas fixé pour toute la partie).
+### Actions
 
 ```json
 {
-  "id": "tentation_couple",
-  "slot": "tentation",
-  "title": "Quelqu'un d'autre attire l'attention de l'un de vous.",
-  "description": "Une tentation extérieure vous oblige à redéfinir vos limites.",
-  "category": "relationships",
-  "conditions": {},
-  "probabilities": { "weight": 1 },
-  "perspectives": {
-    "p1": {
-      "title": "Quelqu'un vous fait tourner la tête, ces derniers temps.",
-      "description": "...",
-      "choices": [ { "id": "transparence", "title": "...", "description": "...", "effects": { "complicite": 7 } } ]
-    },
-    "p2": {
-      "title": "Votre partenaire semble ailleurs, ces derniers temps.",
-      "description": "...",
-      "choices": [ { "id": "confrontation", "title": "...", "description": "...", "effects": { "complicite": 6 } } ]
-    }
-  },
-  "nextEvents": []
+  "id": "braquage_banque",
+  "menu": "crime",
+  "title": "Braquer une banque",
+  "description": "Gros coup, gros risques. ⚠️ 5 % de mourir",
+  "conditions": { "age": { "min": 18 }, "prison": 0 },
+  "outcomes": [
+    { "weight": 2, "text": "{moi} repart avec 80 000 €.", "effects": { "argent": 80000 } },
+    { "weight": 5, "text": "Arrêté en sortant.", "effects": { "prison": 8 } },
+    { "weight": 0.5, "text": "Ça a mal tourné.", "effects": { "mort": 1 } }
+  ]
 }
 ```
 
-- `title`/`description` à la racine restent obligatoires : c'est le résumé neutre utilisé dans l'historique, les badges et les highlights (aucun des deux joueurs ne les voit pendant la partie si une perspective existe).
-- `choices` à la racine devient optionnel dès qu'il y a `perspectives`.
-- Chaque perspective doit avoir `title` + `description` ; ses `choices` sont optionnels — s'ils sont omis, ce rôle hérite des `choices` de la racine (cas d'un événement aléatoire : narration différente, mais aucun choix à faire, le hasard tranche pour tout le monde).
-- Un joueur ne peut jamais valider un id d'option qui n'existe que dans la perspective de l'autre.
+Menus valides : `activites`, `travail`, `amour`, `argent`, `crime`, `sante`, `autre`, `prison`, `fantome`. Une action sans condition remplie, ou dont un `{placeholder}` n'a pas de PNJ, n'est pas proposée. Le menu `autre` n'apparaît que si l'autre joueur est vivant.
 
-## État de vie
+### Effets (`effects`)
 
-Chaque partie contient notamment `age`, `stress`, `intelligence`, `reputation`, `etudes`, `metier`, `mariage`, `enfants`, `entreprise` et `traits`. Cet état est envoyé au client sous `lifeState` et peut être utilisé immédiatement dans les conditions JSON.
+| Clé | Effet |
+|---|---|
+| `bonheur`, `sante`, `intelligence`, `apparence`, `celebrite` | ajoute au stat, borné à 0–100 |
+| `duo.complicite`, `duo.confiance`, `duo.rivalite` | idem sur le duo |
+| `autre.<stat>` | idem pour l'autre joueur (ignoré s'il est mort) |
+| `argent`, `autre.argent` | euros, peut devenir négatif |
+| `duo.dette` | euros, positif = l'autre te doit |
+| `duo.statut` | remplace le statut du duo (`normal`, `amis_enfance`, `couple`, `maries`, `separes`) |
+| `setFlags`, `setDuoFlags` | listes de flags posés sur le joueur ou le duo |
+| `addPnj`, `removePnj` | un rôle de PNJ (`mere`, `pere`, `conjoint`, `ex`, `patron`, `ami`, `enfant`) ; retirer un conjoint le range dans les `ex` |
+| `compteurs` | `{ "nom": +n }` |
+| `prison` | années ajoutées ou retirées ; une valeur positive ajoute 1 au casier et au compteur `prison` |
+| `metier` | id de `jobs.json` ou `null` ; fixe le salaire |
+| `etudes`, `enfants` | remplace les études, ajoute des enfants |
+| `mort` | probabilité de mort (`0.03` = 3 %) |
+| `echangeCorps` | échange les 4 stats corporels pendant un tour |
+
+Une valeur numérique peut être `"risky"` : tirage de −12 à +18 (×1000 pour `argent`, `autre.argent` et `duo.dette`). Une clé inconnue est refusée au démarrage. La santé à 0 tue. Un effet de chaos ne doit pas tuer directement l'autre joueur.
+
+### Conditions
+
+Un objet `{ chemin: opérateur }`, toutes les entrées doivent être vraies. Le chemin lit le contexte du joueur concerné :
+
+- ses champs à la racine : `age`, `bonheur`, `sante`, `intelligence`, `apparence`, `celebrite`, `argent`, `argentMax`, `etudes`, `metier`, `salaire`, `casier`, `prison`, `enfants`, `traits`, `flags`, `compteurs.<nom>`, `pnj.<role>`, `relation` (`couple`, `siblings`, `friends`) ;
+- `autre.<champ>` : les mêmes champs pour l'autre joueur (`autre.pnj.conjoint`, `autre.age`…) ;
+- `duo.<champ>` : `complicite`, `confiance`, `rivalite`, `dette` (du point de vue du joueur), `fache`, `statut`, `flags` ;
+- pour badges et morts absurdes seulement : `causeMort`, `ageMort`.
+
+Opérateurs :
+
+| Type | Opérateurs |
+|---|---|
+| nombre | `3`, `{ min, max, equals }` |
+| texte | `"valeur"`, `["a","b"]` (parmi), `{ equals, not, oneOf, contains }` |
+| liste (`flags`, `traits`) | `{ has: [...] }` (tous), `{ not: [...] }` (aucun), `includes`, `allOf`, `anyOf`, `noneOf` |
+| existence | `{ exists: true }` / `{ exists: false }` |
+
+`contains` cherche une sous-chaîne dans un texte (ex. `causeMort`), pas dans une liste. `min` et `max` sont faux sur une valeur absente.
+
+### Placeholders
+
+`{moi}`, `{autre}`, et `{moi.<role>}` / `{autre.<role>}` avec `mere`, `pere`, `conjoint`, `ex`, `patron`, `ami`, `enfant` (le dernier de la liste pour `ex` et `enfant`). Tout autre placeholder est refusé au démarrage. Si le PNJ n'existe pas, l'événement ou l'action n'est pas proposé : mets `pnj.<role>: { "exists": true }` dans les conditions pour que ce soit voulu.
+
+### Flags et compteurs
+
+Une condition sur un flag est refusée au démarrage si aucun contenu ne le pose (sauf `echange_corps` et `mort_pendant_echange`, posés par le moteur). Même règle pour un compteur utilisé par un badge (le compteur `prison` est tenu par le moteur). Chaque événement ou action référencé (`nextEvents`, `notifyOther`), chaque métier d'un effet `metier` et chaque trait d'une condition doivent exister.
+
+### Badges et fin de partie
+
+Les badges sont évalués à la fin de la partie pour chaque joueur, avec les conditions ci-dessus (`argentMax`, `flags`, `compteurs.x`, `duo.flags`, `causeMort`…). Un badge `secret` est masqué (🔒, `???`, `hint` seulement) dans `GET /api/badges`. Le titre du duo vient du premier élément de `duo_titles.json` dont les conditions sont remplies. Score : stats des deux joueurs, 10 × log10 de la fortune, moyenne complicité/confiance, 10 par badge.
 
 ## Limite actuelle
 
-Les parties sont conservées en mémoire : un redémarrage du serveur les efface. La prochaine évolution structurante sera une persistance durable.
-
-## Contenu
-
-47 événements répartis sur les 12 étapes de la timeline (`server/data/`), avec plusieurs variantes tirées au hasard par étape selon le type de relation (couple / fratrie / amis) pour que chaque partie soit différente. Ton et univers façon simulation de vie décalée : mésaventures financières, tentations, engagements, épreuves et un grand bilan final — chaque étape a au moins 2 à 6 variantes possibles.
+Les parties sont en mémoire : un redémarrage du serveur les efface. Seul le classement est écrit sur disque.
