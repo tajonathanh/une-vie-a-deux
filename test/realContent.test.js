@@ -68,4 +68,5 @@ test('chaos events: count, no mort, each notifies the other, new duo events', ()
   assert.ok(duo.filter((e) => e.id.startsWith('duo_')).length >= 5, 'nouveaux événements duo');
   assert.ok(c.events.some((e) => e.target === 'duo' && e.conditions['duo.fache'] === true && e.id.startsWith('duo_')), 'variante froide');
   assert.ok(c.events.some((e) => e.id.startsWith('duo_') && e.relationTypes?.includes('couple')), 'événement couple');
+  assert.deepStrictEqual(c.eventsById.get('duo_reunion_demi_freres').relationTypes, ['friends']);
 });

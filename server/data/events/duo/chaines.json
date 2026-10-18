@@ -349,7 +349,6 @@
       "duo.fache": false,
       "duo.statut": {
         "oneOf": [
-          "amis_enfance",
           "couple"
         ]
       }
