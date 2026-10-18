@@ -168,7 +168,12 @@ function loadEvents(eventsDir = EVENTS_DIRECTORY) {
   const ids = new Set();
 
   for (const filePath of readJsonFiles(eventsDir)) {
-    const content = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    let content;
+    try {
+      content = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    } catch (err) {
+      throw new Error(`JSON invalide dans ${filePath} (${err.message}).`);
+    }
     const fileEvents = Array.isArray(content) ? content : [content];
 
     for (const event of fileEvents) {

@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const { loadEvents } = require('./eventLoader');
 
-const PERSONAL_STATS = ['bonheur', 'sante', 'intelligence', 'apparence'];
-const DUO_STATS = ['complicite', 'confiance'];
+const PERSONAL_STATS = ['bonheur', 'sante', 'intelligence', 'apparence', 'celebrite'];
+const DUO_STATS = ['complicite', 'confiance', 'rivalite'];
 const MENUS = ['activites', 'travail', 'amour', 'argent', 'crime', 'sante', 'autre', 'prison', 'fantome'];
 const NPC_ROLES = ['mere', 'pere', 'conjoint', 'ex', 'patron', 'ami', 'enfant'];
 const SYSTEM_FLAGS = ['echange_corps'];

@@ -55,6 +55,17 @@ test('rejects unknown job, trait, menu', () => {
 
 test('rejects missing funerailles, duplicates, bad duo_titles', () => {
   assert.throws(() => loadContent(mutated('events/funerailles.json', (e) => ({ ...e, id: 'autre' }))), /funerailles/);
-  assert.throws(() => loadContent(mutated('jobs.json', (j) => [...j, j[0]])), /dev/);
+  assert.throws(() => loadContent(mutated('jobs.json', (j) => [...j, j[0]])), /dupliqu.*dev/);
   assert.throws(() => loadContent(mutated('duo_titles.json', (t) => t.slice(0, 1))), /duo_titles/);
+});
+
+test('accepts celebrite, autre.celebrite and duo.rivalite effects', () => {
+  const dir = mutated('events/solo.json', (e) => { Object.assign(e.choices[0].effects, { celebrite: 1, 'autre.celebrite': 1, 'duo.rivalite': 1 }); return e; });
+  assert.doesNotThrow(() => loadContent(dir));
+});
+
+test('malformed event file names the file', () => {
+  const dir = mutated('events/solo.json', (e) => e);
+  fs.writeFileSync(path.join(dir, 'events', 'solo.json'), '{ nope');
+  assert.throws(() => loadContent(dir), /solo\.json/);
 });
