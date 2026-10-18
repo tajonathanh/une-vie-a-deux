@@ -18,6 +18,7 @@
   }
 
   function switchScreen(id) {
+    if (el(id).classList.contains('active')) return;
     document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
     el(id).classList.add('active');
     window.scrollTo(0, 0);
@@ -76,7 +77,8 @@
       btn.textContent = originalText;
       if (!res.ok) { showHomeError(res.error); return; }
       saveSession({ code: res.code, slot: res.slot, name: name || 'Joueur 1' });
-      switchScreen('screen-wait');
+      // l'ack arrive après le state_update : ne pas ré-afficher l'attente par-dessus la partie
+      if (!latestState) switchScreen('screen-wait');
     };
 
     if (currentMode === 'create') {
@@ -90,7 +92,8 @@
   /* ---------------- Waiting room ---------------- */
   function renderWaiting(state) {
     el('wait-code').textContent = state.code;
-    const rows = [state.players.me, state.players.opponent];
+    const rows = [{ name: state.me.nom, connected: state.me.connected }, { name: state.autre && state.autre.nom, connected: state.autre && state.autre.connected }];
+    rows.forEach((r) => { r.connected = !!r.connected; });
     el('wait-players').innerHTML = rows.map((r) => {
       const joined = !!r.name;
       return `
@@ -102,230 +105,201 @@
     }).join('');
   }
 
-  /* ---------------- Stage screen ---------------- */
-  function renderStats(stats) {
-    return `
-      <div class="stat-pill"><div class="v">${stats.bonheur}</div><div class="l">Bonheur</div></div>
-      <div class="stat-pill"><div class="v">${stats.argent}</div><div class="l">Argent</div></div>
-      <div class="stat-pill"><div class="v">${stats.complicite}</div><div class="l">Complicité</div></div>
-      <div class="stat-pill"><div class="v">${stats.sante}</div><div class="l">Santé</div></div>`;
+  /* ---------------- Year screen ---------------- */
+  const MENUS = {
+    activites: '🎉 Activités', travail: '🎓 École / Travail', amour: '❤️ Amour', argent: '🎰 Casino & argent',
+    crime: '🚔 Crime', sante: '🏥 Santé', prison: '🔒 Prison', fantome: '👻 Fantôme',
+  };
+  let activeTab = null;
+  const money = (n) => new Intl.NumberFormat('fr-FR').format(n) + ' €';
+  const prettyJob = (m) => (m ? m.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) : 'Sans emploi');
+
+  // Construit un élément ; le texte passe par textContent (noms = saisie utilisateur).
+  function h(tag, cls, text, attrs) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    if (attrs) Object.assign(n, attrs);
+    return n;
   }
 
-  // Fait clignoter (bump) uniquement les pastilles dont la valeur vient de
-  // changer par rapport au rendu précédent — pas les 4 à chaque fois.
-  function bumpChangedStats(stats) {
-    if (prevStats) {
-      const order = ['bonheur', 'argent', 'complicite', 'sante'];
-      const pills = el('stats-row').children;
-      order.forEach((key, i) => {
-        if (prevStats[key] !== stats[key] && pills[i] && typeof bumpStat === 'function') {
-          bumpStat(pills[i]);
-        }
-      });
-    }
-    prevStats = { ...stats };
+  let toastTimer;
+  function toast(msg) {
+    const t = el('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 4000);
   }
 
-  function renderStage(state) {
-    el('stage-age').textContent = `À ${state.lifeState.age} ans`;
-    el('stats-row').innerHTML = renderStats(state.stats);
-    bumpChangedStats(state.stats);
-
-    const waitSlot = el('wait-banner-slot');
-    const outcomeSlot = el('outcome-slot');
-
-    // Un imprévu : pas de choix à faire, juste en prendre connaissance. Sa
-    // narration (titre/description) peut différer d'un joueur à l'autre
-    // même si le résultat, lui, est strictement le même pour les deux.
-    if (state.phase === 'random_event') {
-      el('stage-title').textContent = state.randomEvent.title;
-      el('stage-desc').textContent = state.randomEvent.description || '';
-      el('stage-type').textContent = 'Un imprévu';
-      el('opt-list').innerHTML = '';
-      waitSlot.innerHTML = !state.players.opponent.connected
-        ? `<div class="wait-banner">⚠️ ${escapeHtml(state.players.opponent.name)} est déconnecté·e — il/elle peut reprendre en rouvrant la page.</div>`
-        : '';
-      outcomeSlot.innerHTML = buildRandomEventHTML(state);
-      const advanceBtn = el('btn-advance');
-      if (advanceBtn) advanceBtn.addEventListener('click', () => {
-        advanceBtn.disabled = true;
-        socket.emit('advance_stage', () => { /* le nouvel état arrive via state_update */ });
-      });
-      return;
-    }
-
-    el('stage-title').textContent = state.stage.title;
-    el('stage-desc').textContent = state.stage.description || '';
-    el('stage-type').textContent = state.stage.shared ? 'Choix du duo' : 'Choix individuel';
-
-    let optsHtml = '';
-
-    if (state.phase === 'choosing') {
-      const myChoice = state.myChoice;
-      optsHtml = state.stage.options.map((o) => {
-        const selected = myChoice === o.id;
-        const locked = state.phase !== 'choosing' || (myChoice && myChoice !== o.id);
-        return `
-          <div class="opt ${selected ? 'selected' : ''} ${locked ? 'locked' : ''}" data-id="${o.id}">
-            <div class="t">${escapeHtml(o.t)}</div>
-            <div class="d">${escapeHtml(o.d)}</div>
-          </div>`;
-      }).join('');
-    }
-
-    el('opt-list').innerHTML = optsHtml;
-
-    if (state.phase === 'processing') {
-      waitSlot.innerHTML = !state.players.opponent.connected
-        ? `<div class="wait-banner">⚠️ ${escapeHtml(state.players.opponent.name)} est déconnecté·e — il/elle peut reprendre en rouvrant la page.</div>`
-        : '';
-      outcomeSlot.innerHTML = buildProcessingHTML(state);
-      const advanceBtn = el('btn-advance');
-      if (advanceBtn) advanceBtn.addEventListener('click', () => {
-        advanceBtn.disabled = true;
-        socket.emit('advance_stage', () => { /* le nouvel état arrive via state_update */ });
-      });
-    } else if (state.phase === 'outcome') {
-      waitSlot.innerHTML = !state.players.opponent.connected
-        ? `<div class="wait-banner">⚠️ ${escapeHtml(state.players.opponent.name)} est déconnecté·e — il/elle peut reprendre en rouvrant la page.</div>`
-        : '';
-      outcomeSlot.innerHTML = buildOutcomeHTML(state);
-      const advanceBtn = el('btn-advance');
-      if (advanceBtn) advanceBtn.addEventListener('click', () => {
-        advanceBtn.disabled = true;
-        socket.emit('advance_stage', () => { /* le nouvel état arrive via state_update */ });
-      });
-    } else if (state.myChoice) {
-      waitSlot.innerHTML = `<div class="wait-banner"><div class="spinner"></div> En attente du choix de ${escapeHtml(state.players.opponent.name)}…</div>`;
-      outcomeSlot.innerHTML = '';
-    } else {
-      waitSlot.innerHTML = !state.players.opponent.connected
-        ? `<div class="wait-banner">⚠️ ${escapeHtml(state.players.opponent.name)} est déconnecté·e — il/elle peut reprendre en rouvrant la page.</div>`
-        : '';
-      outcomeSlot.innerHTML = '';
-    }
+  // Envoie une intention ; le bouton reste désactivé jusqu'au prochain state_update.
+  function send(btn, evt, payload) {
+    btn.disabled = true;
+    const cb = (res) => {
+      if (res && res.ok) return;
+      btn.disabled = false;
+      toast((res && res.error) || 'Une erreur est survenue.');
+    };
+    if (payload === undefined) socket.emit(evt, cb); else socket.emit(evt, payload, cb);
   }
 
-  // Tonalité de la carte : un choix individuel où les deux ont divergé se
-  // scinde en deux teintes ; un même choix (ou une étape faite à deux) se
-  // réunit sous un liseré doré. C'est l'élément visuel qui rend lisible la
-  // mécanique centrale du jeu : deux joueurs, un seul résultat.
-  function outcomeToneClass(state) {
-    if (state.stage.shared) return 'converged';
-    return state.outcome.same ? 'converged' : 'diverged';
+  function bar(label, value) {
+    const b = h('div', 'bar');
+    b.appendChild(h('span', 'bar-l', label));
+    const track = h('span', 'bar-t');
+    const fill = h('span', 'bar-f');
+    fill.style.width = Math.max(0, Math.min(100, value)) + '%';
+    track.appendChild(fill);
+    b.appendChild(track);
+    b.appendChild(h('span', 'bar-v', String(value)));
+    return b;
   }
 
-  function buildOutcomeHTML(state) {
-    const o = state.outcome;
-    const intro = state.stage.shared
-      ? 'Vous avez choisi ensemble cette étape.'
-      : o.same
-        ? `Vous avez fait exactement le même choix, sans vous concerter : « ${escapeHtml(o.myOptionText)} ». Ce genre de coïncidence rapproche.`
-        : `Toi, tu as choisi « ${escapeHtml(o.myOptionText)} », ${escapeHtml(state.players.opponent.name)} plutôt « ${escapeHtml(o.opponentOptionText)} ». Vous avez composé avec vos deux visions.`;
-    const fragment = o.myOutcomeFragment
-      ? `<p class="outcome-fragment">${escapeHtml(o.myOutcomeFragment)}</p>`
-      : '';
-    const text = state.stage.shared ? `${intro}` : intro;
-    const nextLabel = o.isLast ? 'Voir le bilan final →' : 'Passer à la suite →';
-    return `
-      <div class="outcome-card ${outcomeToneClass(state)}">
-        <div class="who">Ce que vous avez décidé</div>
-        <p>${text}</p>
-        ${fragment}
-        <div class="outcome-delta">Statistiques ajustées.</div>
-      </div>
-      <button class="btn-primary" id="btn-advance">${nextLabel}</button>`;
+  const PERSO = [['bonheur', 'Bonheur'], ['sante', 'Santé'], ['intelligence', 'Intelligence'], ['apparence', 'Apparence'], ['celebrite', 'Célébrité']];
+  const DUO = [['complicite', 'Complicité'], ['confiance', 'Confiance'], ['rivalite', 'Rivalité']];
+
+  function renderHeader(state) {
+    const { me, autre, duo } = state;
+    el('y-name').textContent = me.nom + (me.fantome ? ' 👻' : '');
+    el('y-age').textContent = `${me.age} ans`;
+    el('y-money').textContent = money(me.argent);
+    el('y-job').textContent = ' · ' + prettyJob(me.metier);
+    el('y-prison').hidden = !(me.prison > 0);
+    el('y-prison').textContent = `🔒 prison (${me.prison} an${me.prison > 1 ? 's' : ''})`;
+    const stats = el('y-stats');
+    stats.replaceChildren(...PERSO.map(([k, l]) => bar(l, me[k])));
+    if (prevStats) PERSO.forEach(([k], i) => { if (prevStats[k] !== me[k]) bumpStat(stats.children[i]); });
+    prevStats = {};
+    PERSO.forEach(([k]) => { prevStats[k] = me[k]; });
+
+    el('d-stats').replaceChildren(...DUO.map(([k, l]) => bar(l, duo[k])));
+    const d = el('d-dette');
+    d.hidden = !duo.dette;
+    d.textContent = duo.dette > 0 ? `${autre.nom} te doit ${money(duo.dette)}` : duo.dette < 0 ? `Tu dois ${money(-duo.dette)} à ${autre.nom}` : '';
+    el('d-fache').hidden = !duo.fache;
+    const bits = [`${autre.nom} · ${autre.age} ans`, autre.metier || 'Sans emploi', money(autre.argent)];
+    if (autre.prison > 0) bits.push('en prison 🚔');
+    if (autre.fantome) bits.push('👻 fantôme');
+    if (!autre.connected) bits.push('déconnecté·e');
+    el('d-other').textContent = bits.join(' · ');
   }
 
-  function buildRandomEventHTML(state) {
-    const o = state.randomEvent;
-    const fragment = o.outcomeFragment
-      ? `<p class="outcome-fragment">${escapeHtml(o.outcomeFragment)}</p>`
-      : '';
-    return `
-      <div class="outcome-card converged">
-        <div class="who">Ce qui vous arrive</div>
-        <p>${escapeHtml(o.outcomeText)}${o.outcomeDetail ? ` — ${escapeHtml(o.outcomeDetail)}` : ''}</p>
-        ${fragment}
-        <div class="outcome-delta">Statistiques ajustées.</div>
-      </div>
-      <button class="btn-primary" id="btn-advance">Continuer →</button>`;
-  }
-
-  function buildProcessingHTML(state) {
-    return `
-      <div class="outcome-card processing-card">
-        <div class="who">En attendant le verdict...</div>
-        <p>${escapeHtml(state.processingJoke || 'On prépare le résultat pour vous.')}</p>
-        <button class="btn-primary" id="btn-advance">Voir le résultat →</button>
-      </div>`;
-  }
-
-  el('opt-list').addEventListener('click', (e) => {
-    const optEl = e.target.closest('.opt');
-    if (!optEl || optEl.classList.contains('locked')) return;
-    if (!latestState || latestState.phase !== 'choosing' || latestState.myChoice) return;
-    socket.emit('select_option', { optionId: optEl.dataset.id }, (res) => {
-      if (!res.ok) console.warn(res.error);
+  function choiceCard(kicker, ev, onPick) {
+    const card = h('section', 'card ev-card');
+    if (kicker) card.appendChild(h('div', 'ev-kicker', kicker));
+    card.appendChild(h('h2', 'ev-title', ev.title));
+    if (ev.description) card.appendChild(h('p', 'ev-desc', ev.description));
+    const list = h('div', 'opt-list');
+    ev.options.forEach((o) => {
+      const b = h('button', 'opt', null, { type: 'button' });
+      b.appendChild(h('span', 't', o.t));
+      if (o.d) b.appendChild(h('span', 'd', o.d));
+      b.addEventListener('click', () => onPick(b, o));
+      list.appendChild(b);
     });
-  });
+    card.appendChild(list);
+    return card;
+  }
+
+  let duoInit = false;
+  function renderYear(state) {
+    if (!duoInit) { duoInit = true; el('duo-panel').open = window.innerWidth > 480; }
+    renderHeader(state);
+    const { me, autre } = state;
+    const main = el('y-main');
+    main.replaceChildren();
+
+    const de = state.duoEvent;
+    if (de) {
+      if (de.answered) {
+        const c = h('section', 'card ev-card');
+        c.appendChild(h('div', 'ev-kicker', 'À deux'));
+        c.appendChild(h('h2', 'ev-title', de.title));
+        c.appendChild(h('p', 'wait-banner', `⏳ En attente de ${autre.nom}…`));
+        main.appendChild(c);
+      } else {
+        main.appendChild(choiceCard('À deux', de, (b, o) => send(b, 'answer_duo_event', { choiceId: o.id })));
+      }
+    }
+    const ce = state.currentEvent;
+    if (ce) {
+      main.appendChild(choiceCard(ce.from ? `De la part de ${autre.nom}` : 'Événement', ce,
+        (b, o) => send(b, 'answer_event', { eventId: ce.id, choiceId: o.id })));
+    }
+
+    if (state.results && state.results.length) {
+      const r = h('section', 'card results');
+      r.appendChild(h('div', 'ev-kicker', 'Cette année'));
+      const ul = h('ul');
+      state.results.forEach((line) => ul.appendChild(h('li', null, line)));
+      r.appendChild(ul);
+      main.appendChild(r);
+    }
+
+    const keys = Object.keys(state.actions || {});
+    if (keys.length) main.appendChild(renderMenus(state, keys));
+
+    const pending = !!ce || !!(de && !de.answered && me.vivant);
+    const btn = h('button', 'btn-primary btn-age', 'Vieillir ▶', { type: 'button' });
+    if (me.ready) {
+      btn.disabled = true;
+      if (!state.otherReady) btn.textContent = `⏳ ${autre.nom} hésite encore…`;
+    } else {
+      btn.disabled = pending;
+      btn.addEventListener('click', () => send(btn, 'ready', { turn: state.turn }));
+    }
+    main.appendChild(btn);
+  }
+
+  function renderMenus(state, keys) {
+    const wrap = h('section', 'card menus');
+    if (!keys.includes(activeTab)) activeTab = keys[0];
+    const head = h('div', 'menus-head');
+    head.appendChild(h('div', 'ev-kicker', 'Actions'));
+    head.appendChild(h('span', 'actions-left', `${state.actionsLeft} action${state.actionsLeft > 1 ? 's' : ''} restante${state.actionsLeft > 1 ? 's' : ''}`));
+    wrap.appendChild(head);
+    const tabs = h('div', 'menu-tabs', null, { role: 'tablist' });
+    keys.forEach((k) => {
+      const t = h('button', 'menu-tab' + (k === activeTab ? ' selected' : ''), k === 'autre' ? `👥 ${state.autre.nom}` : MENUS[k] || k, { type: 'button' });
+      t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', String(k === activeTab));
+      t.addEventListener('click', () => { activeTab = k; renderYear(latestState); });
+      tabs.appendChild(t);
+    });
+    wrap.appendChild(tabs);
+    const list = h('div', 'opt-list');
+    state.actions[activeTab].forEach((a) => {
+      const b = h('button', 'opt', null, { type: 'button' });
+      b.appendChild(h('span', 't', a.title));
+      if (a.description) b.appendChild(h('span', 'd', a.description));
+      b.addEventListener('click', () => send(b, 'do_action', { actionId: a.id }));
+      list.appendChild(b);
+    });
+    wrap.appendChild(list);
+    return wrap;
+  }
 
   /* ---------------- Final screen ---------------- */
   function renderFinal(state) {
+    const end = state.ending || {};
     el('final-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-    el('duo-title').textContent = `${state.players.me.name} & ${state.players.opponent.name}`;
+    el('duo-title').textContent = `${state.me.nom} & ${state.autre.nom}`;
     el('duo-sub').textContent = `Une vie vécue ${state.relLabel}`;
-    el('ending-box').innerHTML = `
-      <div class="t">${state.ending.icon} ${escapeHtml(state.ending.name)}</div>
-      <div class="p">${escapeHtml(state.ending.desc)}</div>`;
-    el('badges-row').innerHTML = (state.badges || []).map((b) => `
-      <div class="badge-pill">${b.icon} ${escapeHtml(b.name)}</div>`).join('');
-    el('final-stats').innerHTML = `
-      <div class="fstat"><div class="v">${state.stats.bonheur}</div><div class="l">Bonheur</div></div>
-      <div class="fstat"><div class="v">${state.stats.argent}</div><div class="l">Argent</div></div>
-      <div class="fstat"><div class="v">${state.stats.complicite}</div><div class="l">Complicité</div></div>
-      <div class="fstat"><div class="v">${state.stats.sante}</div><div class="l">Santé</div></div>`;
-
-    renderScoreAndRanking(state);
-
-    // Petite pluie de confettis pour marquer la fin de la vie commune.
-    // Si un champ de "tonalité" est ajouté côté serveur plus tard
-    // (ex: state.ending.tone === 'triste'), on pourra couper les confettis
-    // pour les fins amères en changeant juste la condition ci-dessous.
-    if (typeof triggerConfetti === 'function') {
-      setTimeout(() => triggerConfetti(), 250);
-    }
-  }
-
-  // Score chiffré + position dans le classement de toutes les parties
-  // jouées sur ce serveur. C'est ce qui donne envie de relancer une partie
-  // "pour faire mieux" — sans ça, le bilan n'était qu'une jolie carte à
-  // regarder une fois.
-  function renderScoreAndRanking(state) {
-    const scoreBox = el('final-score');
-    if (!scoreBox) return; // ancien index.html pas encore mis à jour
-
-    scoreBox.innerHTML = `
-      <div class="score-value">${state.score}</div>
-      <div class="score-label">points</div>`;
-
-    const rankBox = el('final-rank');
-    if (rankBox && state.rankInfo) {
-      const { rank, total, percentile } = state.rankInfo;
-      rankBox.textContent = total > 1
-        ? `#${rank} sur ${total} parties · mieux que ${percentile}% d'entre elles`
-        : `Première partie enregistrée sur ce serveur !`;
-    }
-
-    const boardBox = el('final-leaderboard');
-    if (boardBox && Array.isArray(state.topScores)) {
-      boardBox.innerHTML = state.topScores.map((entry, i) => `
-        <div class="board-row">
-          <span class="board-rank">#${i + 1}</span>
-          <span class="board-names">${escapeHtml((entry.names || []).join(' & ') || 'Anonymes')}</span>
-          <span class="board-score">${entry.score}</span>
-        </div>`).join('');
-    }
+    el('ending-box').replaceChildren(...(end.duoTitle ? [h('div', 't', end.duoTitle.title), h('div', 'p', end.duoTitle.desc)] : []));
+    el('badges-row').replaceChildren();
+    el('final-stats').replaceChildren(...[['bonheur', 'Bonheur'], ['argent', 'Argent'], ['sante', 'Santé'], ['intelligence', 'Intel.']].map(([k, l]) => {
+      const f = h('div', 'fstat');
+      f.append(h('div', 'v', String(state.me[k])), h('div', 'l', l));
+      return f;
+    }));
+    el('final-score').replaceChildren(...(typeof end.score === 'number' ? [h('div', 'score-value', String(end.score)), h('div', 'score-label', 'points')] : []));
+    el('final-rank').textContent = '';
+    el('final-leaderboard').replaceChildren(...(state.topScores || []).map((e, i) => {
+      const r = h('div', 'board-row');
+      r.append(h('span', 'board-rank', `#${i + 1}`), h('span', 'board-names', (e.names || []).join(' & ') || 'Anonymes'), h('span', 'board-score', String(e.score)));
+      return r;
+    }));
+    if (typeof triggerConfetti === 'function') setTimeout(() => triggerConfetti(), 250);
   }
 
   el('btn-download').addEventListener('click', () => {
@@ -346,7 +320,7 @@
   socket.on('state_update', (state) => {
     latestState = state;
     if (state.phase === 'waiting') { renderWaiting(state); switchScreen('screen-wait'); }
-    else if (state.phase === 'choosing' || state.phase === 'processing' || state.phase === 'outcome' || state.phase === 'random_event') { renderStage(state); switchScreen('screen-stage'); }
+    else if (state.phase === 'playing') { renderYear(state); switchScreen('screen-year'); }
     else if (state.phase === 'finished') { renderFinal(state); switchScreen('screen-final'); }
   });
 

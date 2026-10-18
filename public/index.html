@@ -66,19 +66,23 @@
     <p class="fine" style="text-align:center;">La partie démarre automatiquement dès que les deux joueurs sont là.</p>
   </section>
 
-  <!-- SCREEN: STAGE -->
-  <section class="screen" id="screen-stage">
-    <div class="stats-row" id="stats-row"></div>
-    <div class="card">
-      <div class="stage-age" id="stage-age">À 8 ans</div>
-      <div class="stage-title" id="stage-title">—</div>
-      <div class="stage-desc" id="stage-desc"></div>
-      <div class="stage-type" id="stage-type">Choix du duo</div>
-      <div class="opt-list" id="opt-list"></div>
-      <div id="wait-banner-slot"></div>
-      <div id="outcome-slot"></div>
-    </div>
+  <!-- SCREEN: YEAR -->
+  <section class="screen" id="screen-year">
+    <header class="card year-head">
+      <div class="yh-top"><span class="yh-name" id="y-name"></span><span class="yh-age" id="y-age"></span></div>
+      <div class="yh-sub"><span id="y-money"></span><span id="y-job"></span><span class="tag tag-bad" id="y-prison" hidden></span></div>
+      <div class="bars" id="y-stats"></div>
+    </header>
+    <details class="card duo-panel" id="duo-panel" open>
+      <summary>Nous deux</summary>
+      <div class="bars" id="d-stats"></div>
+      <p class="duo-line" id="d-dette"></p>
+      <span class="tag tag-bad" id="d-fache" hidden>fâchés 🥶</span>
+      <p class="duo-other" id="d-other"></p>
+    </details>
+    <div id="y-main"></div>
   </section>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- SCREEN: FINAL -->
   <section class="screen" id="screen-final">
