@@ -87,7 +87,12 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
     else if (key === 'addPnj') addNpc(me, raw, content, random);
     else if (key === 'removePnj') removeNpc(me, raw);
     else if (key === 'compteurs') for (const [n, inc] of Object.entries(raw)) me.compteurs[n] = (me.compteurs[n] || 0) + inc;
-    else if (key === 'prison') { me.prison += raw; me.casier += 1; me.compteurs.prison = (me.compteurs.prison || 0) + 1; deltas[key] = raw; }
+    else if (key === 'prison') {
+      const before = me.prison;
+      me.prison = Math.max(0, before + raw);
+      if (raw > 0) { me.casier += 1; me.compteurs.prison = (me.compteurs.prison || 0) + 1; }
+      deltas[key] = me.prison - before;
+    }
     else if (key === 'metier') { me.metier = raw; me.salaire = raw ? content.jobsById.get(raw).salaire : 0; }
     else if (key === 'etudes') me.etudes = raw;
     else if (key === 'enfants') { me.enfants += raw; deltas[key] = raw; }

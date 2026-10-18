@@ -824,7 +824,7 @@
     "outcomes": [
       {
         "weight": 65,
-        "text": "{moi} lève 50 000 € en vendant « Uber pour manteaux ». Le premier client est son oncle.",
+        "text": "{moi} lève 50 000 € en vendant « Taxi pour manteaux ». Le premier client est son oncle.",
         "effects": {
           "metier": "pdg_startup",
           "bonheur": 3

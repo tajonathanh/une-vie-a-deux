@@ -62,6 +62,17 @@ test('prison ajoute casier et compteur', () => {
   assert.equal(p.prison, 3); assert.equal(p.casier, 1); assert.equal(p.compteurs.prison, 1);
 });
 
+test('évasion réduit la peine sans casier ni compteur, jamais négatif', () => {
+  const g = mk();
+  const p = g.players.A;
+  p.prison = 3;
+  const { deltas } = L.applyEffects(g, 'A', { prison: -5 }, content, {}, Math.random);
+  assert.equal(p.prison, 0); assert.equal(p.casier, 0); assert.equal(p.compteurs.prison, undefined);
+  assert.equal(deltas.prison, -3);
+  L.applyEffects(g, 'A', { prison: 2 }, content, {}, Math.random);
+  assert.equal(p.prison, 2); assert.equal(p.casier, 1); assert.equal(p.compteurs.prison, 1);
+});
+
 test('metier fixe le salaire', () => {
   const g = mk();
   L.applyEffects(g, 'A', { metier: 'dev' }, content, {}, Math.random);
