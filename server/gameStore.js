@@ -43,6 +43,8 @@ function newPlayer(nom, random) {
 // une option valide, textes rendables) ; sinon il bloquerait la file.
 // `view` = ce que le joueur voit (sa perspective pour un duo, sinon l'événement).
 function isEligible(event, game, slot, view = event) {
+  // En prison, seuls les événements qui parlent de prison (et les réactions de l'autre) passent.
+  if (game.players[slot].prison > 0 && event.target !== 'reaction' && event.conditions.prison === undefined) return false;
   if (event.relationTypes && !event.relationTypes.includes(game.rel)) return false;
   const ctx = buildContext(game, slot);
   if (!areConditionsMet(event.conditions, ctx)) return false;

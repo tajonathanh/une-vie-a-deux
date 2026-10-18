@@ -226,9 +226,9 @@
           },
           {
             "weight": 10,
-            "text": "5 000 euros. Mamie dit qu'elle l'avait fait exprès.",
+            "text": "300 euros. Mamie dit qu'elle l'avait fait exprès.",
             "effects": {
-              "argent": 5000,
+              "argent": 300,
               "bonheur": 8,
               "celebrite": 1
             }

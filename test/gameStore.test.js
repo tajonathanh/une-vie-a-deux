@@ -229,3 +229,22 @@ test('death cause is rendered (no raw placeholder in causeMort)', () => {
   assert.equal(game.players.A.vivant, false);
   assert.equal(game.players.A.causeMort, 'Tué par Bob');
 });
+
+test('jailed player: only prison events and reactions are drawn', () => {
+  const adulte = only('adulte', {}, { repeatable: true });
+  const cell = only('cell', {}, { repeatable: true, conditions: { prison: { min: 1 } } });
+  const fun = only('fun', {}, { target: 'reaction' });
+  store._setContent(makeContent([adulte, cell, fun]));
+  const game = newGame(() => 0.9);
+  const p = game.players.A;
+  while (p.queue.length) store.answerEvent(game, 'A', p.queue[0].eventId, 'a', () => 0.9);
+  p.prison = 50;
+  p.deferred = [{ eventId: 'fun', from: 'B' }];
+  store.setReady(game, 'A', 1, () => 0.9);
+  while (game.players.B.queue.length) store.answerEvent(game, 'B', game.players.B.queue[0].eventId, 'a', () => 0.9);
+  store.setReady(game, 'B', 1, () => 0.9);
+  assert.equal(game.turn, 2);
+  assert.ok(p.prison > 0);
+  const ids = p.queue.map((q) => q.eventId);
+  assert.ok(ids.includes('cell') && ids.includes('fun') && !ids.includes('adulte'), ids.join());
+});

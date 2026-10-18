@@ -367,7 +367,7 @@
             "text": "La pub passe à la télé. {moi} sourit et fait exactement ce qu'on attendait d'un bébé.",
             "effects": {
               "celebrite": 3,
-              "argent": 500,
+              "argent": 100,
               "apparence": 1
             }
           },
@@ -376,7 +376,7 @@
             "text": "Pendant la prise, {moi} vomit sur la star de la pub. La scène devient culte.",
             "effects": {
               "celebrite": 6,
-              "argent": 900,
+              "argent": 200,
               "bonheur": 2
             }
           },
@@ -385,7 +385,7 @@
             "text": "{moi} renverse la caméra et gagne le droit d'être « le bébé qui a tout cassé ».",
             "effects": {
               "celebrite": 8,
-              "argent": 1500,
+              "argent": 300,
               "apparence": -1
             }
           }
