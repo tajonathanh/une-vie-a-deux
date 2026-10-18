@@ -1,0 +1,557 @@
+[
+  {
+    "id": "react_chaos_vengeance",
+    "title": "{autre} s'est vengé de toi",
+    "description": "Un piège, une farce ou une mise en scène : {autre} a trouvé le moyen de te faire payer. Tu attends la suite.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_vengeance_abandon",
+    "title": "{autre} a renoncé à se venger",
+    "description": "Tu trouves un petit mot sur ton bureau : « Je ferme le carnet. » Tu fronces les sourcils.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_revanche",
+    "title": "{autre} a répliqué à ta vengeance",
+    "description": "Tu avais cru que c'était fini. {autre} a un carnet, lui aussi.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_photo",
+    "title": "{autre} a diffusé une photo de toi",
+    "description": "Slip de bain, bonnet de piscine, regard de héros. Le groupe de la famille compte 47 membres.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_photo_chantage",
+    "title": "{autre} te fait chanter avec une photo",
+    "description": "Un petit message : « Jolie photo, non ? » Il te faut une minute pour comprendre de laquelle il parle.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_fete",
+    "title": "{autre} t'a organisé une fête… à tort",
+    "description": "Quarante invités, un gâteau licorne, et personne n'est sûr de la raison.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_pari",
+    "title": "{autre} a misé ta voiture au poker",
+    "description": "Le voisin a ta voiture, il a des plans de jardinière. Tu n'as rien signé, mais personne ne t'a demandé.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_pari_aveu",
+    "title": "{autre} a failli perdre ta voiture au poker",
+    "description": "Un aveu tardif : {autre} a mis ta voiture sur la table. Heureusement, il s'est couché.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_profil",
+    "title": "{autre} a créé un profil de rencontre à ton nom",
+    "description": "Ton téléphone vibre de messages inconnus. Tu aimes soudain les chats, apparemment.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_amende",
+    "title": "{autre} a utilisé ton nom pour une amende",
+    "description": "Une lettre officielle arrive à ton nom pour une infraction que tu n'as pas commise. Le style d'excuse sent {autre}.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_cadeau",
+    "title": "{autre} t'offre un cadeau déjà offert",
+    "description": "Même emballage, même carte, autre nom. Tu mènes l'enquête à voix haute.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_secte",
+    "title": "{autre} t'a emmené voir ses courges",
+    "description": "Un groupe qui prie des légumes et te regarde comme une recrue. {autre} salue tout le monde par son prénom.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_secte_alerte",
+    "title": "{autre} t'a mis en garde contre un groupe",
+    "description": "Tu recevais une invitation pour la Lumière du mardi. {autre} t'a dissuadé à temps, tu lui dois une courge.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_testament",
+    "title": "{autre} a trafiqué le testament",
+    "description": "Le notaire t'appelle, perplexe. Le testament porte un nom, une rature et un parfum de {autre}.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "react_chaos_testament_honnete",
+    "title": "{autre} t'a remis un testament",
+    "description": "Un yacht. Tu n'avais pas de pantalon blanc, mais tu as vite appris à vivre avec.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Le carnet de rancœur a une nouvelle page.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Un grand souffle, un grand sourire crispé.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Tout va très bien. Tout va très, très bien.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  }
+]

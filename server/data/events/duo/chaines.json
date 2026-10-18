@@ -1,0 +1,434 @@
+[
+  {
+    "id": "duo_noel_genant",
+    "title": "Un Noël vraiment gênant",
+    "description": "Le repas de Noël réunit tout le monde, y compris la mère de l'un d'eux, qui ne cesse de couver l'autre d'un sourire de jeune mariée. Les crackers explosent dans un silence tendu.",
+    "category": "relationships",
+    "target": "duo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 80
+      },
+      "duo.flags": {
+        "has": [
+          "beau_parent_de_l_autre"
+        ],
+        "not": [
+          "noel_genant_fait"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "jouer_le_jeu",
+        "title": "Jouer le jeu avec naturel",
+        "description": "Servir la dinde, éviter les regards.",
+        "effects": {
+          "duo.complicite": -4,
+          "bonheur": -2,
+          "setDuoFlags": [
+            "noel_genant_fait"
+          ]
+        }
+      },
+      {
+        "id": "tout_avouer",
+        "title": "Tout dire à table",
+        "description": "Une bûche, un aveu, une famille qui se fige.",
+        "effects": {
+          "duo.confiance": -6,
+          "duo.rivalite": 6,
+          "bonheur": 1,
+          "setDuoFlags": [
+            "noel_genant_fait"
+          ]
+        }
+      },
+      {
+        "id": "prendre_la_fuite",
+        "title": "Partir avant le fromage",
+        "description": "Les crackers explosent, les adieux restent muets.",
+        "effects": {
+          "duo.complicite": -6,
+          "bonheur": -3,
+          "setDuoFlags": [
+            "noel_genant_fait"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "duo_querelle_heritage_belle_mere",
+    "title": "Querelle d'héritage dans la belle-famille",
+    "description": "Le notaire lit un testament où la mère de famille lègue la maison à son « chéri du moment ». Tout le monde se tourne vers {moi}. Ou vers {autre}. Personne ne sait plus.",
+    "category": "relationships",
+    "target": "duo",
+    "conditions": {
+      "age": {
+        "min": 26,
+        "max": 90
+      },
+      "duo.flags": {
+        "has": [
+          "noel_genant_fait"
+        ],
+        "not": [
+          "heritage_belle_mere_fait"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "se_battre",
+        "title": "Se battre pour la maison",
+        "description": "Un avocat, un dossier épais, un voisin témoin.",
+        "effects": {
+          "argent": -500,
+          "duo.rivalite": 10,
+          "duo.confiance": -6,
+          "setDuoFlags": [
+            "heritage_belle_mere_fait"
+          ]
+        }
+      },
+      {
+        "id": "partager",
+        "title": "Se partager la maison à l'amiable",
+        "description": "Chacun une aile, chacun sa porte.",
+        "effects": {
+          "duo.complicite": 6,
+          "bonheur": 2,
+          "setDuoFlags": [
+            "heritage_belle_mere_fait"
+          ]
+        }
+      },
+      {
+        "id": "vendre",
+        "title": "Tout vendre et partager l'argent",
+        "description": "Maison vide, poches pleines, souvenirs en cartons.",
+        "effects": {
+          "argent": 4000,
+          "bonheur": -1,
+          "duo.complicite": 2,
+          "setDuoFlags": [
+            "heritage_belle_mere_fait"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "duo_reunion_demi_freres",
+    "title": "La réunion des demi-frères",
+    "description": "Depuis le test ADN, {moi} et {autre} réalisent qu'ils ont les mêmes oreilles, les mêmes rires et le même défaut de prononciation. Un dîner de famille tourne à l'enquête.",
+    "category": "relationships",
+    "target": "duo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 90
+      },
+      "duo.flags": {
+        "has": [
+          "demi_freres"
+        ],
+        "not": [
+          "reunion_demi_freres_faite"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "creuser",
+        "title": "Fouiller dans les archives de la famille",
+        "description": "Albums, lettres, un oncle suspect.",
+        "effects": {
+          "duo.complicite": 6,
+          "intelligence": 1,
+          "setDuoFlags": [
+            "reunion_demi_freres_faite"
+          ]
+        }
+      },
+      {
+        "id": "tourner_la_page",
+        "title": "Ne plus en parler",
+        "description": "Fraternité, sans l'étiquette.",
+        "effects": {
+          "bonheur": 1,
+          "duo.complicite": 2,
+          "setDuoFlags": [
+            "reunion_demi_freres_faite"
+          ]
+        }
+      },
+      {
+        "id": "t_shirts",
+        "title": "Imprimer des t-shirts assortis",
+        "description": "Une blague qui a des années d'avance.",
+        "effects": {
+          "bonheur": 3,
+          "duo.complicite": 7,
+          "argent": -40,
+          "setDuoFlags": [
+            "reunion_demi_freres_faite"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "duo_partage_loto_proces",
+    "title": "Le procès du ticket",
+    "description": "L'histoire du ticket de loto a fini devant un juge. {moi} et {autre} viennent chacun avec un avocat, une photocopie et une rancune.",
+    "category": "relationships",
+    "target": "duo",
+    "conditions": {
+      "age": {
+        "min": 21,
+        "max": 90
+      },
+      "duo.flags": {
+        "has": [
+          "ticket_loto"
+        ],
+        "not": [
+          "proces_loto_fait"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "transiger",
+        "title": "Transiger avant l'audience",
+        "description": "Un arrangement, un café, un sourire fatigué.",
+        "effects": {
+          "argent": -600,
+          "duo.complicite": 5,
+          "duo.confiance": 3,
+          "setDuoFlags": [
+            "proces_loto_fait"
+          ]
+        }
+      },
+      {
+        "id": "plaider",
+        "title": "Plaider jusqu'au bout",
+        "description": "Le juge adore ça. Les avocats aussi.",
+        "effects": {
+          "argent": -2500,
+          "duo.rivalite": 8,
+          "duo.confiance": -5,
+          "celebrite": 1,
+          "setDuoFlags": [
+            "proces_loto_fait"
+          ]
+        }
+      },
+      {
+        "id": "rire",
+        "title": "En rire devant le juge",
+        "description": "Il rit aussi, c'est son dernier dossier avant la retraite.",
+        "effects": {
+          "bonheur": 4,
+          "duo.complicite": 6,
+          "setDuoFlags": [
+            "proces_loto_fait"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "duo_froid_diner_silencieux",
+    "title": "Un dîner sans un mot",
+    "description": "Depuis des semaines, {moi} et {autre} vivent en parallèle. Ce soir, le dîner dure vingt minutes sans un seul mot. La salière sert d'interprète.",
+    "category": "relationships",
+    "target": "duo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 95
+      },
+      "duo.fache": true
+    },
+    "choices": [
+      {
+        "id": "briser_le_silence",
+        "title": "Parler le premier",
+        "description": "Un « ça va ? » qui coûte un peu d'orgueil.",
+        "effects": {
+          "duo.complicite": 7,
+          "duo.confiance": 5,
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "attendre",
+        "title": "Attendre que l'autre craque",
+        "description": "Un duel de patience où personne ne gagne.",
+        "effects": {
+          "duo.complicite": -4,
+          "bonheur": -2
+        }
+      },
+      {
+        "id": "mettre_la_musique",
+        "title": "Mettre de la musique, fort",
+        "description": "Au moins, la chanson a des paroles.",
+        "effects": {
+          "bonheur": 1,
+          "duo.complicite": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "duo_froid_reconciliation_forcee",
+    "title": "Réconciliation forcée par un tiers",
+    "description": "Un ami commun enferme {moi} et {autre} dans une cave à vin « jusqu'à ce que vous vous parliez ». Il y a du fromage, des chaises, et un sommelier désespéré.",
+    "category": "relationships",
+    "target": "duo",
+    "conditions": {
+      "age": {
+        "min": 16,
+        "max": 90
+      },
+      "duo.fache": true
+    },
+    "choices": [
+      {
+        "id": "parler",
+        "title": "Parler vraiment, enfin",
+        "description": "Les yeux dans les yeux, les verres de côté.",
+        "effects": {
+          "duo.complicite": 10,
+          "duo.confiance": 8,
+          "bonheur": 3
+        }
+      },
+      {
+        "id": "crier",
+        "title": "Se disputer à voix haute",
+        "description": "La cave a une belle acoustique.",
+        "effects": {
+          "duo.rivalite": 5,
+          "duo.complicite": -3,
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "boire",
+        "title": "Boire le vin et oublier",
+        "description": "Une méthode, comme une autre.",
+        "effects": {
+          "duo.complicite": 3,
+          "sante": -2,
+          "bonheur": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "duo_couple_demande_chaotique",
+    "title": "Une demande en mariage qui tourne mal",
+    "description": "{moi} prépare une demande en mariage grandiose pour {autre}, avec une bague, un orchestre et une montgolfière. Le vent se lève, la bague tombe dans un canal.",
+    "category": "relationships",
+    "target": "duo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 60
+      },
+      "duo.fache": false
+    },
+    "choices": [
+      {
+        "id": "dire_oui",
+        "title": "Dire oui malgré tout",
+        "description": "On pêchera la bague plus tard.",
+        "effects": {
+          "duo.statut": "maries",
+          "duo.complicite": 8,
+          "bonheur": 4,
+          "argent": -200
+        }
+      },
+      {
+        "id": "dire_non",
+        "title": "Dire non et rentrer à pied",
+        "description": "Le canal a eu raison de la magie.",
+        "effects": {
+          "duo.statut": "separes",
+          "duo.complicite": -10,
+          "duo.confiance": -6,
+          "bonheur": -5
+        }
+      },
+      {
+        "id": "en_rire",
+        "title": "Rire et remettre ça à l'année prochaine",
+        "description": "Il reste une montgolfière à rendre.",
+        "effects": {
+          "duo.complicite": 5,
+          "bonheur": 2
+        }
+      }
+    ],
+    "relationTypes": [
+      "couple"
+    ]
+  },
+  {
+    "id": "duo_froid_dernier_mot",
+    "title": "Le dernier mot",
+    "description": "La dispute dure depuis des mois. Ce soir, {moi} et {autre} ne se disputent plus pour quelque chose, mais pour savoir qui a eu le dernier mot en avril.",
+    "category": "relationships",
+    "target": "duo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 90
+      },
+      "duo.fache": true
+    },
+    "choices": [
+      {
+        "id": "rompre",
+        "title": "Partir sans se retourner",
+        "description": "Les valises, la porte, les adieux sans apothéose.",
+        "effects": {
+          "duo.statut": "separes",
+          "duo.complicite": -8,
+          "bonheur": -4
+        }
+      },
+      {
+        "id": "baisser_les_armes",
+        "title": "Baisser les armes ensemble",
+        "description": "Un rire timide, un thé tiède.",
+        "effects": {
+          "duo.complicite": 8,
+          "duo.confiance": 5,
+          "bonheur": 2
+        }
+      },
+      {
+        "id": "avocat",
+        "title": "Appeler un médiateur familial",
+        "description": "Le médiateur a vu pire.",
+        "effects": {
+          "argent": -150,
+          "duo.complicite": 3,
+          "duo.confiance": 3
+        }
+      }
+    ],
+    "relationTypes": [
+      "couple"
+    ]
+  }
+]

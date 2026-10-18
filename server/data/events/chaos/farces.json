@@ -1,0 +1,662 @@
+[
+  {
+    "id": "chaos_vengeance_piege",
+    "title": "Le carnet de rancœur s'ouvre",
+    "description": "{moi} ressort un vieux carnet noir. Une page porte le nom de {autre}, soulignée trois fois. L'heure de la revanche approche.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 12,
+        "max": 90
+      },
+      "flags": {
+        "has": [
+          "vengeance_en_attente"
+        ],
+        "not": [
+          "vengeance_faite"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "farce",
+        "title": "Une farce soignée",
+        "description": "Du film plastique sur les toilettes et un faux avis de recherche.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "La farce marche à la perfection. {autre} crie, {moi} filme.",
+            "effects": {
+              "bonheur": 5,
+              "autre.bonheur": -5,
+              "duo.rivalite": 5,
+              "setFlags": [
+                "vengeance_faite"
+              ]
+            },
+            "notifyOther": "react_chaos_vengeance"
+          },
+          {
+            "weight": 45,
+            "text": "La farce se retourne contre {moi}, qui reste coincé dans son propre piège pendant deux heures.",
+            "effects": {
+              "bonheur": -3,
+              "sante": -1,
+              "autre.bonheur": 2,
+              "setFlags": [
+                "vengeance_faite"
+              ]
+            },
+            "notifyOther": "react_chaos_vengeance"
+          }
+        ]
+      },
+      {
+        "id": "grande_vengeance",
+        "title": "La grande vengeance",
+        "description": "Une mise en scène de trois semaines, des complices, de la pâte à modeler.",
+        "outcomes": [
+          {
+            "weight": 25,
+            "text": "Le plan fonctionne, au-delà de toute attente. {autre} est humilié devant ses collègues, un traiteur et un huissier.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 2,
+              "autre.bonheur": -8,
+              "autre.argent": -500,
+              "duo.rivalite": 10,
+              "setFlags": [
+                "vengeance_faite"
+              ]
+            },
+            "notifyOther": "react_chaos_vengeance"
+          },
+          {
+            "weight": 75,
+            "text": "Au dernier moment, un complice se trompe d'adresse. Un inconnu reçoit le coup de théâtre et applaudit.",
+            "effects": {
+              "bonheur": -2,
+              "argent": -150,
+              "setFlags": [
+                "vengeance_faite"
+              ]
+            },
+            "notifyOther": "react_chaos_vengeance"
+          }
+        ]
+      },
+      {
+        "id": "abandon",
+        "title": "Fermer le carnet",
+        "description": "Le plat se mange froid, sauf quand on n'a plus faim.",
+        "effects": {
+          "bonheur": 2,
+          "duo.confiance": 3,
+          "setFlags": [
+            "vengeance_faite"
+          ]
+        },
+        "notifyOther": "react_chaos_vengeance_abandon"
+      }
+    ]
+  },
+  {
+    "id": "chaos_vengeance_retour",
+    "title": "La revanche de la revanche",
+    "description": "{autre} a remarqué la farce et prépare quelque chose. {moi} trouve un mot sur le frigo : « Ne rentre pas seul. »",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 12,
+        "max": 90
+      },
+      "flags": {
+        "has": [
+          "vengeance_faite"
+        ],
+        "not": [
+          "revanche_retour"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "affronter",
+        "title": "Affronter l'orage",
+        "description": "Se laisser faire, avec dignité.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "{autre} déverse une gerbe de confettis sur {moi}. Match nul, balai en main.",
+            "effects": {
+              "bonheur": 1,
+              "duo.complicite": 4,
+              "setFlags": [
+                "revanche_retour"
+              ]
+            },
+            "notifyOther": "react_chaos_revanche"
+          },
+          {
+            "weight": 50,
+            "text": "{autre} a mis du colorant dans la douche. {moi} sort bleu pour trois jours.",
+            "effects": {
+              "apparence": -3,
+              "bonheur": -2,
+              "setFlags": [
+                "revanche_retour"
+              ]
+            },
+            "notifyOther": "react_chaos_revanche"
+          }
+        ]
+      },
+      {
+        "id": "contre",
+        "title": "Contre-attaquer en premier",
+        "description": "Prévoir l'imprévisible.",
+        "effects": {
+          "bonheur": 2,
+          "duo.rivalite": 5,
+          "autre.bonheur": -3,
+          "setFlags": [
+            "revanche_retour"
+          ]
+        },
+        "notifyOther": "react_chaos_revanche"
+      }
+    ]
+  },
+  {
+    "id": "chaos_selfie_gene",
+    "title": "Une photo qui ne devait pas exister",
+    "description": "{moi} retrouve une photo de {autre} en slip de bain, bonnet de piscine et regard de héros. Le groupe de la famille compte 47 membres.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 70
+      }
+    },
+    "choices": [
+      {
+        "id": "poster",
+        "title": "La poster au groupe",
+        "description": "Un clic, un drame.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Cent « likes », trois « haha » de mamie. {autre} change de pays en pensée.",
+            "effects": {
+              "celebrite": 1,
+              "autre.bonheur": -5,
+              "autre.celebrite": 2,
+              "duo.rivalite": 4
+            },
+            "notifyOther": "react_chaos_photo"
+          },
+          {
+            "weight": 40,
+            "text": "La photo devient un mème et se retrouve sur un panneau publicitaire. {autre} est célèbre malgré lui.",
+            "effects": {
+              "autre.celebrite": 6,
+              "autre.bonheur": -2,
+              "bonheur": 2
+            },
+            "notifyOther": "react_chaos_photo"
+          }
+        ]
+      },
+      {
+        "id": "supprimer",
+        "title": "La supprimer sans rien dire",
+        "description": "Personne ne saura jamais.",
+        "effects": {
+          "bonheur": 1,
+          "duo.confiance": 2
+        }
+      },
+      {
+        "id": "chantage",
+        "title": "En faire un moyen de pression",
+        "description": "On ne sait jamais, ça peut servir.",
+        "effects": {
+          "argent": 200,
+          "duo.confiance": -3,
+          "autre.bonheur": -2
+        },
+        "notifyOther": "react_chaos_photo_chantage"
+      }
+    ]
+  },
+  {
+    "id": "chaos_fete_surprise_ratee",
+    "title": "Une surprise vraiment surprenante",
+    "description": "{moi} organise une fête surprise pour {autre}. Quarante invités, un gâteau en forme de licorne, et une erreur de date : ce n'est pas son anniversaire.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 10,
+        "max": 80
+      }
+    },
+    "choices": [
+      {
+        "id": "assumer",
+        "title": "Assumer l'erreur",
+        "description": "On fête quand même, c'est l'intention qui compte.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "{autre} rit, souffle les bougies de quelqu'un d'autre et déclare que c'est la meilleure fête de sa vie.",
+            "effects": {
+              "bonheur": 2,
+              "autre.bonheur": 4,
+              "duo.complicite": 6
+            },
+            "notifyOther": "react_chaos_fete"
+          },
+          {
+            "weight": 45,
+            "text": "{autre} entre, voit la foule, hurle et se réfugie dans un placard. La fête continue sans lui.",
+            "effects": {
+              "bonheur": -2,
+              "autre.bonheur": -3,
+              "autre.sante": -1
+            },
+            "notifyOther": "react_chaos_fete"
+          }
+        ]
+      },
+      {
+        "id": "fuir",
+        "title": "Éteindre les lumières et s'enfuir",
+        "description": "Quarante invités, une licorne et zéro responsable.",
+        "effects": {
+          "bonheur": -1,
+          "duo.confiance": -2
+        },
+        "notifyOther": "react_chaos_fete"
+      },
+      {
+        "id": "mentir",
+        "title": "Dire que c'était une blague",
+        "description": "Le plan B de la dernière seconde.",
+        "effects": {
+          "bonheur": -1,
+          "autre.bonheur": -2,
+          "duo.complicite": -3
+        },
+        "notifyOther": "react_chaos_fete"
+      }
+    ]
+  },
+  {
+    "id": "chaos_pari_voiture",
+    "title": "Une partie de poker, une voiture",
+    "description": "Au milieu d'une partie de poker, {moi} mise la voiture de {autre}. Il ne l'a pas demandé à {autre}. Il est un peu ivre. Il tient une paire de deux.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 21,
+        "max": 75
+      }
+    },
+    "choices": [
+      {
+        "id": "relancer",
+        "title": "Relancer encore",
+        "description": "La chance sourit aux audacieux, ou pas.",
+        "outcomes": [
+          {
+            "weight": 25,
+            "text": "Brelan de trois. La voiture reste, et un coffre de billets s'y ajoute.",
+            "effects": {
+              "argent": 3000,
+              "bonheur": 4,
+              "autre.bonheur": 1
+            },
+            "notifyOther": "react_chaos_pari"
+          },
+          {
+            "weight": 75,
+            "text": "Le voisin gagne la voiture et la transforme en jardinière devant chez lui.",
+            "effects": {
+              "argent": -300,
+              "bonheur": -3,
+              "autre.argent": -4000,
+              "autre.bonheur": -6,
+              "duo.dette": 4000
+            },
+            "notifyOther": "react_chaos_pari"
+          }
+        ]
+      },
+      {
+        "id": "se_coucher",
+        "title": "Se coucher et tout avouer",
+        "description": "Un cœur noble, une soirée gâchée.",
+        "effects": {
+          "bonheur": -1,
+          "duo.confiance": 2
+        },
+        "notifyOther": "react_chaos_pari_aveu"
+      }
+    ]
+  },
+  {
+    "id": "chaos_profil_rencontre",
+    "title": "Un profil de rencontre très inspiré",
+    "description": "{moi} crée un profil de rencontre au nom de {autre}. Description : « Aime les randonnées, les chats et les situations bizarres ». Le téléphone de {autre} vibre déjà.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 70
+      }
+    },
+    "choices": [
+      {
+        "id": "laisser_faire",
+        "title": "Laisser faire les matchs",
+        "description": "Ça ne pouvait pas mal tourner.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "{autre} rencontre quelqu'un de charmant et ne devine jamais pourquoi.",
+            "effects": {
+              "autre.bonheur": 5,
+              "bonheur": 1
+            },
+            "notifyOther": "react_chaos_profil"
+          },
+          {
+            "weight": 60,
+            "text": "{autre} reçoit quarante demandes en mariage de gens qui aiment trop les chats.",
+            "effects": {
+              "autre.bonheur": -3,
+              "autre.celebrite": 1,
+              "bonheur": 3
+            },
+            "notifyOther": "react_chaos_profil"
+          }
+        ]
+      },
+      {
+        "id": "supprimer",
+        "title": "Supprimer le profil avant le drame",
+        "description": "Un reste de décence.",
+        "effects": {
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "avouer",
+        "title": "Avouer en riant",
+        "description": "Le rire sauve de beaucoup de choses.",
+        "effects": {
+          "duo.complicite": 4,
+          "autre.bonheur": 1
+        },
+        "notifyOther": "react_chaos_profil"
+      }
+    ]
+  },
+  {
+    "id": "chaos_identite_empruntee",
+    "title": "Un nom emprunté",
+    "description": "Un contrôleur dresse une amende à « {autre} » pour avoir traversé hors des clous. Le coupable est {moi}, qui a trouvé malin de donner le nom de son meilleur ennemi.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 16,
+        "max": 80
+      }
+    },
+    "choices": [
+      {
+        "id": "payer",
+        "title": "Payer l'amende et se taire",
+        "description": "Un petit prix pour une grande tranquillité.",
+        "effects": {
+          "argent": -135,
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "laisser",
+        "title": "Laisser l'amende suivre son cours",
+        "description": "Le courrier arrive chez {autre}.",
+        "effects": {
+          "autre.argent": -135,
+          "autre.bonheur": -3,
+          "duo.rivalite": 4
+        },
+        "notifyOther": "react_chaos_amende"
+      },
+      {
+        "id": "enchainer",
+        "title": "Recommencer pour voir",
+        "description": "Le nom de {autre} sur trois PV différents.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "{autre} reçoit les trois, soupire et paie. Un jour, il saura.",
+            "effects": {
+              "bonheur": 2,
+              "autre.argent": -405,
+              "autre.bonheur": -4,
+              "duo.confiance": -5
+            },
+            "notifyOther": "react_chaos_amende"
+          },
+          {
+            "weight": 50,
+            "text": "Un agent flaire l'arnaque et fait arrêter {moi} au guichet de la mairie.",
+            "effects": {
+              "argent": -450,
+              "bonheur": -3,
+              "autre.bonheur": 1
+            },
+            "notifyOther": "react_chaos_amende"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaos_cadeau_recycle",
+    "title": "Le cadeau voyageur",
+    "description": "{moi} offre à {autre} un cadeau déjà reçu deux fois, avec le papier d'origine, une carte de voeux jamais lue et un petit mot au nom d'un inconnu.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 8,
+        "max": 90
+      }
+    },
+    "choices": [
+      {
+        "id": "assumer",
+        "title": "Assumer le recyclage",
+        "description": "Le geste écologique du siècle.",
+        "effects": {
+          "bonheur": 1,
+          "autre.bonheur": -1
+        },
+        "notifyOther": "react_chaos_cadeau"
+      },
+      {
+        "id": "mentir",
+        "title": "Jurer qu'il vient d'être acheté",
+        "description": "Aucune preuve, un peu d'aplomb.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "{autre} est ému aux larmes. {moi} n'ose plus le regarder en face.",
+            "effects": {
+              "bonheur": -1,
+              "autre.bonheur": 3
+            }
+          },
+          {
+            "weight": 50,
+            "text": "{autre} retrouve la carte, lit le nom de l'inconnu et fait le calcul à voix haute.",
+            "effects": {
+              "bonheur": -3,
+              "autre.bonheur": -3,
+              "duo.confiance": -4
+            },
+            "notifyOther": "react_chaos_cadeau"
+          }
+        ]
+      },
+      {
+        "id": "racheter",
+        "title": "Acheter un vrai cadeau",
+        "description": "La dépense du repentir.",
+        "effects": {
+          "argent": -80,
+          "duo.complicite": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "chaos_secte_recrutement",
+    "title": "Une invitation à rejoindre la Lumière du mardi",
+    "description": "{moi} rejoint par erreur un groupe qui prie des courges. Le gourou promet une réduction à qui recrute un ami. {autre} a l'air d'un ami.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 80
+      }
+    },
+    "choices": [
+      {
+        "id": "recruter",
+        "title": "Recruter {autre}",
+        "description": "Un tract, un sourire, une courge.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "{autre} s'y fait et devient responsable du potager. Les courges n'ont jamais été aussi belles.",
+            "effects": {
+              "argent": 150,
+              "bonheur": 2,
+              "autre.bonheur": 3,
+              "duo.complicite": 3
+            },
+            "notifyOther": "react_chaos_secte"
+          },
+          {
+            "weight": 50,
+            "text": "{autre} y laisse 800 euros, un week-end et une partie de sa dignité.",
+            "effects": {
+              "argent": 150,
+              "autre.argent": -800,
+              "autre.bonheur": -5,
+              "duo.confiance": -6
+            },
+            "notifyOther": "react_chaos_secte"
+          }
+        ]
+      },
+      {
+        "id": "quitter",
+        "title": "Quitter discrètement",
+        "description": "Prétexte : rendez-vous chez le dentiste.",
+        "effects": {
+          "bonheur": 1
+        }
+      },
+      {
+        "id": "prevenir",
+        "title": "Alerter {autre} pour qu'il évite le groupe",
+        "description": "Un ami vaut mieux qu'une réduction.",
+        "effects": {
+          "duo.confiance": 4,
+          "bonheur": 1
+        },
+        "notifyOther": "react_chaos_secte_alerte"
+      }
+    ]
+  },
+  {
+    "id": "chaos_faux_testament",
+    "title": "Le testament retrouvé dans un tiroir",
+    "description": "Dans la bibliothèque d'un oncle lointain, {moi} trouve un testament où il lègue un yacht à {autre}. {moi} possède un stylo et beaucoup d'imagination.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 85
+      }
+    },
+    "choices": [
+      {
+        "id": "falsifier",
+        "title": "Falsifier le nom",
+        "description": "Une rature, un autre prénom, un yacht dans l'allée.",
+        "outcomes": [
+          {
+            "weight": 35,
+            "text": "Personne ne remarque. Le yacht est à {moi}, et on y fait un barbecue.",
+            "effects": {
+              "argent": 12000,
+              "bonheur": 5,
+              "autre.bonheur": -6,
+              "duo.confiance": -8,
+              "duo.rivalite": 6
+            },
+            "notifyOther": "react_chaos_testament"
+          },
+          {
+            "weight": 65,
+            "text": "Le notaire repère la faute d'orthographe. {moi} signe sous caméra, et {autre} a tout vu.",
+            "effects": {
+              "argent": -400,
+              "bonheur": -4,
+              "autre.bonheur": -2,
+              "duo.confiance": -6
+            },
+            "notifyOther": "react_chaos_testament"
+          }
+        ]
+      },
+      {
+        "id": "remettre",
+        "title": "Remettre le testament à {autre}",
+        "description": "Un petit moment d'honnêteté.",
+        "effects": {
+          "duo.confiance": 6,
+          "autre.argent": 6000,
+          "bonheur": 1
+        },
+        "notifyOther": "react_chaos_testament_honnete"
+      },
+      {
+        "id": "brule",
+        "title": "Brûler le testament",
+        "description": "Le feu règle les problèmes de paperasse.",
+        "effects": {
+          "bonheur": -1,
+          "duo.confiance": -2
+        },
+        "notifyOther": "react_chaos_testament"
+      }
+    ]
+  }
+]

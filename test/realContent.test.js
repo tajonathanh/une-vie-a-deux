@@ -50,3 +50,20 @@ test('solo events: counts per age band, prison, traits', () => {
     assert.ok(n >= 1 && n <= 3, `trait ${t.id} : ${n} événement(s)`);
   }
 });
+
+test('chaos events: count, no mort, each notifies the other, new duo events', () => {
+  const c = loadContent();
+  const chaos = c.events.filter((e) => e.category === 'chaos');
+  assert.ok(chaos.length >= 20, `chaos : ${chaos.length}`);
+  const effectsOf = (ch) => [ch.effects, ...(ch.outcomes || []).map((o) => o.effects)];
+  const notifies = (ch) => [ch.notifyOther, ...(ch.outcomes || []).map((o) => o.notifyOther)].some(Boolean);
+  for (const e of chaos) {
+    assert.ok(e.target === 'solo', `${e.id} : cible`);
+    assert.ok(e.options.some(notifies), `${e.id} : pas de notifyOther`);
+    for (const ch of e.options) for (const fx of effectsOf(ch)) assert.ok(!('mort' in (fx || {})), `${e.id}/${ch.id} : mort interdit`);
+  }
+  const duo = c.events.filter((e) => e.target === 'duo' && e.file.includes('duo'));
+  assert.ok(duo.filter((e) => e.id.startsWith('duo_')).length >= 5, 'nouveaux événements duo');
+  assert.ok(c.events.some((e) => e.target === 'duo' && e.conditions['duo.fache'] === true && e.id.startsWith('duo_')), 'variante froide');
+  assert.ok(c.events.some((e) => e.id.startsWith('duo_') && e.relationTypes?.includes('couple')), 'événement couple');
+});

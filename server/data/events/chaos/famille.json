@@ -1,0 +1,452 @@
+[
+  {
+    "id": "chaos_mere_de_l_autre",
+    "title": "Un coup de foudre très mal placé",
+    "description": "{moi} croise {autre.mere} à un mariage. Le regard dure une seconde de trop, la danse trois chansons de plus. Le problème est de famille.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 70
+      },
+      "autre.pnj.mere": {
+        "exists": true
+      }
+    },
+    "choices": [
+      {
+        "id": "avouer",
+        "title": "Avouer ses sentiments",
+        "description": "Un bouquet, un discours, aucun plan B.",
+        "outcomes": [
+          {
+            "weight": 35,
+            "text": "{autre.mere} dit oui avec un rire de cinéma. Le dimanche en famille va devenir spécial.",
+            "effects": {
+              "bonheur": 5,
+              "autre.bonheur": -6,
+              "setFlags": [
+                "beau_parent_de_l_autre"
+              ],
+              "setDuoFlags": [
+                "beau_parent_de_l_autre"
+              ],
+              "duo.confiance": -6
+            },
+            "notifyOther": "react_chaos_mere"
+          },
+          {
+            "weight": 45,
+            "text": "{autre.mere} refuse poliment, puis raconte tout à {autre} entre la poire et le fromage.",
+            "effects": {
+              "bonheur": -4,
+              "autre.bonheur": -3,
+              "duo.confiance": -4
+            },
+            "notifyOther": "react_chaos_mere"
+          },
+          {
+            "weight": 20,
+            "text": "{autre.mere} éclate de rire pendant quatre minutes et le dit à toute la famille. Légende immédiate.",
+            "effects": {
+              "celebrite": 2,
+              "bonheur": -3,
+              "autre.bonheur": -2
+            },
+            "notifyOther": "react_chaos_mere"
+          }
+        ]
+      },
+      {
+        "id": "fuir",
+        "title": "Quitter la fête en courant",
+        "description": "Prétexte : un chat à nourrir. Aucun chat.",
+        "effects": {
+          "bonheur": -1,
+          "duo.confiance": 1
+        }
+      },
+      {
+        "id": "chanson",
+        "title": "Lui dédier une chanson au karaoké",
+        "description": "Il y a des idées qu'on ne devrait pas avoir devant un micro.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Tout le monde a compris. Personne n'a rien dit. {autre} fixe son verre.",
+            "effects": {
+              "celebrite": 1,
+              "autre.bonheur": -4,
+              "duo.complicite": -4
+            },
+            "notifyOther": "react_chaos_mere"
+          },
+          {
+            "weight": 40,
+            "text": "La chanson est tellement fausse que tout le monde pense à une blague. Sauvé par le manque de talent.",
+            "effects": {
+              "bonheur": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaos_conjoint_te_drague",
+    "title": "Le conjoint de l'autre fait des yeux doux",
+    "description": "{autre.conjoint} glisse un message à {moi} : « T'as vu ma photo de profil ? Elle est pour toi. » La situation est déjà mal engagée.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 75
+      },
+      "autre.pnj.conjoint": {
+        "exists": true
+      }
+    },
+    "choices": [
+      {
+        "id": "repousser",
+        "title": "Répondre non et bloquer",
+        "description": "La décence, c'est tendance.",
+        "effects": {
+          "duo.confiance": 3,
+          "autre.bonheur": -2
+        },
+        "notifyOther": "react_chaos_conjoint_balance"
+      },
+      {
+        "id": "flirter",
+        "title": "Répondre « pourquoi pas »",
+        "description": "Ce n'est pas bien. Ça fait pourtant du bien.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "Un verre, deux verres, puis un secret qui pèse très lourd.",
+            "effects": {
+              "bonheur": 4,
+              "setFlags": [
+                "aventure_avec_conjoint"
+              ],
+              "duo.confiance": -8,
+              "autre.bonheur": -5
+            },
+            "notifyOther": "react_chaos_conjoint"
+          },
+          {
+            "weight": 35,
+            "text": "C'était un test de fidélité organisé par {autre}. {moi} a échoué avec les honneurs.",
+            "effects": {
+              "bonheur": -4,
+              "duo.confiance": -10,
+              "duo.rivalite": 5
+            },
+            "notifyOther": "react_chaos_conjoint"
+          },
+          {
+            "weight": 20,
+            "text": "{autre.conjoint} s'est trompé de destinataire. Il pensait écrire à un plombier.",
+            "effects": {
+              "bonheur": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "capture",
+        "title": "Faire une capture d'écran pour {autre}",
+        "description": "Elle part avant que le dessert refroidisse.",
+        "effects": {
+          "duo.confiance": 6,
+          "duo.complicite": 3,
+          "autre.bonheur": -4
+        },
+        "notifyOther": "react_chaos_conjoint_balance"
+      }
+    ]
+  },
+  {
+    "id": "chaos_test_adn",
+    "title": "Un test ADN offert à Noël",
+    "description": "{moi} reçoit un kit ADN en cadeau et, par curiosité, y glisse un cheveu de {autre}. Le laboratoire appelle : il y a un souci de lien.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 80
+      }
+    },
+    "choices": [
+      {
+        "id": "annoncer",
+        "title": "Annoncer le résultat à {autre}",
+        "description": "Vous êtes demi-frères ou demi-sœurs. Surprise.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Un long silence, puis un câlin gêné. Les photos d'enfance prennent un sens nouveau.",
+            "effects": {
+              "bonheur": 1,
+              "autre.bonheur": 1,
+              "duo.complicite": 6,
+              "setDuoFlags": [
+                "demi_freres"
+              ]
+            },
+            "notifyOther": "react_chaos_adn"
+          },
+          {
+            "weight": 45,
+            "text": "{autre} exige un deuxième test, puis un troisième, puis un avocat.",
+            "effects": {
+              "duo.rivalite": 8,
+              "duo.confiance": -5,
+              "autre.bonheur": -4,
+              "setDuoFlags": [
+                "demi_freres"
+              ]
+            },
+            "notifyOther": "react_chaos_adn"
+          }
+        ]
+      },
+      {
+        "id": "cacher",
+        "title": "Garder ça pour soi",
+        "description": "Certaines choses ne se disent qu'à la retraite.",
+        "effects": {
+          "bonheur": -3,
+          "setFlags": [
+            "secret_adn"
+          ]
+        },
+        "notifyOther": "react_chaos_adn_soupcon"
+      },
+      {
+        "id": "refaire",
+        "title": "Refaire le test, par prudence",
+        "description": "Le labo a peut-être confondu avec le chien.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Même résultat. Le labo envoie un coupon de réduction de consolation.",
+            "effects": {
+              "argent": -90,
+              "setDuoFlags": [
+                "demi_freres"
+              ]
+            },
+            "notifyOther": "react_chaos_adn"
+          },
+          {
+            "weight": 30,
+            "text": "Cette fois, le résultat dit « cousins éloignés ». Tout le monde respire, personne n'y croit.",
+            "effects": {
+              "bonheur": 3,
+              "duo.complicite": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaos_pere_investisseur",
+    "title": "Le père de l'autre croit au projet",
+    "description": "{moi} présente une idée d'entreprise à {autre.pere}, qui sort son chéquier avant la fin de la phrase. Le projet est un élevage d'escargots de luxe.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 60
+      },
+      "autre.pnj.pere": {
+        "exists": true
+      }
+    },
+    "choices": [
+      {
+        "id": "prendre",
+        "title": "Prendre le chèque",
+        "description": "L'escargot rapporte, en théorie.",
+        "outcomes": [
+          {
+            "weight": 30,
+            "text": "Les escargots se vendent comme des petits pains. Une star régionale est née.",
+            "effects": {
+              "argent": 4000,
+              "celebrite": 2,
+              "autre.bonheur": 1
+            },
+            "notifyOther": "react_chaos_pere"
+          },
+          {
+            "weight": 70,
+            "text": "Les escargots s'échappent un par un. L'enclos est vide le mardi, le chèque aussi.",
+            "effects": {
+              "argent": -1200,
+              "duo.dette": 1500,
+              "autre.bonheur": -3
+            },
+            "notifyOther": "react_chaos_pere"
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Refuser et rester honnête",
+        "description": "L'escargot attendra.",
+        "effects": {
+          "bonheur": 1,
+          "duo.confiance": 3
+        },
+        "notifyOther": "react_chaos_pere_fier"
+      },
+      {
+        "id": "arnaque",
+        "title": "Gonfler le budget et garder la différence",
+        "description": "Le plan parfait, jusqu'à la facture.",
+        "effects": {
+          "argent": 2500,
+          "duo.confiance": -6,
+          "bonheur": -1
+        },
+        "notifyOther": "react_chaos_pere"
+      }
+    ]
+  },
+  {
+    "id": "chaos_ex_invite",
+    "title": "Un dîner avec l'ex de l'autre",
+    "description": "{moi} invite {autre.ex} à dîner, officiellement pour « mettre les choses à plat ». La table est pour quatre, les chandelles sont pour deux.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 70
+      },
+      "autre.pnj.ex": {
+        "exists": true
+      }
+    },
+    "choices": [
+      {
+        "id": "cuisiner",
+        "title": "Cuisiner soi-même",
+        "description": "Un gratin dont la forme rappelle un jugement.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Le gratin est bon. {autre.ex} reste jusqu'à minuit et raconte des choses sur {autre}.",
+            "effects": {
+              "bonheur": 2,
+              "autre.bonheur": -3,
+              "duo.complicite": -3
+            },
+            "notifyOther": "react_chaos_ex"
+          },
+          {
+            "weight": 50,
+            "text": "Le gratin est cru. {autre.ex} part avant le dessert avec une bonne histoire pour {autre}.",
+            "effects": {
+              "bonheur": -2,
+              "autre.bonheur": -2
+            },
+            "notifyOther": "react_chaos_ex"
+          }
+        ]
+      },
+      {
+        "id": "annuler",
+        "title": "Annuler au dernier moment",
+        "description": "Un SMS, une excuse, un oubli feint.",
+        "effects": {
+          "bonheur": -1
+        },
+        "notifyOther": "react_chaos_ex"
+      },
+      {
+        "id": "tout_dire",
+        "title": "Tout raconter à {autre} en direct",
+        "description": "Cuisine, couteaux et vérité.",
+        "effects": {
+          "duo.confiance": 4,
+          "duo.complicite": 2,
+          "autre.bonheur": -2
+        },
+        "notifyOther": "react_chaos_ex"
+      }
+    ]
+  },
+  {
+    "id": "chaos_secret_ami",
+    "title": "Le secret de l'ami de l'autre",
+    "description": "{autre.ami} confie un secret à {moi}, sous serment, devant un seul témoin : un poisson rouge. Le secret concerne {autre}.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 16,
+        "max": 75
+      },
+      "autre.pnj.ami": {
+        "exists": true
+      }
+    },
+    "choices": [
+      {
+        "id": "garder",
+        "title": "Garder le secret",
+        "description": "Tombe dans le puits, bouche cousue.",
+        "effects": {
+          "bonheur": -1,
+          "duo.confiance": -1
+        },
+        "notifyOther": "react_chaos_secret"
+      },
+      {
+        "id": "parler",
+        "title": "Le répéter à {autre}",
+        "description": "Un secret ne vaut que s'il est partagé, dit-on.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "{autre} remercie {moi} et rompt avec son ami dans l'heure. La loyauté a un prix.",
+            "effects": {
+              "duo.confiance": 6,
+              "autre.bonheur": -4
+            },
+            "notifyOther": "react_chaos_secret"
+          },
+          {
+            "weight": 50,
+            "text": "{autre} n'en croit pas un mot et accuse {moi} de jalousie. L'ami nie en pleurant.",
+            "effects": {
+              "duo.confiance": -6,
+              "duo.rivalite": 4,
+              "autre.bonheur": -2
+            },
+            "notifyOther": "react_chaos_secret"
+          }
+        ]
+      },
+      {
+        "id": "chantage",
+        "title": "Le garder… contre un petit service",
+        "description": "Un secret, ça se monnaye.",
+        "effects": {
+          "argent": 400,
+          "duo.confiance": -3
+        },
+        "notifyOther": "react_chaos_secret"
+      }
+    ]
+  }
+]

@@ -1,0 +1,635 @@
+[
+  {
+    "id": "chaos_loto_meme_ticket",
+    "title": "Le même ticket gagnant",
+    "description": "{moi} et {autre} découvrent qu'ils ont chacun gagné au loto avec le même ticket. Il n'existe qu'un exemplaire, et il est dans la main de {moi}.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 21,
+        "max": 80
+      }
+    },
+    "choices": [
+      {
+        "id": "partager",
+        "title": "Couper le gain en deux",
+        "description": "Un geste noble, un peu douloureux.",
+        "effects": {
+          "argent": 25000,
+          "autre.argent": 25000,
+          "duo.confiance": 8,
+          "duo.complicite": 5,
+          "bonheur": 3,
+          "setDuoFlags": [
+            "ticket_loto"
+          ]
+        },
+        "notifyOther": "react_chaos_loto_partage"
+      },
+      {
+        "id": "tout_garder",
+        "title": "Encaisser seul, en silence",
+        "description": "Le ticket a toujours été le sien, non ?",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Le guichet paie sans poser de question. {autre} découvre la vérité par le journal local.",
+            "effects": {
+              "argent": 50000,
+              "bonheur": 4,
+              "duo.confiance": -12,
+              "autre.bonheur": -6,
+              "setDuoFlags": [
+                "ticket_loto"
+              ]
+            },
+            "notifyOther": "react_chaos_loto_vol"
+          },
+          {
+            "weight": 40,
+            "text": "Le ticket est avalé par la machine à laver. Personne ne gagne rien, tout le monde se soupçonne.",
+            "effects": {
+              "argent": -50,
+              "duo.confiance": -5,
+              "duo.rivalite": 5,
+              "setDuoFlags": [
+                "ticket_loto"
+              ]
+            },
+            "notifyOther": "react_chaos_loto_vol"
+          }
+        ]
+      },
+      {
+        "id": "photocopie",
+        "title": "Faire une photocopie et encaisser deux fois",
+        "description": "Une idée de génie, ou presque.",
+        "outcomes": [
+          {
+            "weight": 15,
+            "text": "Le guichet paie deux fois. Personne ne comprend, le guichetier moins que les autres.",
+            "effects": {
+              "argent": 50000,
+              "autre.argent": 50000,
+              "celebrite": 3,
+              "setDuoFlags": [
+                "ticket_loto"
+              ]
+            },
+            "notifyOther": "react_chaos_loto_partage"
+          },
+          {
+            "weight": 85,
+            "text": "Le guichet repère la photocopie. L'amende est salée, le ticket annulé.",
+            "effects": {
+              "argent": -2000,
+              "bonheur": -4,
+              "autre.bonheur": -2,
+              "setDuoFlags": [
+                "ticket_loto"
+              ]
+            },
+            "notifyOther": "react_chaos_loto_vol"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaos_autre_patron",
+    "title": "L'autre devient le patron",
+    "description": "Un lundi matin, {autre} débarque dans le bureau de {moi} avec un badge « Directeur » et un sourire plein de dents. C'est son premier jour, et le dernier de la liberté de {moi}.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 62
+      },
+      "metier": {
+        "not": null
+      }
+    },
+    "choices": [
+      {
+        "id": "lecher",
+        "title": "Faire la lèche",
+        "description": "Du café, des compliments, un sourire tendu.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Ça marche. Une prime tombe, avec une tape dans le dos que {moi} n'oubliera pas.",
+            "effects": {
+              "argent": 1500,
+              "bonheur": -2,
+              "autre.bonheur": 2,
+              "setFlags": [
+                "sous_les_ordres_de_l_autre"
+              ]
+            },
+            "notifyOther": "react_chaos_patron"
+          },
+          {
+            "weight": 50,
+            "text": "{autre} flaire la manœuvre et en profite : trois dossiers de plus, aucune prime.",
+            "effects": {
+              "bonheur": -4,
+              "duo.rivalite": 4,
+              "setFlags": [
+                "sous_les_ordres_de_l_autre"
+              ]
+            },
+            "notifyOther": "react_chaos_patron"
+          }
+        ]
+      },
+      {
+        "id": "saboter",
+        "title": "Saboter discrètement",
+        "description": "Une imprimante en panne ici, un dossier perdu là.",
+        "effects": {
+          "bonheur": 2,
+          "autre.bonheur": -4,
+          "duo.rivalite": 6,
+          "setFlags": [
+            "sous_les_ordres_de_l_autre"
+          ]
+        },
+        "notifyOther": "react_chaos_patron_sabotage"
+      },
+      {
+        "id": "demissionner",
+        "title": "Poser sa démission en pleine réunion",
+        "description": "Fracas, applaudissements, chômage.",
+        "effects": {
+          "metier": null,
+          "bonheur": 3,
+          "argent": -300,
+          "autre.bonheur": -2
+        },
+        "notifyOther": "react_chaos_patron"
+      }
+    ]
+  },
+  {
+    "id": "chaos_tu_deviens_patron",
+    "title": "Le nouveau chef s'appelle {moi}",
+    "description": "Une promotion fulgurante place {moi} à la tête du service où travaille {autre}. Le pot de départ de l'ancien chef sent déjà la revanche.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 62
+      },
+      "metier": {
+        "not": null
+      },
+      "autre.metier": {
+        "not": null
+      }
+    },
+    "choices": [
+      {
+        "id": "fair_play",
+        "title": "Rester juste et équitable",
+        "description": "La hiérarchie, ça ne se commente pas.",
+        "effects": {
+          "argent": 1200,
+          "bonheur": 2,
+          "duo.confiance": 2
+        },
+        "notifyOther": "react_chaos_patron_juste"
+      },
+      {
+        "id": "petits_pouvoirs",
+        "title": "Profiter un peu du pouvoir",
+        "description": "Réunions à 8 h, dossiers en retard, tampon rouge.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Le service tourne bien, {autre} tourne en rond. Rien de grave, tout de pénible.",
+            "effects": {
+              "argent": 1500,
+              "bonheur": 3,
+              "autre.bonheur": -5,
+              "duo.rivalite": 7,
+              "setFlags": [
+                "patron_de_l_autre"
+              ]
+            },
+            "notifyOther": "react_chaos_patron_tyran"
+          },
+          {
+            "weight": 30,
+            "text": "Une mutinerie éclate. {moi} se retrouve enfermé dans l'ascenseur avec une plante verte.",
+            "effects": {
+              "bonheur": -3,
+              "celebrite": 1,
+              "setFlags": [
+                "patron_de_l_autre"
+              ]
+            },
+            "notifyOther": "react_chaos_patron_tyran"
+          }
+        ]
+      },
+      {
+        "id": "licencier",
+        "title": "Licencier {autre} pour « restructuration »",
+        "description": "Le mot est joli, la lettre est sèche.",
+        "effects": {
+          "argent": 800,
+          "bonheur": 1,
+          "duo.confiance": -15,
+          "duo.rivalite": 10,
+          "autre.bonheur": -8,
+          "setFlags": [
+            "patron_de_l_autre"
+          ]
+        },
+        "notifyOther": "react_chaos_licenciement"
+      }
+    ]
+  },
+  {
+    "id": "chaos_patron_licencie_tu",
+    "title": "L'entretien d'évaluation",
+    "description": "{autre}, devenu patron, convoque {moi} pour un « point rapide ». Le point dure quarante minutes et se termine avec un classeur rouge.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 65
+      },
+      "flags": {
+        "has": [
+          "sous_les_ordres_de_l_autre"
+        ],
+        "not": [
+          "evaluation_faite"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "accepter",
+        "title": "Accepter les critiques",
+        "description": "Le classeur contient des arguments solides.",
+        "effects": {
+          "bonheur": -2,
+          "intelligence": 1,
+          "setFlags": [
+            "evaluation_faite"
+          ]
+        },
+        "notifyOther": "react_chaos_evaluation"
+      },
+      {
+        "id": "contre_attaque",
+        "title": "Sortir son propre classeur",
+        "description": "Plus gros, plus rouge, plus rancunier.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "{autre} lit en silence et accorde une augmentation. Le classeur de {moi} était mieux relié.",
+            "effects": {
+              "argent": 1200,
+              "bonheur": 3,
+              "autre.bonheur": -2,
+              "setFlags": [
+                "evaluation_faite"
+              ]
+            },
+            "notifyOther": "react_chaos_evaluation"
+          },
+          {
+            "weight": 60,
+            "text": "{autre} licencie {moi} sur-le-champ, avec un sourire de loup en cravate.",
+            "effects": {
+              "metier": null,
+              "argent": -500,
+              "bonheur": -5,
+              "autre.bonheur": 2,
+              "setFlags": [
+                "evaluation_faite"
+              ]
+            },
+            "notifyOther": "react_chaos_evaluation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaos_mafia_contrat",
+    "title": "Une offre qu'on ne peut pas refuser",
+    "description": "Un homme en costume trop large dépose une enveloppe devant {moi} : la mafia cherche quelqu'un de discret pour « régler le cas » de {autre}. L'enveloppe est épaisse, la voix est polie.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 21,
+        "max": 70
+      }
+    },
+    "choices": [
+      {
+        "id": "prevenir",
+        "title": "Prévenir {autre}",
+        "description": "Le contrat est refusé, la loyauté aussi.",
+        "effects": {
+          "duo.confiance": 10,
+          "duo.complicite": 6,
+          "bonheur": -2,
+          "argent": -400,
+          "autre.bonheur": -3
+        },
+        "notifyOther": "react_chaos_mafia_prevenu"
+      },
+      {
+        "id": "fuir_avec_acompte",
+        "title": "Prendre l'acompte et disparaître",
+        "description": "Un grand classique, avec des conséquences en retard.",
+        "effects": {
+          "argent": 6000,
+          "bonheur": 2,
+          "duo.confiance": -3,
+          "setFlags": [
+            "contrat_mafia"
+          ]
+        },
+        "notifyOther": "react_chaos_mafia_ignore"
+      },
+      {
+        "id": "essayer",
+        "title": "Essayer de s'en occuper",
+        "description": "Avec zèle et aucune compétence.",
+        "outcomes": [
+          {
+            "weight": 35,
+            "text": "{moi} offre à {autre} un colis piégé : c'est un gâteau, et il est délicieux. La mafia est furieuse.",
+            "effects": {
+              "argent": 6000,
+              "bonheur": 2,
+              "autre.bonheur": 3,
+              "duo.complicite": 3,
+              "setFlags": [
+                "contrat_mafia"
+              ]
+            },
+            "notifyOther": "react_chaos_mafia_rate"
+          },
+          {
+            "weight": 35,
+            "text": "Le plan : une glissade sur une peau de banane. Résultat : {moi} glisse, {autre} rit pendant dix minutes.",
+            "effects": {
+              "sante": -3,
+              "argent": 6000,
+              "autre.bonheur": 2,
+              "setFlags": [
+                "contrat_mafia"
+              ]
+            },
+            "notifyOther": "react_chaos_mafia_rate"
+          },
+          {
+            "weight": 30,
+            "text": "Un mauvais code, une fausse adresse. {moi} sonne chez une retraitée, qui lui sert du café et lui fait raconter sa vie.",
+            "effects": {
+              "bonheur": 3,
+              "argent": 6000,
+              "setFlags": [
+                "contrat_mafia"
+              ]
+            },
+            "notifyOther": "react_chaos_mafia_rate"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaos_mafia_relance",
+    "title": "La mafia veut son argent",
+    "description": "Un homme en costume trop large attend {moi} devant la porte. L'acompte de la dernière fois est devenu un sujet de conversation.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 21,
+        "max": 75
+      },
+      "flags": {
+        "has": [
+          "contrat_mafia"
+        ],
+        "not": [
+          "mafia_reglee"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "rembourser",
+        "title": "Rembourser avec les intérêts",
+        "description": "La paix a un prix et un reçu.",
+        "effects": {
+          "argent": -7000,
+          "bonheur": 2,
+          "setFlags": [
+            "mafia_reglee"
+          ]
+        }
+      },
+      {
+        "id": "balancer",
+        "title": "Balancer {autre} comme excuse",
+        "description": "Ça ne s'invente pas, et c'est déjà dit.",
+        "effects": {
+          "argent": -2000,
+          "duo.confiance": -12,
+          "bonheur": -2,
+          "setFlags": [
+            "mafia_reglee"
+          ]
+        },
+        "notifyOther": "react_chaos_mafia_balance"
+      },
+      {
+        "id": "cacher",
+        "title": "Se cacher chez {autre}",
+        "description": "Dans la penderie, entre deux manteaux.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "{autre} ouvre la penderie, soupire et sert le thé. Le costume trop large repart bredouille.",
+            "effects": {
+              "bonheur": 2,
+              "duo.complicite": 8,
+              "duo.dette": -300,
+              "autre.bonheur": -2,
+              "setFlags": [
+                "mafia_reglee"
+              ]
+            },
+            "notifyOther": "react_chaos_mafia_cache"
+          },
+          {
+            "weight": 50,
+            "text": "Le costume trop large s'invite et dîne avec eux. Il a du goût, il revient le dimanche suivant.",
+            "effects": {
+              "argent": -1500,
+              "autre.bonheur": -4,
+              "duo.rivalite": 4,
+              "setFlags": [
+                "mafia_reglee"
+              ]
+            },
+            "notifyOther": "react_chaos_mafia_cache"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaos_echange_corps",
+    "title": "Un petit échange de corps",
+    "description": "Une vieille dame distraite renverse une potion sur {moi} et {autre} à la fois. Le temps de cligner des yeux, chacun est dans la peau de l'autre. Pour un tour seulement, dit la vieille dame, sans conviction.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 15,
+        "max": 90
+      },
+      "duo.flags": {
+        "not": [
+          "echange_corps"
+        ]
+      }
+    },
+    "choices": [
+      {
+        "id": "profiter",
+        "title": "En profiter à fond",
+        "description": "Dépenses, regrets, photos compromettantes.",
+        "effects": {
+          "echangeCorps": true,
+          "argent": -600,
+          "bonheur": 3,
+          "autre.bonheur": -2
+        },
+        "notifyOther": "react_chaos_corps"
+      },
+      {
+        "id": "prendre_soin",
+        "title": "Prendre soin du corps de l'autre",
+        "description": "Hydratation, sommeil, massage de nuque.",
+        "effects": {
+          "echangeCorps": true,
+          "bonheur": 1,
+          "autre.sante": 2,
+          "duo.complicite": 6
+        },
+        "notifyOther": "react_chaos_corps_soin"
+      },
+      {
+        "id": "tout_casser",
+        "title": "Tester les limites du corps de l'autre",
+        "description": "Marathon, cascades, dégustation de piment.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "{moi} grimpe un mur, saute dans une rivière, finit en vedette locale. Le corps de {autre} a besoin de vacances.",
+            "effects": {
+              "echangeCorps": true,
+              "celebrite": 3,
+              "autre.sante": -4,
+              "autre.bonheur": -2
+            },
+            "notifyOther": "react_chaos_corps"
+          },
+          {
+            "weight": 40,
+            "text": "Le corps de {autre} a une allergie aux crevettes dont personne ne savait rien.",
+            "effects": {
+              "echangeCorps": true,
+              "sante": -3,
+              "autre.sante": -3,
+              "duo.rivalite": 4
+            },
+            "notifyOther": "react_chaos_corps"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaos_fantome_hante",
+    "title": "Le fantôme de {autre} fait des siennes",
+    "description": "{autre} n'est plus de ce monde, mais pas tout à fait absent. La maison de {moi} claque des portes, déplace les chaussettes et chante faux à 3 h du matin.",
+    "category": "chaos",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 100
+      },
+      "autre.vivant": false,
+      "vivant": true
+    },
+    "choices": [
+      {
+        "id": "exorciste",
+        "title": "Appeler un exorciste",
+        "description": "Cinquante euros de l'heure, eau bénite incluse.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "L'exorciste repart en courant, avec un nouveau cheveu blanc. Le fantôme garde la maison.",
+            "effects": {
+              "argent": -200,
+              "bonheur": -1
+            },
+            "notifyOther": "react_chaos_fantome"
+          },
+          {
+            "weight": 50,
+            "text": "Le fantôme et l'exorciste sympathisent, boivent du thé, finissent par échanger des recettes.",
+            "effects": {
+              "argent": -200,
+              "bonheur": 3,
+              "duo.complicite": 3
+            },
+            "notifyOther": "react_chaos_fantome"
+          }
+        ]
+      },
+      {
+        "id": "discuter",
+        "title": "Parler avec le fantôme",
+        "description": "Il a beaucoup de choses à dire, notamment sur le ménage.",
+        "effects": {
+          "bonheur": 3,
+          "duo.complicite": 6,
+          "intelligence": 1
+        },
+        "notifyOther": "react_chaos_fantome"
+      },
+      {
+        "id": "demenager",
+        "title": "Déménager en urgence",
+        "description": "Les cartons suivent, le fantôme aussi.",
+        "effects": {
+          "argent": -1200,
+          "bonheur": -3
+        },
+        "notifyOther": "react_chaos_fantome"
+      }
+    ]
+  }
+]
