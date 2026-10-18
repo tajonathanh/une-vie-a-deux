@@ -17,7 +17,8 @@
         "not": [
           "vengeance_faite"
         ]
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -95,7 +96,7 @@
           "bonheur": 2,
           "duo.confiance": 3,
           "setFlags": [
-            "vengeance_faite"
+            "vengeance_abandonnee"
           ]
         },
         "notifyOther": "react_chaos_vengeance_abandon"
@@ -118,9 +119,11 @@
           "vengeance_faite"
         ],
         "not": [
-          "revanche_retour"
+          "revanche_retour",
+          "vengeance_abandonnee"
         ]
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -180,7 +183,8 @@
       "age": {
         "min": 14,
         "max": 70
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -243,7 +247,8 @@
       "age": {
         "min": 10,
         "max": 80
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -306,7 +311,8 @@
       "age": {
         "min": 21,
         "max": 75
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -360,7 +366,8 @@
       "age": {
         "min": 18,
         "max": 70
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -419,7 +426,8 @@
       "age": {
         "min": 16,
         "max": 80
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -482,7 +490,8 @@
       "age": {
         "min": 8,
         "max": 90
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -541,7 +550,8 @@
       "age": {
         "min": 18,
         "max": 80
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -603,7 +613,8 @@
       "age": {
         "min": 25,
         "max": 85
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {

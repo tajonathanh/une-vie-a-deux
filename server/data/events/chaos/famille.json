@@ -12,7 +12,8 @@
       },
       "autre.pnj.mere": {
         "exists": true
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -106,7 +107,8 @@
       },
       "autre.pnj.conjoint": {
         "exists": true
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -179,7 +181,8 @@
       "age": {
         "min": 20,
         "max": 80
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -253,6 +256,9 @@
           }
         ]
       }
+    ],
+    "relationTypes": [
+      "friends"
     ]
   },
   {
@@ -268,7 +274,8 @@
       },
       "autre.pnj.pere": {
         "exists": true
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -334,7 +341,8 @@
       },
       "autre.pnj.ex": {
         "exists": true
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -398,7 +406,8 @@
       },
       "autre.pnj.ami": {
         "exists": true
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {

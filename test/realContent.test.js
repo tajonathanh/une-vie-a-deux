@@ -59,6 +59,8 @@ test('chaos events: count, no mort, each notifies the other, new duo events', ()
   const notifies = (ch) => [ch.notifyOther, ...(ch.outcomes || []).map((o) => o.notifyOther)].some(Boolean);
   for (const e of chaos) {
     assert.ok(e.target === 'solo', `${e.id} : cible`);
+    if (e.id !== 'chaos_fantome_hante') assert.strictEqual(e.conditions['autre.vivant'], true, `${e.id} : autre.vivant`);
+    if (['chaos_test_adn'].includes(e.id)) assert.deepStrictEqual(e.relationTypes, ['friends']);
     assert.ok(e.options.some(notifies), `${e.id} : pas de notifyOther`);
     for (const ch of e.options) for (const fx of effectsOf(ch)) assert.ok(!('mort' in (fx || {})), `${e.id}/${ch.id} : mort interdit`);
   }

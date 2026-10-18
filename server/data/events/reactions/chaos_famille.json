@@ -229,14 +229,12 @@
     "target": "reaction",
     "choices": [
       {
-        "id": "vengeance",
-        "title": "Te venger",
-        "description": "Le carnet de rancœur a une nouvelle page.",
+        "id": "remercier",
+        "title": "Remercier",
+        "description": "Un merci qui ne coûte pas cher.",
         "effects": {
-          "setFlags": [
-            "vengeance_en_attente"
-          ],
-          "bonheur": -1
+          "duo.confiance": 3,
+          "bonheur": 2
         }
       },
       {

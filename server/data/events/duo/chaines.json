@@ -178,6 +178,9 @@
           ]
         }
       }
+    ],
+    "relationTypes": [
+      "friends"
     ]
   },
   {
@@ -343,7 +346,13 @@
         "min": 22,
         "max": 60
       },
-      "duo.fache": false
+      "duo.fache": false,
+      "duo.statut": {
+        "oneOf": [
+          "amis_enfance",
+          "couple"
+        ]
+      }
     },
     "choices": [
       {

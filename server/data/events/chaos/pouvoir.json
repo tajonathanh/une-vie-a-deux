@@ -9,7 +9,8 @@
       "age": {
         "min": 21,
         "max": 80
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -110,7 +111,8 @@
       },
       "metier": {
         "not": null
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -189,7 +191,8 @@
       },
       "autre.metier": {
         "not": null
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -272,7 +275,8 @@
         "not": [
           "evaluation_faite"
         ]
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -334,7 +338,8 @@
       "age": {
         "min": 21,
         "max": 70
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -430,7 +435,8 @@
         "not": [
           "mafia_reglee"
         ]
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
@@ -510,7 +516,8 @@
         "not": [
           "echange_corps"
         ]
-      }
+      },
+      "autre.vivant": true
     },
     "choices": [
       {
