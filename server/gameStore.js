@@ -33,10 +33,13 @@ function newPlayer(nom, random) {
   };
 }
 
-// Un événement est jouable pour ce joueur maintenant (relation, conditions, textes rendables).
+// Un événement est jouable pour ce joueur maintenant (relation, conditions, au moins
+// une option valide, textes rendables) ; sinon il bloquerait la file.
 function isEligible(event, game, slot) {
   if (event.relationTypes && !event.relationTypes.includes(game.rel)) return false;
-  if (!areConditionsMet(event.conditions, buildContext(game, slot))) return false;
+  const ctx = buildContext(game, slot);
+  if (!areConditionsMet(event.conditions, ctx)) return false;
+  if (!event.options.some((o) => areConditionsMet(o.conditions, ctx))) return false;
   const texts = [event.title, event.description, ...event.options.flatMap((o) => [o.t, o.d])];
   return canRender(texts.filter(Boolean), game, slot);
 }
@@ -108,7 +111,8 @@ function startTurn(game, random = Math.random) {
     const deferred = p.deferred.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
     const r = random();
     const count = r < 0.3 ? 0 : r < 0.8 ? 1 : 2;
-    const drawn = drawEvents(events.filter((e) => isSoloCandidate(e, game, slot)), count, p.seen, random);
+    const exclude = [...p.seen, ...deferred.map((q) => q.eventId)];
+    const drawn = drawEvents(events.filter((e) => isSoloCandidate(e, game, slot)), count, exclude, random);
     p.queue = [...deferred, ...drawn.map((e) => ({ eventId: e.id, from: null }))];
     p.deferred = [];
     p.actionsLeft = ACTIONS_PER_TURN;
@@ -134,9 +138,15 @@ function play(game, slot, choice, title, cause, random) {
   if (res.improbable) p.moments.push({ age: p.age, text: line });
 }
 
-// Après des effets : un mort est prêt d'office ; deux morts = fin ; tous prêts = fin de tour.
+// Après des effets : on retire les événements devenus injouables, un mort est prêt
+// d'office ; deux morts = fin ; tous prêts = fin de tour.
 function settle(game, random) {
-  for (const slot of SLOTS) if (!game.players[slot].vivant) clearTurn(game.players[slot]);
+  const { eventsById } = getContent();
+  for (const slot of SLOTS) {
+    const p = game.players[slot];
+    if (!p.vivant) { clearTurn(p); continue; }
+    p.queue = p.queue.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
+  }
   if (SLOTS.every((s) => !game.players[s].vivant)) return finishGame(game);
   if (SLOTS.every((s) => game.players[s].ready)) endTurn(game, random);
 }
@@ -195,7 +205,7 @@ function endTurn(game, random = Math.random) {
   if (game.phase !== 'playing') return;
   const bothAlive = SLOTS.every((s) => game.players[s].vivant);
   const years = yearStep(game.players.A.age, bothAlive);
-  for (let y = 0; y < years; y += 1) {
+  for (let y = 0; y < years && game.players.A.age < MAX_AGE; y += 1) {
     for (const slot of SLOTS) {
       const p = game.players[slot];
       p.age += 1; // les fantômes vieillissent aussi (affichage)

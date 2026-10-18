@@ -165,3 +165,52 @@ test('death mid-turn marks ready; both dead finishes', () => {
   assert.equal(game.phase, 'finished');
   assert.equal(game.players.B.vivant, false);
 });
+
+const only = (id, opt, extra = {}) => ev(id, { options: [{ id: 'a', t: 'Seul choix', d: '', effects: {}, outcomes: null, nextEvents: [], notifyOther: null, conditions: {}, ...opt }], ...extra });
+
+test('event with no valid option is never queued', () => {
+  store._setContent(makeContent([only('riche', { conditions: { argent: { min: 999999 } } })]));
+  const game = newGame(() => 0.9);
+  assert.equal(game.players.A.queue.length, 0);
+  assert.deepEqual(store.setReady(game, 'A', 1, () => 0.9), { ok: true });
+});
+
+test('queued event made unanswerable mid-turn is dropped', () => {
+  // Chaque événement pose "fait" et n'est jouable que sans "fait" : répondre au premier invalide le second.
+  const opt = { effects: { setFlags: ['fait'] }, conditions: { flags: { not: ['fait'] } } };
+  store._setContent(makeContent([only('e1', opt), only('e2', opt)]));
+  const game = newGame(() => 0.9);
+  const p = game.players.A;
+  assert.equal(p.queue.length, 2);
+  assert.deepEqual(store.answerEvent(game, 'A', p.queue[0].eventId, 'a', () => 0.9), { ok: true });
+  assert.equal(p.queue.length, 0);
+  p.age = 10;
+  assert.deepEqual(store.doAction(game, 'A', 'jouer', () => 0.5), { ok: true });
+  assert.deepEqual(store.setReady(game, 'A', 1, () => 0.5), { ok: true });
+});
+
+test('deferred event is not drawn again the same turn', () => {
+  // e2 n'est jouable qu'après e1 (flag "go") : au tour 2 il est à la fois différé et tirable.
+  store._setContent(makeContent([only('e1', { nextEvents: ['e2'], effects: { setFlags: ['go'] } }), only('e2', {}, { conditions: { flags: { has: ['go'] } } })]));
+  const game = newGame(() => 0.9);
+  const p = game.players.A;
+  assert.deepEqual(p.queue.map((q) => q.eventId), ['e1']);
+  store.answerEvent(game, 'A', 'e1', 'a', () => 0.9);
+  assert.deepEqual(p.deferred, [{ eventId: 'e2', from: null }]);
+  store.setReady(game, 'A', 1, () => 0.9);
+  while (game.players.B.queue.length) store.answerEvent(game, 'B', game.players.B.queue[0].eventId, 'a', () => 0.9);
+  store.setReady(game, 'B', 1, () => 0.9);
+  assert.equal(game.turn, 2);
+  assert.deepEqual(p.queue.map((q) => q.eventId), ['e2']);
+});
+
+test('age stops at 110', () => {
+  store._setContent(makeContent());
+  const game = newGame();
+  for (const s of ['A', 'B']) Object.assign(game.players[s], { age: 108, sante: 100 });
+  game.players.A.vivant = false; game.players.A.fantome = true; // pas de 6 ans
+  store.endTurn(game, () => 0.999);
+  assert.equal(game.players.B.age, 110);
+  assert.equal(game.players.B.causeMort, 'a atteint 110 ans');
+  assert.equal(game.phase, 'finished');
+});
