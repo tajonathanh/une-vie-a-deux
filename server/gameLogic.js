@@ -92,6 +92,6 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
 }
 
 module.exports = {
-  REL_LABELS, otherSlot, createDuo, buildContext, resolveChoice, applyEffects, killPlayer, updateDuoStatus,
+  REL_LABELS, otherSlot, createDuo, buildContext, resolveChoice, applyEffects, killPlayer, updateDuoStatus, BODY_STATS,
   PERSONAL_STATS, DUO_STATS, MENUS, NPC_ROLES, SYSTEM_FLAGS, REQUIRED_EVENT_IDS,
 };

@@ -2,241 +2,49 @@
 
 const { customAlphabet } = require('nanoid');
 const {
-  ALL_STAGES,
-  SLOT_ORDER,
-  SLOT_AGE_GAIN,
-  RANDOM_EVENT_SLOT,
-  REL_LABELS,
-  getStagesForRelation,
-  getPerspectiveView,
-  assignPerspectiveMap,
-  initialStats,
-  computeStageOutcome,
-  computeRandomEventOutcome,
-  checkCrashEnding,
-  computeEnding,
-  computeBadges,
-  computeHighlights,
+  REL_LABELS, BODY_STATS, createDuo, buildContext, resolveChoice, applyEffects, killPlayer, updateDuoStatus,
 } = require('./gameLogic');
-const {
-  selectEventForSlot,
-  getCompatibleEventById,
-  getCompatibleOptions,
-  getSlotCandidates,
-  selectWeightedEvent,
-} = require('./services/eventEngine');
-const { computeFinalScore } = require('./services/scoring');
-const leaderboard = require('./services/leaderboard');
+const { loadContent } = require('./services/contentLoader');
+const { areConditionsMet } = require('./services/conditionChecker');
+const { drawEvents } = require('./services/eventEngine');
+const { createPlayer, renderText, canRender } = require('./services/npcs');
+const { findAvailableAction } = require('./services/actions');
+const { yearStep, deathProbability, pickDeathCause } = require('./services/death');
 
-// Probabilité qu'un événement aléatoire s'invite entre deux étapes de la
-// timeline normale. Volontairement modeste : un imprévu de temps en temps,
-// pas à chaque étape.
-const RANDOM_EVENT_CHANCE = 0.35;
+const ACTIONS_PER_TURN = 3;
+const MAX_AGE = 110;
+const SLOTS = ['A', 'B'];
 
 // Alphabet sans caractères ambigus (pas de 0/O, 1/I) : plus fiable à se dicter à l'oral.
 const genCode = customAlphabet('ABCDEFGHJKMNPQRSTUVWXYZ23456789', 6);
 
 const games = new Map(); // code -> game
 
-// Banque de blagues affichées pendant le calcul du résultat. Une étape peut
-// porter un `tone` optionnel ('gênant', 'drole', ...) pour piocher dans une
-// banque dédiée ; sinon on retombe sur la banque générique. Les auteurs de
-// contenu (server/data) peuvent donc ajouter des tons sans toucher au code.
-const PROCESSING_JOKES = {
-  default: [
-    "On laisse vos deux choix se rencontrer dans le saladier du destin...",
-    "Vos réponses sont en train de faire du covoiturage vers le grand verdict.",
-    "Le destin se réchauffe, on ajoute une pincée de chaos et de tendresse.",
-    "Un peu de suspense, un peu d'horoscope, bientôt le résultat !",
-    "Vos choix prennent le métro, il ne reste plus qu'à attendre l'arrivée.",
-  ],
-  gênant: [
-    "Un petit silence gênant plane... on démêle ça dans la seconde.",
-    "Aïe. On rassemble les morceaux avant de vous montrer la suite.",
-    "On regarde ailleurs en attendant que ça passe...",
-  ],
-  drole: [
-    "Ça sent le fou rire, patience...",
-    "On retient notre souffle (et un peu notre sérieux).",
-  ],
-};
+// Contenu chargé au premier usage : les tests peuvent injecter le leur avant.
+let content = null;
+const getContent = () => content || (content = loadContent());
+function _setContent(c) { content = c; } // tests uniquement ; null = recharger le vrai contenu
 
-function getProcessingJoke(tone) {
-  const bank = (tone && PROCESSING_JOKES[tone]) || PROCESSING_JOKES.default;
-  return bank[Math.floor(Math.random() * bank.length)];
-}
-
-function getEventState(game) {
+function newPlayer(nom, random) {
   return {
-    ...game.lifeState,
-    ...game.stats,
-    relation: game.rel,
-    historiqueChoix: game.history.flatMap((outcome) => [outcome.optionA.id, outcome.optionB.id]),
+    ...createPlayer(nom, getContent(), random),
+    connected: true,
+    queue: [], deferred: [], seen: [], actionsLeft: 0, ready: false, results: [],
   };
 }
 
-function getGameStages(game) {
-  return getStagesForRelation(game.rel, getEventState(game));
+// Un événement est jouable pour ce joueur maintenant (relation, conditions, textes rendables).
+function isEligible(event, game, slot) {
+  if (event.relationTypes && !event.relationTypes.includes(game.rel)) return false;
+  if (!areConditionsMet(event.conditions, buildContext(game, slot))) return false;
+  const texts = [event.title, event.description, ...event.options.flatMap((o) => [o.t, o.d])];
+  return canRender(texts.filter(Boolean), game, slot);
 }
 
-function getCurrentStage(game) {
-  return game.currentStage || null;
-}
+const isSoloCandidate = (event, game, slot) =>
+  event.target === 'solo' && event.category !== 'chaos' && isEligible(event, game, slot);
 
-// Ce qu'un joueur donné doit voir pour l'étape en cours : sa perspective
-// dédiée (title/description/options propres) si l'étape en a une, sinon la
-// version neutre partagée — inchangé pour toutes les étapes classiques.
-function getStageViewForSlot(game, slot) {
-  const stage = getCurrentStage(game);
-  if (!stage) return null;
-  const role = game.perspectiveMap && game.perspectiveMap[slot];
-  return getPerspectiveView(stage, role);
-}
-
-// Même idée que getStageViewForSlot, mais pour l'imprévu affiché en phase
-// 'random_event' : les deux joueurs subissent le même résultat, mais la
-// narration peut différer si l'événement définit des perspectives.
-function getRandomEventViewForSlot(game, slot) {
-  const outcome = game.lastRandomEvent;
-  if (!outcome) return null;
-  const stage = ALL_STAGES.find((s) => s.id === outcome.stageId);
-  const role = game.perspectiveMap && game.perspectiveMap[slot];
-  const view = stage ? getPerspectiveView(stage, role) : null;
-  return {
-    title: (view && view.title) || outcome.stageTitle,
-    description: (view && view.description) || outcome.stageDescription,
-  };
-}
-
-function getVisitedEventIds(game) {
-  const ids = new Set(game.history.map((outcome) => outcome.stageId));
-  if (game.currentStage) ids.add(game.currentStage.id);
-  return ids;
-}
-
-function selectNextStage(game, consumeNextEvent = true) {
-  const state = getEventState(game);
-  const forcedEventId = game.nextEventId;
-  const visitedIds = getVisitedEventIds(game);
-  if (consumeNextEvent) {
-    game.nextEventId = null;
-  }
-
-  if (forcedEventId) {
-    const forcedEvent = getCompatibleEventById(ALL_STAGES, forcedEventId, game.rel, state);
-    if (forcedEvent && !visitedIds.has(forcedEvent.id)) return forcedEvent;
-  }
-
-  const currentStage = game.currentStage;
-  if (!currentStage) {
-    const firstSlot = SLOT_ORDER[0];
-    return selectEventForSlot(
-      ALL_STAGES.filter((event) => event.slot === firstSlot && !visitedIds.has(event.id)),
-      firstSlot,
-      game.rel,
-      state,
-    );
-  }
-
-  const currentSlotIndex = SLOT_ORDER.indexOf(currentStage.slot);
-  for (let nextIndex = currentSlotIndex + 1; nextIndex < SLOT_ORDER.length; nextIndex += 1) {
-    const slot = SLOT_ORDER[nextIndex];
-    const nextStage = selectEventForSlot(
-      ALL_STAGES.filter((event) => event.slot === slot && !visitedIds.has(event.id)),
-      slot,
-      game.rel,
-      state,
-    );
-    if (nextStage) return nextStage;
-  }
-
-  return null;
-}
-
-function hasNextStage(game) {
-  return !!selectNextStage(game, false);
-}
-
-// Vrai si la partie va s'arrêter juste après l'étape en cours, que ce soit
-// parce qu'il n'y a plus d'étape compatible, ou parce que la relation vient
-// de craquer (fin prématurée). Utile côté serveur pour annoncer "c'est la
-// dernière étape" sans dupliquer la logique de fin.
-function willEndAfterCurrentStage(game) {
-  if (checkCrashEnding(game.stats, game.rel)) return true;
-  return !hasNextStage(game);
-}
-
-function getVisitedRandomEventIds(game) {
-  return new Set(game.history.filter((h) => h.kind === 'random').map((h) => h.stageId));
-}
-
-// Tente de déclencher un événement aléatoire, indépendant des choix des
-// joueurs : petite chance de survenir, parmi les événements compatibles
-// avec l'état actuel de la partie (âge, type de relation...) et pas déjà
-// vécus. Applique directement ses effets et l'ajoute à l'historique ;
-// retourne l'issue si un événement s'est produit, sinon null.
-function maybeTriggerRandomEvent(game, random = Math.random) {
-  if (random() > RANDOM_EVENT_CHANCE) return null;
-
-  const state = getEventState(game);
-  const visited = getVisitedRandomEventIds(game);
-  const candidates = getSlotCandidates(ALL_STAGES, RANDOM_EVENT_SLOT, game.rel, state)
-    .filter((event) => !visited.has(event.id));
-  if (!candidates.length) return null;
-
-  const picked = selectWeightedEvent(candidates, random);
-  if (!picked) return null;
-
-  const outcome = computeRandomEventOutcome(picked, game.stats, state, random);
-  game.stats = outcome.newStats;
-  game.history.push(outcome);
-  applyStateEffects(game.lifeState, outcome.chosenOption.stateEffects || {});
-  // La narration affichée pendant la phase 'random_event' peut différer par
-  // joueur (perspectives) même si le tirage et les effets sont identiques
-  // pour tout le monde.
-  game.perspectiveMap = assignPerspectiveMap(picked, random);
-  return outcome;
-}
-
-function applyStateEffects(lifeState, effects) {
-  for (const [key, value] of Object.entries(effects)) {
-    if (key === 'traits') {
-      const addedTraits = Array.isArray(value) ? value : [value];
-      lifeState.traits = [...new Set([...lifeState.traits, ...addedTraits])];
-      continue;
-    }
-    if (typeof value === 'number' && typeof lifeState[key] === 'number') {
-      lifeState[key] += value;
-    } else if (typeof value === 'boolean' || typeof value === 'string') {
-      lifeState[key] = value;
-    }
-  }
-}
-
-function applyChoiceStateEffects(game, optionA, optionB) {
-  const effectsA = optionA.stateEffects || {};
-  const effectsB = optionB.stateEffects || {};
-  const sameChoice = optionA.id === optionB.id;
-  const merged = {};
-
-  for (const key of new Set([...Object.keys(effectsA), ...Object.keys(effectsB)])) {
-    const valueA = effectsA[key];
-    const valueB = effectsB[key];
-    if (sameChoice || valueB === undefined) merged[key] = valueA;
-    else if (valueA === undefined) merged[key] = valueB;
-    else if (typeof valueA === 'number' && typeof valueB === 'number') merged[key] = (valueA + valueB) / 2;
-  }
-
-  applyStateEffects(game.lifeState, merged);
-}
-
-// Combien d'années la partie doit avancer après avoir vécu l'étape donnée.
-function ageGainForStage(stage) {
-  if (!stage) return 0;
-  return SLOT_AGE_GAIN[stage.slot] ?? 3;
-}
-
-function createGame(rel, name) {
+function createGame(rel, nom, random = Math.random) {
   let code;
   do {
     code = genCode();
@@ -245,44 +53,13 @@ function createGame(rel, name) {
   const game = {
     code,
     rel,
-    phase: 'waiting', // waiting -> choosing -> processing -> outcome -> [random_event] -> choosing -> ... -> finished
-    stageIndex: 0,
-    stats: initialStats(),
-    lifeState: {
-      age: 8,
-      stress: 25,
-      intelligence: 50,
-      reputation: 50,
-      etudes: 'college',
-      metier: null,
-      mariage: false,
-      enfants: 0,
-      entreprise: false,
-      traits: ['humour'],
-    },
-    players: {
-      A: { name, connected: true },
-      B: { name: null, connected: false },
-    },
+    phase: 'waiting', // waiting -> playing -> finished
+    turn: 0,
+    duo: null,
+    players: { A: newPlayer(nom, random), B: null },
     sockets: { A: null, B: null }, // socket.id courant par slot
-    pending: { A: null, B: null },
-    lastOutcome: null,
-    lastRandomEvent: null,
-    pendingNextStage: null,
-    history: [],
-    ending: null,
-    badges: [],
-    highlights: [],
-    currentStage: null,
-    // { A: 'p1'|'p2', B: 'p1'|'p2' } quand l'étape (ou l'imprévu) en cours a
-    // des perspectives ; sinon null, et les deux joueurs voient la même chose.
-    perspectiveMap: null,
-    nextEventId: null,
-    processingJoke: null,
     createdAt: Date.now(),
   };
-  game.currentStage = selectNextStage(game);
-  game.perspectiveMap = assignPerspectiveMap(game.currentStage);
   games.set(code, game);
   return game;
 }
@@ -291,12 +68,15 @@ function getGame(code) {
   return games.get(code);
 }
 
-function joinGame(code, name) {
+function joinGame(code, nom, random = Math.random) {
   const game = games.get(code);
   if (!game) return { error: 'introuvable' };
-  if (game.players.B.name) return { error: 'complet' };
-  game.players.B = { name, connected: true };
-  game.phase = 'choosing';
+  if (game.players.B) return { error: 'complet' };
+  game.players.B = newPlayer(nom, random);
+  game.duo = createDuo(game.rel);
+  game.phase = 'playing';
+  game.turn = 1;
+  startTurn(game, random);
   return { game, slot: 'B' };
 }
 
@@ -312,131 +92,145 @@ function markDisconnected(game, slot) {
   }
 }
 
-// Enregistre le choix d'un joueur. Idempotent : un second appel du même
-// joueur pour la même étape est ignoré (pas de changement d'avis en cours
-// de route, et surtout pas de double-application d'effets).
-function selectOption(game, slot, optionId) {
-  if (game.phase !== 'choosing') return { error: 'phase_invalide' };
-  const stage = getCurrentStage(game);
-  if (!stage) return { error: 'etape_introuvable' };
-  // Chacun choisit dans SA scène : un joueur ne doit jamais pouvoir valider
-  // un identifiant d'option qui n'existe que dans la perspective de l'autre.
-  const myView = getStageViewForSlot(game, slot);
-  const validOptions = getCompatibleOptions(myView.options, getEventState(game));
-  const valid = validOptions.some((o) => o.id === optionId);
-  if (!valid) return { error: 'option_invalide' };
-  if (game.pending[slot]) return { error: 'deja_choisi' };
-
-  game.pending[slot] = optionId;
-
-  const otherSlot = slot === 'A' ? 'B' : 'A';
-  if (game.pending[otherSlot]) {
-    // Les deux ont choisi : on calcule l'issue une seule fois, tout de suite,
-    // de façon synchrone (Node est mono-thread : aucune autre requête ne
-    // peut s'intercaler ici), donc pas de risque de double calcul.
-    const outcome = computeStageOutcome(stage, game.stats, game.pending.A, game.pending.B, game.perspectiveMap);
-    game.stats = outcome.newStats;
-    game.history.push(outcome);
-    applyChoiceStateEffects(game, outcome.optionA, outcome.optionB);
-    const sharedNextEvent = outcome.optionA.nextEvents?.find((eventId) => outcome.optionB.nextEvents?.includes(eventId));
-    game.nextEventId = sharedNextEvent || null;
-    game.lastOutcome = outcome;
-    game.phase = 'processing';
-    game.processingJoke = getProcessingJoke(stage.tone);
-    game.pending = { A: null, B: null };
-  }
-
-  return { game };
+// Un mort n'a plus rien à jouer ce tour-ci (les actions de fantôme arrivent plus tard).
+function clearTurn(player) {
+  player.queue = [];
+  player.actionsLeft = 0;
+  player.ready = true;
 }
 
-// Termine la partie sur l'issue donnée (fin normale ou prématurée), en
-// calculant badges et highlights sur l'historique complet (étapes ET
-// événements aléatoires confondus).
-function finishGame(game, ending) {
-  game.pending = { A: null, B: null };
-  game.lastOutcome = null;
-  game.lastRandomEvent = null;
-  game.pendingNextStage = null;
-  game.ending = ending;
-  game.badges = computeBadges(game.history, game.stats);
-  game.highlights = computeHighlights(game.history);
-  game.score = computeFinalScore({ stats: game.stats, badges: game.badges, ending });
-  // Chaque partie terminée s'ajoute au classement global, tout de suite :
-  // pas de bouton "publier", pas de choix à faire, ça fait juste partie du
-  // bilan — cohérent avec le reste du jeu qui ne demande jamais confirmation.
-  game.rankInfo = leaderboard.addScore({
-    names: [game.players.A.name, game.players.B.name].filter(Boolean),
-    rel: game.rel,
-    score: game.score,
-    endingName: ending.name,
-    age: game.lifeState.age,
-  });
+function startTurn(game, random = Math.random) {
+  const { events, eventsById } = getContent();
+  for (const slot of SLOTS) {
+    const p = game.players[slot];
+    p.results = [];
+    if (!p.vivant) { clearTurn(p); p.deferred = []; continue; }
+    const deferred = p.deferred.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
+    const r = random();
+    const count = r < 0.3 ? 0 : r < 0.8 ? 1 : 2;
+    const drawn = drawEvents(events.filter((e) => isSoloCandidate(e, game, slot)), count, p.seen, random);
+    p.queue = [...deferred, ...drawn.map((e) => ({ eventId: e.id, from: null }))];
+    p.deferred = [];
+    p.actionsLeft = ACTIONS_PER_TURN;
+    p.ready = false;
+  }
+}
+
+// "(+5 bonheur, −2000 €)" ; vide si rien n'a bougé.
+function deltasSummary(deltas) {
+  const parts = Object.entries(deltas)
+    .filter(([, v]) => typeof v === 'number' && v !== 0)
+    .map(([k, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${k === 'argent' ? '€' : k}`);
+  return parts.length ? ` (${parts.join(', ')})` : '';
+}
+
+// Résout un choix/une action pour `slot` : effets, ligne de résultat, moment marquant.
+function play(game, slot, choice, title, cause, random) {
+  const p = game.players[slot];
+  const res = resolveChoice(choice, random);
+  const { deltas } = applyEffects(game, slot, res.effects, getContent(), { cause }, random);
+  const line = renderText(res.text || title, game, slot) + deltasSummary(deltas);
+  p.results.push(line);
+  if (res.improbable) p.moments.push({ age: p.age, text: line });
+}
+
+// Après des effets : un mort est prêt d'office ; deux morts = fin ; tous prêts = fin de tour.
+function settle(game, random) {
+  for (const slot of SLOTS) if (!game.players[slot].vivant) clearTurn(game.players[slot]);
+  if (SLOTS.every((s) => !game.players[s].vivant)) return finishGame(game);
+  if (SLOTS.every((s) => game.players[s].ready)) endTurn(game, random);
+}
+
+function answerEvent(game, slot, eventId, choiceId, random = Math.random) {
+  if (game.phase !== 'playing') return { error: 'phase_invalide' };
+  const p = game.players[slot];
+  if (!p.queue.length || p.queue[0].eventId !== eventId) return { error: 'evenement_invalide' };
+  const { eventsById } = getContent();
+  const event = eventsById.get(eventId);
+  const choice = event.options.find((o) => o.id === choiceId);
+  if (!choice || !areConditionsMet(choice.conditions, buildContext(game, slot))) return { error: 'option_invalide' };
+
+  p.queue.shift();
+  if (!p.seen.includes(eventId)) p.seen.push(eventId);
+  play(game, slot, choice, choice.t, event.causeMort || event.title, random);
+  if (p.vivant) {
+    const next = choice.nextEvents.find((id) => eventsById.has(id) && isEligible(eventsById.get(id), game, slot));
+    if (next) p.deferred.push({ eventId: next, from: null });
+  }
+  settle(game, random);
+  return { ok: true };
+}
+
+function doAction(game, slot, actionId, random = Math.random) {
+  if (game.phase !== 'playing') return { error: 'phase_invalide' };
+  const p = game.players[slot];
+  if (p.queue.length) return { error: 'evenements_en_attente' };
+  if (p.actionsLeft <= 0) return { error: 'plus_d_actions' };
+  const action = findAvailableAction(getContent(), game, slot, actionId);
+  if (!action) return { error: 'action_invalide' };
+
+  p.actionsLeft -= 1;
+  play(game, slot, action, action.title, action.causeMort || action.title, random);
+  settle(game, random);
+  return { ok: true };
+}
+
+function setReady(game, slot, turn, random = Math.random) {
+  if (game.phase !== 'playing') return { error: 'phase_invalide' };
+  if (turn !== game.turn) return { ok: true }; // clic d'un tour déjà passé
+  const p = game.players[slot];
+  if (p.queue.length) return { error: 'evenements_en_attente' };
+  if (p.ready) return { ok: true };
+  p.ready = true;
+  settle(game, random);
+  return { ok: true };
+}
+
+function oldAgeDeath(game, slot, random) {
+  const cause = pickDeathCause('mort de vieillesse', getContent().deaths, buildContext(game, slot), random);
+  killPlayer(game, slot, renderText(cause, game, slot));
+}
+
+function endTurn(game, random = Math.random) {
+  if (game.phase !== 'playing') return;
+  const bothAlive = SLOTS.every((s) => game.players[s].vivant);
+  const years = yearStep(game.players.A.age, bothAlive);
+  for (let y = 0; y < years; y += 1) {
+    for (const slot of SLOTS) {
+      const p = game.players[slot];
+      p.age += 1; // les fantômes vieillissent aussi (affichage)
+      if (!p.vivant) continue;
+      if (p.prison > 0) p.prison -= 1;
+      else { p.argent += p.salaire; p.argentMax = Math.max(p.argentMax, p.argent); }
+      if (p.age > 70) p.sante = Math.max(0, p.sante - 2);
+      else if (p.age > 40) p.sante = Math.max(0, p.sante - 1);
+      if (p.sante <= 0 || random() < deathProbability(p.age, p.sante)) oldAgeDeath(game, slot, random);
+    }
+  }
+
+  // L'échange de corps ne dure qu'un tour.
+  if (game.duo.flags.includes('echange_corps')) {
+    const [a, b] = [game.players.A, game.players.B];
+    for (const s of BODY_STATS) [a[s], b[s]] = [b[s], a[s]];
+    game.duo.flags = game.duo.flags.filter((f) => f !== 'echange_corps');
+  }
+  updateDuoStatus(game.duo);
+  game.turn += 1;
+
+  if (game.players.A.age >= MAX_AGE) {
+    for (const slot of SLOTS) killPlayer(game, slot, `a atteint ${MAX_AGE} ans`);
+  }
+  if (SLOTS.every((s) => !game.players[s].vivant)) return finishGame(game);
+  startTurn(game, random);
+}
+
+// Fin de partie minimale ; la vraie conclusion (titres, badges...) viendra s'y greffer.
+function finishGame(game) {
   game.phase = 'finished';
-  return { game };
-}
-
-// Bascule effectivement vers l'étape suivante et repasse la main aux joueurs.
-function proceedToStage(game, nextStage) {
-  game.pending = { A: null, B: null };
-  game.lastOutcome = null;
-  game.lastRandomEvent = null;
-  game.pendingNextStage = null;
-  game.stageIndex += 1;
-  game.currentStage = nextStage;
-  game.perspectiveMap = assignPerspectiveMap(nextStage);
-  game.phase = 'choosing';
-  return { game };
-}
-
-function advanceStage(game) {
-  if (game.phase === 'processing') {
-    game.phase = 'outcome';
-    game.processingJoke = null;
-    return { game };
-  }
-
-  // Un événement aléatoire vient d'être affiché : les joueurs ont pris
-  // connaissance de l'imprévu, on continue simplement vers l'étape déjà
-  // sélectionnée juste avant de le déclencher.
-  if (game.phase === 'random_event') {
-    return proceedToStage(game, game.pendingNextStage);
-  }
-
-  if (game.phase !== 'outcome') return { error: 'phase_invalide' };
-
-  const finishedStage = game.currentStage;
-  game.lifeState.age += ageGainForStage(finishedStage);
-
-  // La relation vient de craquer (complicité au plus bas) : fin prématurée,
-  // façon "game over", avant même de regarder s'il restait des étapes ou un
-  // imprévu à raconter.
-  const crash = checkCrashEnding(game.stats, game.rel);
-  if (crash) return finishGame(game, crash);
-
-  const nextStage = selectNextStage(game);
-  if (!nextStage) return finishGame(game, computeEnding(game.stats));
-
-  // La partie continue : petite chance qu'un imprévu s'invite avant la
-  // prochaine étape, indépendamment de ce que les joueurs choisiront.
-  const randomEvent = maybeTriggerRandomEvent(game);
-  if (randomEvent) {
-    game.pending = { A: null, B: null };
-    game.lastOutcome = null;
-    game.pendingNextStage = nextStage;
-    game.lastRandomEvent = randomEvent;
-    game.phase = 'random_event';
-    return { game };
-  }
-
-  return proceedToStage(game, nextStage);
 }
 
 function relLabel(rel) {
   return REL_LABELS[rel] || rel;
-}
-
-function getTopScores(n = 10) {
-  return leaderboard.getTop(n);
 }
 
 module.exports = {
@@ -445,14 +239,12 @@ module.exports = {
   joinGame,
   attachSocket,
   markDisconnected,
-  getGameStages,
-  getCurrentStage,
-  getStageViewForSlot,
-  getRandomEventViewForSlot,
-  hasNextStage,
-  willEndAfterCurrentStage,
-  selectOption,
-  advanceStage,
+  startTurn,
+  answerEvent,
+  doAction,
+  setReady,
+  endTurn,
+  finishGame,
   relLabel,
-  getTopScores,
+  _setContent,
 };
