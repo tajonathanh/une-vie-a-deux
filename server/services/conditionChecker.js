@@ -43,12 +43,15 @@ function matchesCondition(key, condition, ctx) {
 
   if (condition && typeof condition === 'object' && !Array.isArray(condition) && condition.exists !== undefined) {
     if ((value != null) !== condition.exists) return false;
-    if (Object.keys(condition).length === 1) return true;
+    if (Object.keys(condition).length === 1 || value == null) return true;
   }
+  const isObj = condition && typeof condition === 'object' && !Array.isArray(condition);
+  // `not` : tableau => operateur de collection, sinon operateur scalaire
   const isCollection = Array.isArray(value)
-    || (condition && typeof condition === 'object' && !Array.isArray(condition) && COLLECTION_KEYS.some((k) => k in condition));
+    || (isObj && (COLLECTION_KEYS.some((k) => k in condition) || (value == null && Array.isArray(condition.not))));
   if (isCollection) return matchesCollection(value, condition);
-  if (value == null) return false; // chemin absent : min/equals/oneOf ne peuvent pas etre vrais
+  // valeur absente : seuls not/exists peuvent etre vrais, jamais min/max
+  if (value == null) return !(isObj && ('min' in condition || 'max' in condition)) && matchesValue(value, condition);
   if (typeof value === 'number') return matchesNumber(value, condition);
   return matchesValue(value, condition);
 }

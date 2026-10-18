@@ -37,3 +37,21 @@ test('relation oneOf', () => {
   assert.equal(areConditionsMet(c, { relation: 'friends' }), true);
   assert.equal(areConditionsMet(c, { relation: 'siblings' }), false);
 });
+
+test('missing flags: not and noneOf are true, has is false', () => {
+  assert.equal(areConditionsMet({ flags: { not: ['b'] } }, {}), true);
+  assert.equal(areConditionsMet({ 'duo.flags': { not: ['x'] } }, {}), true);
+  assert.equal(areConditionsMet({ flags: { noneOf: ['b'] } }, {}), true);
+  assert.equal(areConditionsMet({ flags: { has: ['b'] } }, {}), false);
+});
+
+test('null scalar: not true, equals/oneOf/min false', () => {
+  assert.equal(areConditionsMet({ metier: { not: 'x' } }, { metier: null }), true);
+  assert.equal(areConditionsMet({ metier: { equals: 'x' } }, { metier: null }), false);
+  assert.equal(areConditionsMet({ metier: { oneOf: ['x'] } }, { metier: null }), false);
+  assert.equal(areConditionsMet({ age: { min: 0 } }, {}), false);
+});
+
+test('exists:false with other keys and null value is true', () => {
+  assert.equal(areConditionsMet({ metier: { exists: false, not: 'x' } }, { metier: null }), true);
+});
