@@ -9,6 +9,7 @@ const DUO_STATS = ['complicite', 'confiance', 'rivalite'];
 const MENUS = ['activites', 'travail', 'amour', 'argent', 'crime', 'sante', 'autre', 'prison', 'fantome'];
 const NPC_ROLES = ['mere', 'pere', 'conjoint', 'ex', 'patron', 'ami', 'enfant'];
 const SYSTEM_FLAGS = ['echange_corps'];
+const SYSTEM_COUNTERS = ['prison']; // tenus par le moteur (condamnation)
 const REQUIRED_EVENT_IDS = ['funerailles'];
 
 const DEFAULT_DATA_DIR = path.join(__dirname, '..', 'data');
@@ -137,10 +138,12 @@ function loadContent(dataDir = DEFAULT_DATA_DIR) {
 
   // 2 + 4a. effets (clés connues, métiers existants) ; récolte des flags posés
   const setFlags = new Set(SYSTEM_FLAGS);
+  const counters = new Set(SYSTEM_COUNTERS);
   for (const { where, effects } of effectList) {
     for (const [key, value] of Object.entries(effects || {})) {
       if (!EFFECT_KEYS.has(key)) throw new Error(`Clé d'effet inconnue "${key}" dans ${where}.`);
       if (key === 'setFlags' || key === 'setDuoFlags') strings(value).forEach((f) => setFlags.add(f));
+      if (key === 'compteurs') Object.keys(value).forEach((c) => counters.add(c));
       if (key === 'metier' && value !== null && !jobsById.has(value)) {
         throw new Error(`Métier inconnu "${value}" dans ${where}.`);
       }
@@ -159,6 +162,14 @@ function loadContent(dataDir = DEFAULT_DATA_DIR) {
           if (!traitIds.has(t)) throw new Error(`Trait inconnu "${t}" dans ${where}.`);
         }
       }
+    }
+  }
+
+  // 4c. compteurs des badges : incrémentés quelque part
+  for (const b of badges) {
+    for (const key of Object.keys(b.conditions || {})) {
+      const m = key.match(/^(?:autre.)?compteurs.(.+)$/);
+      if (m && !counters.has(m[1])) throw new Error(`Compteur "${m[1]}" jamais incrémenté (badge "${b.id}").`);
     }
   }
 

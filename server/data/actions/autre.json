@@ -327,7 +327,10 @@
         "effects": {
           "autre.argent": -2500,
           "autre.bonheur": -4,
-          "duo.confiance": -10
+          "duo.confiance": -10,
+          "compteurs": {
+            "denonces": 1
+          }
         },
         "notifyOther": "reaction_fisc"
       },
@@ -335,7 +338,10 @@
         "weight": 35,
         "text": "La lettre se perd. {moi} patiente avec un calendrier marqué « bientôt ».",
         "effects": {
-          "bonheur": -1
+          "bonheur": -1,
+          "compteurs": {
+            "denonces": 1
+          }
         }
       },
       {
@@ -345,7 +351,10 @@
           "autre.argent": -12000,
           "argent": 1500,
           "duo.confiance": -15,
-          "duo.rivalite": 8
+          "duo.rivalite": 8,
+          "compteurs": {
+            "denonces": 1
+          }
         },
         "notifyOther": "reaction_fisc"
       }
@@ -363,7 +372,10 @@
         "effects": {
           "autre.bonheur": -6,
           "duo.confiance": -12,
-          "duo.rivalite": 6
+          "duo.rivalite": 6,
+          "compteurs": {
+            "denonces": 1
+          }
         },
         "notifyOther": "reaction_police"
       },
@@ -371,7 +383,10 @@
         "weight": 35,
         "text": "La police note l'appel et mange un biscuit. Rien ne se passe.",
         "effects": {
-          "bonheur": -2
+          "bonheur": -2,
+          "compteurs": {
+            "denonces": 1
+          }
         }
       },
       {
@@ -381,7 +396,10 @@
           "autre.bonheur": -12,
           "autre.argent": -1500,
           "duo.confiance": -20,
-          "celebrite": 2
+          "celebrite": 2,
+          "compteurs": {
+            "denonces": 1
+          }
         },
         "notifyOther": "reaction_police"
       }

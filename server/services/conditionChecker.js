@@ -15,6 +15,7 @@ function matchesValue(value, condition) {
   if (condition.equals !== undefined && value !== condition.equals) return false;
   if (condition.not !== undefined && value === condition.not) return false;
   if (condition.oneOf !== undefined && !condition.oneOf.includes(value)) return false;
+  if (condition.contains !== undefined && !(typeof value === 'string' && value.includes(condition.contains))) return false;
   return true;
 }
 

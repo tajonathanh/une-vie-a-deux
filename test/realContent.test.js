@@ -70,3 +70,13 @@ test('chaos events: count, no mort, each notifies the other, new duo events', ()
   assert.ok(c.events.some((e) => e.id.startsWith('duo_') && e.relationTypes?.includes('couple')), 'événement couple');
   assert.deepStrictEqual(c.eventsById.get('duo_reunion_demi_freres').relationTypes, ['friends']);
 });
+
+test('badges: counts, secrets have hints, duo titles', () => {
+  const c = loadContent();
+  assert.ok(c.badges.length >= 60, `badges : ${c.badges.length}`);
+  const secret = c.badges.filter((b) => b.secret);
+  assert.ok(secret.length >= 20, `secrets : ${secret.length}`);
+  for (const b of secret) assert.ok(b.hint, `${b.id} : indice manquant`);
+  assert.ok(c.badges.some((b) => b.id === 'premiere_vie' && !Object.keys(b.conditions).length));
+  assert.ok(c.duoTitles.length >= 10);
+});

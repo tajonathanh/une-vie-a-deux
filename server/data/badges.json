@@ -20,14 +20,844 @@
     }
   },
   {
+    "id": "million",
+    "icon": "🤑",
+    "name": "Million de miettes",
+    "description": "Un million d'euros passé entre vos mains, au moins une fois.",
+    "secret": false,
+    "conditions": {
+      "argentMax": {
+        "min": 1000000
+      }
+    }
+  },
+  {
+    "id": "fauche",
+    "icon": "🪙",
+    "name": "Fauché comme les blés",
+    "description": "Les poches vides, et pas seulement à Noël.",
+    "secret": false,
+    "conditions": {
+      "argent": {
+        "max": 0
+      },
+      "age": {
+        "min": 30
+      }
+    }
+  },
+  {
+    "id": "centenaire",
+    "icon": "🎈",
+    "name": "Centenaire",
+    "description": "Cent bougies, un seul souffle, zéro pompier.",
+    "secret": false,
+    "conditions": {
+      "vivant": true,
+      "age": {
+        "min": 100
+      }
+    }
+  },
+  {
+    "id": "etoile_filante",
+    "icon": "🌠",
+    "name": "Étoile filante",
+    "description": "Parti avant 30 ans, en laissant un grand vide dans le frigo.",
+    "secret": false,
+    "conditions": {
+      "ageMort": {
+        "max": 30
+      }
+    }
+  },
+  {
+    "id": "increvable",
+    "icon": "🪨",
+    "name": "Increvable",
+    "description": "Mort après 90 ans. La Faucheuse a dû patienter.",
+    "secret": false,
+    "conditions": {
+      "ageMort": {
+        "min": 90
+      }
+    }
+  },
+  {
+    "id": "vieillesse_paisible",
+    "icon": "🍎",
+    "name": "Fin de tarte aux pommes",
+    "description": "Une mort de vieillesse, sans drame ni lama.",
+    "secret": false,
+    "conditions": {
+      "causeMort": "mort de vieillesse"
+    }
+  },
+  {
+    "id": "cerveau",
+    "icon": "🧠",
+    "name": "Cerveau en fête",
+    "description": "Intelligence au sommet. Les mots croisés ont peur.",
+    "secret": false,
+    "conditions": {
+      "intelligence": {
+        "min": 90
+      }
+    }
+  },
+  {
+    "id": "neurone",
+    "icon": "🫥",
+    "name": "Neurone solitaire",
+    "description": "Un seul neurone, qui fait du mieux qu'il peut.",
+    "secret": false,
+    "conditions": {
+      "intelligence": {
+        "max": 15
+      }
+    }
+  },
+  {
+    "id": "bonheur_max",
+    "icon": "😄",
+    "name": "Heureux comme un pigeon",
+    "description": "Un bonheur au plafond. Suspect, mais agréable.",
+    "secret": false,
+    "conditions": {
+      "bonheur": {
+        "min": 90
+      }
+    }
+  },
+  {
+    "id": "bonheur_min",
+    "icon": "🌧️",
+    "name": "Mélancolique de salon",
+    "description": "Un bonheur au plus bas, un plaid par-dessus.",
+    "secret": false,
+    "conditions": {
+      "bonheur": {
+        "max": 10
+      }
+    }
+  },
+  {
+    "id": "sante_fer",
+    "icon": "💪",
+    "name": "Santé de fer",
+    "description": "Pas un rhume en cent ans.",
+    "secret": false,
+    "conditions": {
+      "sante": {
+        "min": 90
+      }
+    }
+  },
+  {
+    "id": "photogenique",
+    "icon": "📸",
+    "name": "Photogénique",
+    "description": "Une apparence qui fait pâlir les filtres.",
+    "secret": false,
+    "conditions": {
+      "apparence": {
+        "min": 90
+      }
+    }
+  },
+  {
+    "id": "star_quartier",
+    "icon": "⭐",
+    "name": "Star du quartier",
+    "description": "Même le boulanger vous demande un autographe.",
+    "secret": false,
+    "conditions": {
+      "celebrite": {
+        "min": 80
+      }
+    }
+  },
+  {
+    "id": "premiers_pas",
+    "icon": "👶",
+    "name": "Premiers pas",
+    "description": "Au moins un enfant. Le canapé ne sera plus jamais pareil.",
+    "secret": false,
+    "conditions": {
+      "enfants": {
+        "min": 1
+      }
+    }
+  },
+  {
+    "id": "tribu",
+    "icon": "👨‍👩‍👧‍👦",
+    "name": "Tribu",
+    "description": "Quatre enfants ou plus, et une salle de bain en guerre froide.",
+    "secret": false,
+    "conditions": {
+      "enfants": {
+        "min": 4
+      }
+    }
+  },
+  {
+    "id": "docteur",
+    "icon": "🎓",
+    "name": "Docteur en tout",
+    "description": "Un doctorat, et personne ne sait trop sur quoi.",
+    "secret": false,
+    "conditions": {
+      "etudes": "doctorat"
+    }
+  },
+  {
+    "id": "ecole_vie",
+    "icon": "🏫",
+    "name": "École de la vie",
+    "description": "Aucun diplôme, beaucoup d'anecdotes.",
+    "secret": false,
+    "conditions": {
+      "etudes": "aucune",
+      "age": {
+        "min": 30
+      }
+    }
+  },
+  {
+    "id": "medecin",
+    "icon": "🩺",
+    "name": "Docteur Pigeon",
+    "description": "Médecin. Les pigeons sont fiers.",
+    "secret": false,
+    "conditions": {
+      "metier": "medecin"
+    }
+  },
+  {
+    "id": "avocat",
+    "icon": "⚖️",
+    "name": "Maître des plaidoiries",
+    "description": "Avocat, donc toujours raison.",
+    "secret": false,
+    "conditions": {
+      "metier": "avocat"
+    }
+  },
+  {
+    "id": "ministre",
+    "icon": "🏛️",
+    "name": "Excellence",
+    "description": "Ministre. Personne ne sait de quoi, mais avec une cravate.",
+    "secret": false,
+    "conditions": {
+      "metier": "ministre"
+    }
+  },
+  {
+    "id": "clown",
+    "icon": "🤡",
+    "name": "Clown assumé",
+    "description": "Clown d'anniversaire, un métier sérieux.",
+    "secret": false,
+    "conditions": {
+      "metier": "clown_anniversaire"
+    }
+  },
+  {
+    "id": "lamas",
+    "icon": "🦙",
+    "name": "Lama mama",
+    "description": "Éleveur de lamas, voisin de tous les crachats.",
+    "secret": false,
+    "conditions": {
+      "metier": "eleveur_lamas"
+    }
+  },
+  {
+    "id": "detective",
+    "icon": "🐈",
+    "name": "Sherlock Matou",
+    "description": "Détective de chats. Les affaires sont poilues.",
+    "secret": false,
+    "conditions": {
+      "metier": "detective_chats"
+    }
+  },
+  {
+    "id": "casier_garni",
+    "icon": "📁",
+    "name": "Casier garni",
+    "description": "Trois condamnations ou plus.",
+    "secret": false,
+    "conditions": {
+      "casier": {
+        "min": 3
+      }
+    }
+  },
+  {
+    "id": "cellule",
+    "icon": "🔒",
+    "name": "Séjour en cellule",
+    "description": "Au moins un passage derrière les barreaux.",
+    "secret": false,
+    "conditions": {
+      "compteurs.prison": {
+        "min": 1
+      }
+    }
+  },
+  {
+    "id": "abonne_barreaux",
+    "icon": "⛓️",
+    "name": "Abonné aux barreaux",
+    "description": "Trois séjours en prison. La carte de fidélité est presque pleine.",
+    "secret": false,
+    "conditions": {
+      "compteurs.prison": {
+        "min": 3
+      }
+    }
+  },
+  {
+    "id": "maries",
+    "icon": "💍",
+    "name": "Passage devant monsieur le maire",
+    "description": "Le duo a fini marié.",
+    "secret": false,
+    "conditions": {
+      "duo.statut": "maries"
+    }
+  },
+  {
+    "id": "separes",
+    "icon": "💔",
+    "name": "Chacun son chemin",
+    "description": "Le duo s'est séparé, avec ou sans cartons.",
+    "secret": false,
+    "conditions": {
+      "duo.statut": "separes"
+    }
+  },
+  {
+    "id": "telepathes",
+    "icon": "🔮",
+    "name": "Télépathes",
+    "description": "Une complicité de 90 ou plus.",
+    "secret": false,
+    "conditions": {
+      "duo.complicite": {
+        "min": 90
+      }
+    }
+  },
+  {
+    "id": "coffre_fort",
+    "icon": "🔐",
+    "name": "Coffre-fort",
+    "description": "Une confiance de 90 ou plus.",
+    "secret": false,
+    "conditions": {
+      "duo.confiance": {
+        "min": 90
+      }
+    }
+  },
+  {
+    "id": "dents_longues",
+    "icon": "🦷",
+    "name": "Dents longues",
+    "description": "Une rivalité de 80 ou plus.",
+    "secret": false,
+    "conditions": {
+      "duo.rivalite": {
+        "min": 80
+      }
+    }
+  },
+  {
+    "id": "creancier",
+    "icon": "🧾",
+    "name": "Créancier patient",
+    "description": "L'autre vous doit plus de 10 000 euros.",
+    "secret": false,
+    "conditions": {
+      "duo.dette": {
+        "min": 10000
+      }
+    }
+  },
+  {
+    "id": "debiteur",
+    "icon": "📉",
+    "name": "Éternel débiteur",
+    "description": "Vous devez plus de 10 000 euros à l'autre.",
+    "secret": false,
+    "conditions": {
+      "duo.dette": {
+        "max": -10000
+      }
+    }
+  },
+  {
+    "id": "boudeurs",
+    "icon": "😤",
+    "name": "Boudeurs",
+    "description": "Le duo a fini fâché.",
+    "secret": false,
+    "conditions": {
+      "duo.fache": true
+    }
+  },
+  {
+    "id": "passe_charge",
+    "icon": "📜",
+    "name": "Il y a un passé",
+    "description": "Au moins un ex dans votre vie.",
+    "secret": false,
+    "conditions": {
+      "pnj.ex": {
+        "exists": true
+      }
+    }
+  },
+  {
+    "id": "patron",
+    "icon": "👔",
+    "name": "Patron sur le dos",
+    "description": "Un patron, et il ne vous oublie pas.",
+    "secret": false,
+    "conditions": {
+      "pnj.patron": {
+        "exists": true
+      }
+    }
+  },
+  {
+    "id": "radin_fortune",
+    "icon": "🐷",
+    "name": "Radin fortuné",
+    "description": "Radin, et plus de 50 000 euros bien au chaud.",
+    "secret": false,
+    "conditions": {
+      "traits": {
+        "includes": "radin"
+      },
+      "argent": {
+        "min": 50000
+      }
+    }
+  },
+  {
+    "id": "canape_olympique",
+    "icon": "🛋️",
+    "name": "Canapé olympique",
+    "description": "Sportif du canapé, et pourtant en pleine forme.",
+    "secret": false,
+    "conditions": {
+      "traits": {
+        "includes": "sportif_du_canape"
+      },
+      "sante": {
+        "min": 80
+      }
+    }
+  },
+  {
+    "id": "grattage",
+    "icon": "🎰",
+    "name": "Grattage gagnant",
+    "description": "Chanceux au grattage, avec un demi-million au moins.",
+    "secret": false,
+    "conditions": {
+      "traits": {
+        "includes": "chanceux_grattage"
+      },
+      "argentMax": {
+        "min": 500000
+      }
+    }
+  },
+  {
+    "id": "plat_froid",
+    "icon": "🍲",
+    "name": "Plat froid",
+    "description": "Vengeance accomplie, avec le sourire.",
+    "secret": false,
+    "conditions": {
+      "flags": {
+        "has": [
+          "vengeance_faite"
+        ]
+      }
+    }
+  },
+  {
+    "id": "parrain",
+    "icon": "🕴️",
+    "name": "Parrain par accident",
+    "description": "Un contrat avec la mafia, signé sans lire.",
+    "secret": false,
+    "conditions": {
+      "flags": {
+        "has": [
+          "contrat_mafia"
+        ]
+      }
+    }
+  },
+  {
+    "id": "collectionneur",
+    "icon": "🗃️",
+    "name": "Collectionneur pathologique",
+    "description": "Collectionneur, et déjà trois condamnations. Rien à voir, enfin presque.",
+    "secret": false,
+    "conditions": {
+      "traits": {
+        "includes": "collectionneur"
+      },
+      "casier": {
+        "min": 3
+      }
+    }
+  },
+  {
+    "id": "moulin_paroles",
+    "icon": "🗣️",
+    "name": "Moulin à paroles",
+    "description": "Bavard et célèbre. Le micro vous attendait.",
+    "secret": false,
+    "conditions": {
+      "traits": {
+        "includes": "bavard"
+      },
+      "celebrite": {
+        "min": 60
+      }
+    }
+  },
+  {
     "id": "ami_pigeons",
     "icon": "🕊️",
     "name": "Le Pigeon-Whisperer",
     "description": "Vous parliez aux pigeons. Ils vous ont répondu.",
+    "hint": "Certains traits de caractère ont des ailes.",
     "secret": true,
     "conditions": {
       "traits": {
         "includes": "parle_aux_pigeons"
+      }
+    }
+  },
+  {
+    "id": "beau_papa",
+    "icon": "🍷",
+    "name": "Beau-papa",
+    "description": "Vous avez demandé la main de la mère de l'autre. Le repas de famille est tendu.",
+    "hint": "Un dimanche en famille peut tourner au scandale.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "beau_parent_de_l_autre"
+        ]
+      }
+    }
+  },
+  {
+    "id": "rancunier",
+    "icon": "👻",
+    "name": "Rancunier d'outre-tombe",
+    "description": "Plus de 20 hantises. La mort n'a pas calmé votre rancune.",
+    "hint": "Même mort, vous ne lâchez rien.",
+    "secret": true,
+    "conditions": {
+      "compteurs.hantises": {
+        "min": 20
+      }
+    }
+  },
+  {
+    "id": "mort_de_rire",
+    "icon": "😂",
+    "name": "Mort de rire",
+    "description": "Vous êtes mort d'une blague, pour de vrai.",
+    "hint": "Une blague peut être fatale.",
+    "secret": true,
+    "conditions": {
+      "causeMort": {
+        "contains": "meurt de rire"
+      }
+    }
+  },
+  {
+    "id": "complique",
+    "icon": "🤯",
+    "name": "C'est compliqué",
+    "description": "Une aventure avec le conjoint, un ex dans le paysage. Le schéma tient sur trois pages.",
+    "hint": "Un ex, un conjoint, une aventure.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "aventure_avec_conjoint"
+        ]
+      },
+      "pnj.ex": {
+        "exists": true
+      }
+    }
+  },
+  {
+    "id": "balance",
+    "icon": "🐀",
+    "name": "La balance",
+    "description": "Vous avez dénoncé l'autre trois fois ou plus.",
+    "hint": "Le téléphone et le timbre sont vos amis.",
+    "secret": true,
+    "conditions": {
+      "compteurs.denonces": {
+        "min": 3
+      }
+    }
+  },
+  {
+    "id": "tout_ou_rien",
+    "icon": "🎲",
+    "name": "Tout ou rien",
+    "description": "Un million d'euros, puis plus un sou.",
+    "hint": "La fortune ne dure pas toujours.",
+    "secret": true,
+    "conditions": {
+      "argentMax": {
+        "min": 1000000
+      },
+      "argent": {
+        "max": 0
+      }
+    }
+  },
+  {
+    "id": "freaky_friday",
+    "icon": "🔄",
+    "name": "Freaky Friday",
+    "description": "Mort dans le corps de l'autre.",
+    "hint": "Mourir au mauvais endroit.",
+    "secret": true,
+    "conditions": {
+      "vivant": false,
+      "duo.flags": {
+        "has": [
+          "echange_corps"
+        ]
+      }
+    }
+  },
+  {
+    "id": "demi_freres",
+    "icon": "🧬",
+    "name": "Famille recomposée",
+    "description": "Vous avez découvert que vous êtes demi-frères.",
+    "hint": "Un test peut tout changer dans la famille.",
+    "secret": true,
+    "conditions": {
+      "duo.flags": {
+        "has": [
+          "demi_freres"
+        ]
+      }
+    }
+  },
+  {
+    "id": "test_adn",
+    "icon": "🧪",
+    "name": "Le test qui dérange",
+    "description": "Vous avez gardé le secret du test ADN.",
+    "hint": "Un secret de famille dort dans une enveloppe.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "secret_adn"
+        ]
+      }
+    }
+  },
+  {
+    "id": "proces_loto",
+    "icon": "🎟️",
+    "name": "Procès du loto",
+    "description": "Le ticket gagnant a fini au tribunal.",
+    "hint": "Un billet, deux propriétaires.",
+    "secret": true,
+    "conditions": {
+      "duo.flags": {
+        "has": [
+          "proces_loto_fait"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mafia_reglee",
+    "icon": "🧿",
+    "name": "Affaire classée",
+    "description": "Vous avez réglé votre dette envers la mafia.",
+    "hint": "Tout contrat finit par se solder.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "mafia_reglee"
+        ]
+      }
+    }
+  },
+  {
+    "id": "evade",
+    "icon": "🏃",
+    "name": "Mission : évasion",
+    "description": "Vous êtes sorti de prison par vos propres moyens.",
+    "hint": "Il y a toujours un tunnel.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "evade"
+        ]
+      }
+    }
+  },
+  {
+    "id": "pardon_express",
+    "icon": "🤝",
+    "name": "Pardon express",
+    "description": "Vous avez renoncé à votre vengeance.",
+    "hint": "Certaines rancunes se rangent au placard.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "vengeance_abandonnee"
+        ]
+      }
+    }
+  },
+  {
+    "id": "revanche",
+    "icon": "🔥",
+    "name": "Revenu pour se venger",
+    "description": "Vous avez eu votre revanche.",
+    "hint": "Un affront ne reste jamais sans réponse.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "revanche_retour"
+        ]
+      }
+    }
+  },
+  {
+    "id": "patron_ami",
+    "icon": "🧑‍💼",
+    "name": "Patron de l'autre",
+    "description": "L'autre était votre patron, ou l'inverse.",
+    "hint": "Les rôles de bureau peuvent s'inverser.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "patron_de_l_autre"
+        ]
+      }
+    }
+  },
+  {
+    "id": "avis_recherche",
+    "icon": "🚨",
+    "name": "Avis de recherche",
+    "description": "La police vous a cherché partout.",
+    "hint": "Un mauvais coup laisse des traces.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "recherche_police"
+        ]
+      }
+    }
+  },
+  {
+    "id": "heritage",
+    "icon": "🏰",
+    "name": "L'héritage de la belle-mère",
+    "description": "Un héritage familial disputé.",
+    "hint": "Une belle-mère finit toujours par léguer quelque chose.",
+    "secret": true,
+    "conditions": {
+      "duo.flags": {
+        "has": [
+          "heritage_belle_mere_fait"
+        ]
+      }
+    }
+  },
+  {
+    "id": "fantome_discret",
+    "icon": "🫥",
+    "name": "Fantôme discret",
+    "description": "Un petit tour de hantise, rien de plus.",
+    "hint": "Mort, mais poli.",
+    "secret": true,
+    "conditions": {
+      "compteurs.hantises": {
+        "min": 1,
+        "max": 3
+      }
+    }
+  },
+  {
+    "id": "noel_genant",
+    "icon": "🎄",
+    "name": "Noël sous tension",
+    "description": "Un Noël gênant, mais la dinde était bonne.",
+    "hint": "Un repas de fête qui sent le souci.",
+    "secret": true,
+    "conditions": {
+      "duo.flags": {
+        "has": [
+          "noel_genant_fait"
+        ]
+      }
+    }
+  },
+  {
+    "id": "sous_ordres",
+    "icon": "🫡",
+    "name": "Sous ses ordres",
+    "description": "Vous avez travaillé sous les ordres de l'autre.",
+    "hint": "Votre ami peut devenir votre supérieur.",
+    "secret": true,
+    "conditions": {
+      "flags": {
+        "has": [
+          "sous_les_ordres_de_l_autre"
+        ]
+      }
+    }
+  },
+  {
+    "id": "pensionnaire",
+    "icon": "🏚️",
+    "name": "Pensionnaire à vie",
+    "description": "Cinq séjours en prison. Votre cellule porte votre prénom.",
+    "hint": "La prison finit par vous reconnaître.",
+    "secret": true,
+    "conditions": {
+      "compteurs.prison": {
+        "min": 5
       }
     }
   }

@@ -69,3 +69,8 @@ test('malformed event file names the file', () => {
   fs.writeFileSync(path.join(dir, 'events', 'solo.json'), '{ nope');
   assert.throws(() => loadContent(dir), /solo\.json/);
 });
+
+test('rejects a badge counter that no content increments', () => {
+  const dir = mutated('badges.json', (b) => [...b, { id: 'x', icon: 'x', name: 'X', description: 'x', secret: false, conditions: { 'compteurs.jamais_incremente': { min: 1 } } }]);
+  assert.throws(() => loadContent(dir), /jamais_incremente/);
+});

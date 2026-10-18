@@ -1,6 +1,97 @@
 [
   {
     "conditions": {
+      "duo.flags": {
+        "has": [
+          "heritage_belle_mere_fait"
+        ]
+      }
+    },
+    "title": "Les héritiers de la belle-mère",
+    "desc": "Une belle-mère, un testament, deux avocats."
+  },
+  {
+    "conditions": {
+      "duo.flags": {
+        "has": [
+          "reunion_demi_freres_faite"
+        ]
+      }
+    },
+    "title": "Les demi-frères retrouvés",
+    "desc": "Le test ADN a tranché. Les réunions de famille aussi."
+  },
+  {
+    "conditions": {
+      "duo.flags": {
+        "has": [
+          "proces_loto_fait"
+        ]
+      }
+    },
+    "title": "Les rois du loto",
+    "desc": "Un ticket, deux ego, un tribunal."
+  },
+  {
+    "conditions": {
+      "duo.complicite": {
+        "min": 70
+      },
+      "duo.confiance": {
+        "min": 70
+      },
+      "duo.rivalite": {
+        "min": 40
+      }
+    },
+    "title": "Les Thelma & Louise",
+    "desc": "Soudés, complices et un peu dangereux. La route est longue."
+  },
+  {
+    "conditions": {
+      "duo.rivalite": {
+        "min": 80
+      },
+      "duo.confiance": {
+        "max": 30
+      }
+    },
+    "title": "Caïn et Abel",
+    "desc": "Une vie de rivalité, sans confiance et sans excuses."
+  },
+  {
+    "conditions": {
+      "duo.complicite": {
+        "min": 60
+      },
+      "duo.rivalite": {
+        "min": 60
+      }
+    },
+    "title": "Les frenemies éternels",
+    "desc": "Ils s'adorent, se détestent, et ne se quittent pas."
+  },
+  {
+    "conditions": {
+      "age": {
+        "min": 95
+      },
+      "duo.complicite": {
+        "min": 40
+      }
+    },
+    "title": "Les colocs du cimetière",
+    "desc": "Même au cimetière, ils partagent la même allée."
+  },
+  {
+    "conditions": {
+      "duo.fache": true
+    },
+    "title": "Les éternels fâchés",
+    "desc": "Une brouille qui date de la maternelle."
+  },
+  {
+    "conditions": {
       "duo.complicite": {
         "min": 80
       }
