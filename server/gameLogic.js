@@ -34,6 +34,12 @@ function resolveChoice(choice, random = Math.random) {
   return { text: picked.text, effects: picked.effects, notifyOther: picked.notifyOther || choice.notifyOther || null, improbable: picked.weight / total <= 0.25 };
 }
 
+// Événement duo à perspectives : quel slot joue quel rôle (p1/p2), tiré au sort.
+function assignPerspectiveMap(event, random = Math.random) {
+  if (!event.hasPerspectives) return null;
+  return random() < 0.5 ? { A: 'p1', B: 'p2' } : { A: 'p2', B: 'p1' };
+}
+
 function killPlayer(game, slot, cause) {
   const p = game.players[slot];
   if (!p.vivant) return;
@@ -92,6 +98,6 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
 }
 
 module.exports = {
-  REL_LABELS, otherSlot, createDuo, buildContext, resolveChoice, applyEffects, killPlayer, updateDuoStatus, BODY_STATS,
+  REL_LABELS, otherSlot, createDuo, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer, updateDuoStatus, BODY_STATS,
   PERSONAL_STATS, DUO_STATS, MENUS, NPC_ROLES, SYSTEM_FLAGS, REQUIRED_EVENT_IDS,
 };
