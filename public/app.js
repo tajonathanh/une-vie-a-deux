@@ -328,6 +328,7 @@
     const slot = state.slot;
     const other = slot === 'A' ? 'B' : 'A';
     const mine = (end.badges && end.badges[slot]) || [];
+    const mineIds = mine.map((b) => b.id);
     el('final-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
     el('duo-title').textContent = `${state.me.nom} & ${state.autre.nom}`;
     el('duo-sub').textContent = `Une vie vécue ${state.relLabel}`;
@@ -336,29 +337,24 @@
     el('obits').replaceChildren(...[[slot, true], [other, false]].filter(([k]) => ob[k]).map(([k, isMe]) => obituaryCard(ob[k], isMe)));
 
     // "Nouveau" est calculé une seule fois par fin de partie, avant d'écrire dans le stockage
-    const key = state.code + '|' + mine.join(',');
+    const key = state.code + '|' + mineIds.join(',');
     if (key !== finalKey) {
       finalKey = key;
       const stored = loadBadges();
-      const fresh = new Set(mine.filter((id) => !stored[id]));
+      const fresh = new Set(mineIds.filter((id) => !stored[id]));
       const date = new Date().toISOString();
       const duo = `${state.me.nom} & ${state.autre.nom}`;
-      fresh.forEach((id) => { stored[id] = { date, duo }; });
+      mine.forEach(({ id, icon, name, description }) => { if (fresh.has(id)) stored[id] = { date, duo, icon, name, description }; });
       if (fresh.size) saveBadges(stored);
       finalFresh = fresh;
     }
-    getCatalog().then((cat) => {
-      if (latestState !== state) return;
-      const byId = new Map(cat.map((b) => [b.id, b]));
-      el('badges-row').replaceChildren(...mine.map((id) => {
-        const b = byId.get(id);
-        const p = h('div', 'badge-pill');
-        p.appendChild(h('span', null, b && !b.secret ? b.icon : '🏅'));
-        p.appendChild(h('span', null, b ? (b.secret ? 'Badge secret' : b.name) : id));
-        if (finalFresh.has(id)) p.appendChild(h('span', 'badge-new', '✨ Nouveau !'));
-        return p;
-      }));
-    });
+    el('badges-row').replaceChildren(...mine.map((b) => {
+      const p = h('div', 'badge-pill');
+      p.appendChild(h('span', null, b.icon || '🏅'));
+      p.appendChild(h('span', null, b.name || b.id));
+      if (finalFresh.has(b.id)) p.appendChild(h('span', 'badge-new', '✨ Nouveau !'));
+      return p;
+    }));
 
     el('final-stats').replaceChildren(...[['bonheur', 'Bonheur'], ['argent', 'Argent'], ['sante', 'Santé'], ['intelligence', 'Intel.']].map(([k, l]) => {
       const f = h('div', 'fstat');
@@ -385,7 +381,7 @@
     });
   });
 
-  el('btn-replay').addEventListener('click', (e) => send(e.currentTarget, 'replay'));
+  el('btn-replay').addEventListener('click', (e) => { if (latestState && latestState.ending) send(e.currentTarget, 'replay'); });
 
   /* ---------------- Collection ---------------- */
   function openCollection() {
@@ -402,9 +398,10 @@
     el('collection-grid').replaceChildren(...cat.map((b) => {
       const got = stored[b.id];
       const c = h('div', 'badge-card ' + (got ? 'got' : 'locked'));
-      c.appendChild(h('div', 'bc-icon', got && b.secret ? '🏅' : b.icon));
-      c.appendChild(h('div', 'bc-name', got && b.secret ? 'Secret débloqué' : b.name));
-      const txt = b.secret ? b.hint : b.description;
+      const rev = got && b.secret; // secret gagné : infos mémorisées à la victoire
+      c.appendChild(h('div', 'bc-icon', rev ? got.icon || '🏅' : b.icon));
+      c.appendChild(h('div', 'bc-name', rev ? got.name || 'Secret débloqué' : b.name));
+      const txt = rev ? got.description : b.secret ? b.hint : b.description;
       if (txt) c.appendChild(h('div', 'bc-desc', txt));
       if (got && got.duo) c.appendChild(h('div', 'bc-duo', `${got.duo} · ${String(got.date || '').slice(0, 10)}`));
       return c;

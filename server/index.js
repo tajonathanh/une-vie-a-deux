@@ -55,7 +55,8 @@ function renderView(view, game, slot) {
 // Construit l'état à envoyer à UN joueur précis : jamais le choix de l'autre
 // pour l'événement duo, jamais la file d'événements de l'autre.
 function serializeState(game, slot) {
-  const { eventsById, jobsById } = store.getContent();
+  const { eventsById, jobsById, badges } = store.getContent();
+  const badgesById = new Map(badges.map((b) => [b.id, b]));
   const { queue, deferred, seen, ...me } = game.players[slot];
   const other = game.players[otherSlot(slot)];
   const playing = !!other; // false tant que B n'a pas rejoint
@@ -92,7 +93,14 @@ function serializeState(game, slot) {
     ready: me.ready,
     otherReady: playing && other.ready,
     results: me.results,
-    ending: game.ending,
+    ending: game.ending && {
+      ...game.ending,
+      // badges gagnés révélés en clair (secrets compris), sans les conditions
+      badges: Object.fromEntries(Object.entries(game.ending.badges).map(([k, ids]) => [k, ids.map((id) => {
+        const { icon, name, description } = badgesById.get(id) || {};
+        return { id, icon, name, description };
+      })])),
+    },
     topScores: store.getTopScores(5),
   };
 }

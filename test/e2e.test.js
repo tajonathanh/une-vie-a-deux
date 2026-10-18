@@ -83,6 +83,9 @@ test('full life ends', { timeout: 60000 }, async () => {
       if (!moved) await tick(); // on attend l'autre joueur
     }
     assert.equal(a.state.phase, 'finished');
+    const earned = a.state.ending.badges[a.state.slot];
+    assert.ok(earned.length > 0);
+    for (const bd of earned) { assert.equal(typeof bd.name, 'string'); assert.ok(!('conditions' in bd)); }
     for (const bt of [a, b]) {
       assert.ok(bt.state.ending.obituaries.A, 'nécrologie A');
       assert.ok(bt.state.ending.obituaries.B, 'nécrologie B');
