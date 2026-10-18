@@ -1,0 +1,246 @@
+[
+  {
+    "id": "reaction_fisc",
+    "title": "{autre} t'a dénoncé au fisc",
+    "description": "Une lettre anonyme est arrivée. Le style ressemble étonnamment à celui de {autre}.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Tu noteras ça dans ton carnet de rancœur.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Respirer un grand coup.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Un sourire, un « ça va ».",
+        "effects": {
+          "bonheur": -1
+        },
+        "nextEvents": []
+      }
+    ],
+    "nextEvents": []
+  },
+  {
+    "id": "reaction_police",
+    "title": "{autre} t'a dénoncé à la police",
+    "description": "Les policiers ont frappé à la porte. Ils ont mentionné le nom de {autre}.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Tu noteras ça dans ton carnet de rancœur.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Respirer un grand coup.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Un sourire, un « ça va ».",
+        "effects": {
+          "bonheur": -1
+        },
+        "nextEvents": []
+      }
+    ],
+    "nextEvents": []
+  },
+  {
+    "id": "reaction_ragot",
+    "title": "{autre} répand un ragot sur toi",
+    "description": "Le boulanger te salue différemment. Tout le quartier chuchote.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Tu noteras ça dans ton carnet de rancœur.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Respirer un grand coup.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Un sourire, un « ça va ».",
+        "effects": {
+          "bonheur": -1
+        },
+        "nextEvents": []
+      }
+    ],
+    "nextEvents": []
+  },
+  {
+    "id": "reaction_blague",
+    "title": "{autre} t'a fait une blague",
+    "description": "Tu viens de comprendre que ce n'était pas du vrai ketchup.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "rire",
+        "title": "Rire aux larmes",
+        "description": "Bien joué, vraiment.",
+        "effects": {
+          "duo.complicite": 3,
+          "bonheur": 3
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "riposte",
+        "title": "Préparer une riposte",
+        "description": "Une blague plus grande se prépare.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": 1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Le calme de celui qui prépare quelque chose.",
+        "effects": {
+          "bonheur": -1
+        },
+        "nextEvents": []
+      }
+    ],
+    "nextEvents": []
+  },
+  {
+    "id": "reaction_emprunt_oublie",
+    "title": "{autre} a « oublié » de te rendre l'argent",
+    "description": "Tu attends toujours le remboursement. {autre} change de sujet.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "vengeance",
+        "title": "Te venger",
+        "description": "Tu noteras ça dans ton carnet de rancœur.",
+        "effects": {
+          "setFlags": [
+            "vengeance_en_attente"
+          ],
+          "bonheur": -1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "pardonner",
+        "title": "Pardonner",
+        "description": "Respirer un grand coup.",
+        "effects": {
+          "duo.confiance": 3,
+          "bonheur": 1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "faire_semblant",
+        "title": "Faire semblant de rien",
+        "description": "Un sourire, un « ça va ».",
+        "effects": {
+          "bonheur": -1
+        },
+        "nextEvents": []
+      }
+    ],
+    "nextEvents": []
+  },
+  {
+    "id": "reaction_apparition_repas",
+    "title": "Un fantôme s'est invité à ton repas",
+    "description": "C'était {autre}, ou un courant d'air très ressemblant.",
+    "category": "reaction",
+    "target": "reaction",
+    "choices": [
+      {
+        "id": "crier",
+        "title": "Hurler et renverser la soupe",
+        "description": "Classique, efficace.",
+        "effects": {
+          "bonheur": -2,
+          "sante": -1
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "inviter",
+        "title": "Lui proposer une chaise",
+        "description": "L'hospitalité jusqu'au bout.",
+        "effects": {
+          "bonheur": 3
+        },
+        "nextEvents": []
+      },
+      {
+        "id": "exorciser",
+        "title": "Appeler un exorciste",
+        "description": "Il facture 200 euros de l'heure.",
+        "effects": {
+          "argent": -200,
+          "bonheur": -1
+        },
+        "nextEvents": []
+      }
+    ],
+    "nextEvents": []
+  }
+]

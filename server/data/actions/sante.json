@@ -1,15 +1,246 @@
 [
   {
-    "id": "sante_placeholder",
+    "id": "chirurgie_esthetique",
     "menu": "sante",
-    "title": "Boire un grand verre d'eau",
-    "description": "Le geste santé ultime, d'après Internet.",
+    "title": "Faire de la chirurgie esthétique",
+    "description": "⚠️ 3 % de mourir. Rien n'est sûr à 100 %.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
     "outcomes": [
       {
-        "weight": 1,
-        "text": "Vous vous sentez 3% plus hydraté et 100% plus fier.",
+        "weight": 55,
+        "text": "Le chirurgien fait des merveilles. {moi} ne se reconnaît plus, et c'est tant mieux.",
         "effects": {
-          "sante": 2
+          "apparence": 12,
+          "argent": -8000,
+          "bonheur": 5
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Un petit raté. {moi} sourit avec un sourcil en moins.",
+        "effects": {
+          "apparence": -6,
+          "argent": -8000,
+          "bonheur": -5
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Le résultat est parfait. Le miroir a envie de demander un autographe.",
+        "effects": {
+          "apparence": 18,
+          "argent": -8000,
+          "bonheur": 8,
+          "celebrite": 3
+        }
+      },
+      {
+        "weight": 3,
+        "text": "L'anesthésie ne laisse aucune chance. La dernière fois qu'on a vu {moi}, il avait les yeux fermés.",
+        "effects": {
+          "mort": 1
+        }
+      },
+      {
+        "weight": 2,
+        "text": "Résultat si mauvais que {moi} devient un mème national.",
+        "effects": {
+          "apparence": -12,
+          "celebrite": 20,
+          "argent": -8000,
+          "bonheur": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "cure_detox",
+    "menu": "sante",
+    "title": "Faire une cure détox",
+    "description": "Du jus de céleri pendant dix jours. Et un regard fatigué.",
+    "conditions": {
+      "age": {
+        "min": 14
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{moi} se sent léger. Surtout dans le portefeuille.",
+        "effects": {
+          "sante": 5,
+          "argent": -200,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 35,
+        "text": "La cure donne des vertiges. {moi} avale un sandwich en cachette.",
+        "effects": {
+          "sante": -1,
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "{moi} découvre la méditation. Il se prend pour un moine, un moine très connecté.",
+        "effects": {
+          "sante": 7,
+          "intelligence": 2,
+          "bonheur": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "visite_medecin",
+    "menu": "sante",
+    "title": "Aller chez le médecin",
+    "description": "Le docteur dit « respirez ». Et facture.",
+    "conditions": {
+      "age": {
+        "min": 6
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "Rien de grave. « Du repos, de l'eau, et moins de fromage. »",
+        "effects": {
+          "sante": 3,
+          "argent": -30
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Le médecin trouve un souci. Un petit, qui devient gros dans la salle d'attente.",
+        "effects": {
+          "sante": -3,
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Le docteur confond {moi} avec un autre patient. {moi} repart avec des antibiotiques et une greffe de bonne humeur.",
+        "effects": {
+          "sante": 4,
+          "bonheur": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "marathon",
+    "menu": "sante",
+    "title": "Courir un marathon",
+    "description": "⚠️ 4 % de mourir. Le 36e kilomètre a des opinions.",
+    "conditions": {
+      "age": {
+        "min": 16
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{moi} termine en 5 h 50. La médaille est en plastique, la fierté en or.",
+        "effects": {
+          "sante": 6,
+          "bonheur": 6,
+          "apparence": 2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} abandonne au 12e kilomètre pour un café. Personne ne lui en veut.",
+        "effects": {
+          "sante": 2,
+          "bonheur": 1
+        }
+      },
+      {
+        "weight": 11,
+        "text": "{moi} s'effondre au sprint final. Un bon coup de glucose et ça repart.",
+        "effects": {
+          "sante": -5,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 4,
+        "text": "Le cœur de {moi} abandonne au 41e kilomètre. À 200 mètres du but.",
+        "effects": {
+          "mort": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "regime_miracle",
+    "menu": "sante",
+    "title": "Suivre un régime miracle",
+    "description": "Uniquement du chou et de l'espoir.",
+    "conditions": {
+      "age": {
+        "min": 14
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 45,
+        "text": "{moi} perd deux kilos et gagne un caractère de chien.",
+        "effects": {
+          "sante": 2,
+          "apparence": 2,
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 40,
+        "text": "{moi} craque sur une pizza au troisième jour. Il n'en parle pas à sa mère.",
+        "effects": {
+          "bonheur": 3,
+          "sante": -1
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Le régime fonctionne un peu trop. {moi} flotte dans ses vêtements.",
+        "effects": {
+          "sante": -2,
+          "apparence": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "dormir_beaucoup",
+    "menu": "sante",
+    "title": "Faire une grasse mat' de 14 heures",
+    "description": "Un luxe d'une époque révolue.",
+    "conditions": {
+      "age": {
+        "min": 6
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 80,
+        "text": "{moi} dort jusqu'à 15 h. La journée est entièrement gagnée.",
+        "effects": {
+          "sante": 3,
+          "bonheur": 4
+        }
+      },
+      {
+        "weight": 20,
+        "text": "{moi} rate un rendez-vous important. Le dormeur n'a aucune excuse.",
+        "effects": {
+          "bonheur": -1,
+          "argent": -60
         }
       }
     ]

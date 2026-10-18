@@ -1,15 +1,342 @@
 [
   {
-    "id": "amour_placeholder",
+    "id": "sortir_ensemble",
     "menu": "amour",
-    "title": "Faire un compliment",
-    "description": "Dire un truc gentil sans rougir. Difficile.",
+    "title": "Sortir avec {autre}",
+    "description": "Vous vous connaissez depuis toujours. Et si ça devenait autre chose ?",
+    "conditions": {
+      "relation": "couple",
+      "duo.statut": "amis_enfance"
+    },
     "outcomes": [
       {
-        "weight": 1,
-        "text": "Le compliment atterrit mal, mais l'intention est notée.",
+        "weight": 55,
+        "text": "{autre} dit oui. La famille hurle de joie, les anciens parlent de « leur histoire ».",
         "effects": {
-          "duo.complicite": 2
+          "duo.statut": "couple",
+          "duo.complicite": 10,
+          "bonheur": 8
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{autre} éclate de rire. Tout le monde fait semblant de n'avoir rien entendu.",
+        "effects": {
+          "duo.complicite": -4,
+          "bonheur": -5
+        }
+      },
+      {
+        "weight": 15,
+        "text": "{autre} accepte mais tousse. Personne ne sait si c'est un oui.",
+        "effects": {
+          "duo.statut": "couple",
+          "duo.confiance": -2,
+          "bonheur": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "rencontre_appli",
+    "menu": "amour",
+    "title": "Swiper sur une appli de rencontre",
+    "description": "Des centaines de visages, une seule vraie conversation.",
+    "conditions": {
+      "age": {
+        "min": 16
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 40,
+        "text": "{moi} obtient un rendez-vous. La photo date de 2011.",
+        "effects": {
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Un match ! C'est un robot qui vend des abonnements.",
+        "effects": {
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 20,
+        "text": "Un rendez-vous réussi. Le second sera le dernier, on ne sait pas encore pourquoi.",
+        "effects": {
+          "bonheur": 5,
+          "addPnj": "ex"
+        }
+      },
+      {
+        "weight": 10,
+        "text": "{moi} rencontre quelqu'un de formidable. Pour toujours, ou au moins jusqu'à mardi.",
+        "effects": {
+          "bonheur": 8,
+          "addPnj": "conjoint"
+        }
+      }
+    ]
+  },
+  {
+    "id": "demander_en_mariage",
+    "menu": "amour",
+    "title": "Demander {moi.conjoint} en mariage",
+    "description": "L'anneau est dans la poche, ou dans le gâteau.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "pnj.conjoint": {
+        "exists": true
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "« Oui ! » La famille pleure, le gâteau est sauvé.",
+        "effects": {
+          "bonheur": 10,
+          "argent": -3500,
+          "duo.complicite": 4
+        }
+      },
+      {
+        "weight": 30,
+        "text": "« Laisse-moi réfléchir. » Trois semaines de silence plus tard, c'est oui.",
+        "effects": {
+          "bonheur": 3,
+          "argent": -3000
+        }
+      },
+      {
+        "weight": 15,
+        "text": "L'anneau tombe dans la fontaine. Le plongeur du coin exige un pourboire.",
+        "effects": {
+          "bonheur": -3,
+          "argent": -4000
+        }
+      }
+    ]
+  },
+  {
+    "id": "faire_un_enfant",
+    "menu": "amour",
+    "title": "Faire un enfant",
+    "description": "Les nuits blanches arrivent, ainsi que l'amour inconditionnel (et les couches).",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 45
+      },
+      "pnj.conjoint": {
+        "exists": true
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 70,
+        "text": "Un enfant est né. Il a les yeux de son père, ou du facteur.",
+        "effects": {
+          "enfants": 1,
+          "addPnj": "enfant",
+          "bonheur": 8,
+          "sante": -3,
+          "argent": -1500
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Des jumeaux. Les nuits blanches sont maintenant doubles.",
+        "effects": {
+          "enfants": 2,
+          "addPnj": "enfant",
+          "bonheur": 6,
+          "sante": -6,
+          "argent": -3000
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Triplés ! La maison déborde de biberons et de panique.",
+        "effects": {
+          "enfants": 3,
+          "addPnj": "enfant",
+          "bonheur": 10,
+          "sante": -12,
+          "argent": -6000,
+          "celebrite": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "draguer_inconnu",
+    "menu": "amour",
+    "title": "Draguer un inconnu au supermarché",
+    "description": "Entre le rayon surgelés et le rayon yaourts, tout est permis.",
+    "conditions": {
+      "age": {
+        "min": 16
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 35,
+        "text": "« Je cherche ça aussi », dit l'inconnu, en montrant une boîte de petits pois.",
+        "effects": {
+          "bonheur": 2,
+          "celebrite": 1
+        }
+      },
+      {
+        "weight": 35,
+        "text": "Le regard de l'inconnu ressemble à celui d'un poisson congelé.",
+        "effects": {
+          "bonheur": -3,
+          "apparence": -1
+        }
+      },
+      {
+        "weight": 20,
+        "text": "Un numéro de téléphone griffonné sur un ticket de caisse. Il est faux.",
+        "effects": {
+          "bonheur": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Ils finissent par se marier. Le rayon yaourts a fourni le DJ.",
+        "effects": {
+          "addPnj": "conjoint",
+          "bonheur": 9
+        }
+      }
+    ]
+  },
+  {
+    "id": "offrir_fleurs",
+    "menu": "amour",
+    "title": "Offrir un bouquet à {moi.conjoint}",
+    "description": "Une attention, ou un début d'excuse.",
+    "conditions": {
+      "age": {
+        "min": 16
+      },
+      "pnj.conjoint": {
+        "exists": true
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 70,
+        "text": "{moi.conjoint} sourit. « Et le reste de la semaine ? »",
+        "effects": {
+          "bonheur": 4,
+          "argent": -40
+        }
+      },
+      {
+        "weight": 20,
+        "text": "Le bouquet contient une abeille. L'abeille se venge sur {moi}.",
+        "effects": {
+          "sante": -3,
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "{moi.conjoint} fond en larmes et déclare avoir toujours su.",
+        "effects": {
+          "bonheur": 8,
+          "argent": -40
+        }
+      }
+    ]
+  },
+  {
+    "id": "rupture_epique",
+    "menu": "amour",
+    "title": "Rompre avec {moi.conjoint}",
+    "description": "Un classique. Les raisons varient, les cris aussi.",
+    "conditions": {
+      "age": {
+        "min": 16
+      },
+      "pnj.conjoint": {
+        "exists": true
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "La rupture se passe dans la civilité. Le canapé est partagé en deux.",
+        "effects": {
+          "removePnj": "conjoint",
+          "bonheur": -4
+        }
+      },
+      {
+        "weight": 35,
+        "text": "La dispute dure 3 heures, atteint le voisin et finit en fou rire.",
+        "effects": {
+          "removePnj": "conjoint",
+          "bonheur": -6,
+          "celebrite": 2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "La rupture est filmée par erreur. 2 millions de vues.",
+        "effects": {
+          "removePnj": "conjoint",
+          "bonheur": -8,
+          "celebrite": 15
+        }
+      }
+    ]
+  },
+  {
+    "id": "speed_dating",
+    "menu": "amour",
+    "title": "Aller au speed-dating",
+    "description": "Sept minutes pour séduire et six gorgées de thé tiède.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 50,
+        "text": "{moi} enchaîne les cafés tièdes et les prénoms oubliés. Rien de concret.",
+        "effects": {
+          "bonheur": 1
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Un candidat propose de gérer ses finances. Un autre vend des assurances.",
+        "effects": {
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Une belle rencontre ! On échange de vrais numéros.",
+        "effects": {
+          "bonheur": 5,
+          "addPnj": "ex"
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Un coup de foudre sincère. Le thé en tremble.",
+        "effects": {
+          "bonheur": 9,
+          "addPnj": "conjoint"
         }
       }
     ]

@@ -1,15 +1,1141 @@
 [
   {
-    "id": "travail_placeholder",
+    "id": "passer_bac",
     "menu": "travail",
-    "title": "Faire semblant de travailler",
-    "description": "Ouvrir un tableur et hocher la tête.",
+    "title": "Passer le bac",
+    "description": "Un week-end de panique pour un diplôme que personne ne demande après.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "etudes": "aucune"
+    },
     "outcomes": [
       {
-        "weight": 1,
-        "text": "Votre patron vous félicite pour une réunion que vous avez à peine suivie.",
+        "weight": 70,
+        "text": "{moi} obtient son bac. La famille crie comme à une finale.",
         "effects": {
-          "argent": 50
+          "etudes": "bac",
+          "intelligence": 3,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 25,
+        "text": "{moi} rate l'épreuve de philo en dessinant un chat. Session de rattrapage dans l'année.",
+        "effects": {
+          "bonheur": -4,
+          "argent": -500
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} décroche la mention « Très bien avec les félicitations du jury qui n'a pas tout compris ».",
+        "effects": {
+          "etudes": "bac",
+          "intelligence": 6,
+          "celebrite": 4,
+          "bonheur": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "faire_licence",
+    "menu": "travail",
+    "title": "Faire une licence",
+    "description": "Trois ans pour apprendre à chercher des salles de cours.",
+    "conditions": {
+      "age": {
+        "min": 19
+      },
+      "etudes": "bac"
+    },
+    "outcomes": [
+      {
+        "weight": 70,
+        "text": "{moi} décroche sa licence, et une chaise qui lui est devenue chère.",
+        "effects": {
+          "etudes": "licence",
+          "intelligence": 3,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 25,
+        "text": "{moi} se trompe d'amphi pendant un semestre. Il s'en rend compte en mai.",
+        "effects": {
+          "bonheur": -4,
+          "argent": -500
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} décroche la mention « Très bien avec les félicitations du jury qui n'a pas tout compris ».",
+        "effects": {
+          "etudes": "licence",
+          "intelligence": 6,
+          "celebrite": 4,
+          "bonheur": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "faire_master",
+    "menu": "travail",
+    "title": "Faire un master",
+    "description": "Deux ans de sérieux, dont un mémoire sur le sujet « que je comprendrai plus tard ».",
+    "conditions": {
+      "age": {
+        "min": 21
+      },
+      "etudes": "licence"
+    },
+    "outcomes": [
+      {
+        "weight": 70,
+        "text": "{moi} valide son master. Les cernes, eux, sont à vie.",
+        "effects": {
+          "etudes": "master",
+          "intelligence": 3,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Le mémoire est refusé : « trop de blagues dans la bibliographie ».",
+        "effects": {
+          "bonheur": -4,
+          "argent": -500
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} décroche la mention « Très bien avec les félicitations du jury qui n'a pas tout compris ».",
+        "effects": {
+          "etudes": "master",
+          "intelligence": 6,
+          "celebrite": 4,
+          "bonheur": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "faire_doctorat",
+    "menu": "travail",
+    "title": "Faire un doctorat",
+    "description": "Quatre ans de thèse pour finir spécialiste d'un seul mot.",
+    "conditions": {
+      "age": {
+        "min": 23
+      },
+      "etudes": "master",
+      "intelligence": {
+        "min": 55
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 70,
+        "text": "{moi} devient Docteur. Pas médecin, mais personne n'ose le dire.",
+        "effects": {
+          "etudes": "doctorat",
+          "intelligence": 3,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Le directeur de thèse part en retraite en laissant {moi} un manuscrit inachevé et des regrets.",
+        "effects": {
+          "bonheur": -4,
+          "argent": -500
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} décroche la mention « Très bien avec les félicitations du jury qui n'a pas tout compris ».",
+        "effects": {
+          "etudes": "doctorat",
+          "intelligence": 6,
+          "celebrite": 4,
+          "bonheur": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "demissionner_spectaculaire",
+    "menu": "travail",
+    "title": "Démissionner de façon spectaculaire",
+    "description": "Une porte qui claque, un cri, un gâteau lancé. Ou juste un mail.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": true
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 45,
+        "text": "{moi} claque la porte en chantant. Il y a un lendemain, et il est vide.",
+        "effects": {
+          "metier": null,
+          "bonheur": 5,
+          "celebrite": 2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} démissionne en se jetant dans la photocopieuse. Les collègues applaudissent.",
+        "effects": {
+          "metier": null,
+          "bonheur": 7,
+          "celebrite": 5,
+          "sante": -2
+        }
+      },
+      {
+        "weight": 20,
+        "text": "{moi} démissionne par un mail de 3 000 mots. Le patron le lit tout en entier, par erreur.",
+        "effects": {
+          "metier": null,
+          "bonheur": 3,
+          "argent": -300
+        }
+      },
+      {
+        "weight": 5,
+        "text": "La vidéo de la démission fait 8 millions de vues. {moi} est contacté par une télé.",
+        "effects": {
+          "metier": null,
+          "celebrite": 25,
+          "bonheur": 8,
+          "argent": 5000
+        }
+      }
+    ]
+  },
+  {
+    "id": "demander_augmentation",
+    "menu": "travail",
+    "title": "Demander une augmentation",
+    "description": "⚠️ 5 % de mourir. Pas de la faute du patron, mais du stress.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": true
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 35,
+        "text": "Le patron dit oui sans lever les yeux de son écran.",
+        "effects": {
+          "argent": 3000,
+          "bonheur": 5
+        }
+      },
+      {
+        "weight": 30,
+        "text": "« On en reparlera l'an prochain. » Il dit ça tous les ans.",
+        "effects": {
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 20,
+        "text": "Le patron vous offre une plante verte à la place. Elle est en plastique.",
+        "effects": {
+          "bonheur": -3,
+          "apparence": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Vous obtenez une grosse prime, une promotion et un mug à votre nom.",
+        "effects": {
+          "argent": "risky",
+          "bonheur": 6
+        }
+      },
+      {
+        "weight": 5,
+        "text": "La tension monte, la veine saute. Le patron prend votre place à l'enterrement.",
+        "effects": {
+          "mort": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_serveur",
+    "menu": "travail",
+    "title": "Postuler comme serveur",
+    "description": "Plateau, sourire forcé et pourboire de 12 centimes.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} est embauché. Il porte déjà trois assiettes et une dignité en moins.",
+        "effects": {
+          "metier": "serveur",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le patron lit le CV et dit : « Vous avez déjà renversé un café sur moi. » C'était il y a six ans.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "serveur",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_testeur_matelas",
+    "menu": "travail",
+    "title": "Postuler comme testeur de matelas",
+    "description": "Un rêve éveillé… allongé.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} est embauché. Sa première évaluation : « trop mou, mais très bon pour la nuque ».",
+        "effects": {
+          "metier": "testeur_matelas",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Poste pourvu. Le DRH a testé le matelas à votre place et s'est endormi.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "testeur_matelas",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_dresseur_pigeons",
+    "menu": "travail",
+    "title": "Devenir dresseur de pigeons",
+    "description": "La profession qui monte, ou plutôt qui vole bas.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} commence à dresser des pigeons. Ils font déjà la mauvaise tête.",
+        "effects": {
+          "metier": "dresseur_pigeons",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Les pigeons ont refusé le contrat. Pas de dresseur, pas de miettes.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "dresseur_pigeons",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_influenceur_cactus",
+    "menu": "travail",
+    "title": "Devenir influenceur de cactus",
+    "description": "On pique les likes. Cactus à vendre, 18 % de commission.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "apparence": {
+        "min": 40
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} lance une chaîne « Ça pique, c'est beau ». 40 000 abonnés d'emblée.",
+        "effects": {
+          "metier": "influenceur_cactus",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Une marque de plantes préfère un autre cactus. Plus photogénique, paraît-il.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "influenceur_cactus",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_comptable",
+    "menu": "travail",
+    "title": "Postuler comme comptable",
+    "description": "Une carrière en colonnes bien alignées.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "intelligence": {
+        "min": 40
+      },
+      "etudes": {
+        "oneOf": [
+          "bac",
+          "licence",
+          "master",
+          "doctorat"
+        ]
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} est embauché. Il se met à compter les carreaux du plafond.",
+        "effects": {
+          "metier": "comptable",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le cabinet dit « hélas, nous avons déjà un stagiaire » en montrant un stagiaire de 52 ans.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "comptable",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_chauffeur_vtc",
+    "menu": "travail",
+    "title": "Devenir chauffeur VTC",
+    "description": "Une voiture, un téléphone, 4,2 étoiles.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} commence à conduire. La première cliente lui raconte sa vie entière.",
+        "effects": {
+          "metier": "chauffeur_vtc",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le permis est valide mais l'application dit « profil douteux ». C'est la photo.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "chauffeur_vtc",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_dev",
+    "menu": "travail",
+    "title": "Postuler comme développeur",
+    "description": "Du café et du code qui plante en prod le vendredi à 17 h.",
+    "conditions": {
+      "age": {
+        "min": 21
+      },
+      "etudes": {
+        "oneOf": [
+          "licence",
+          "master",
+          "doctorat"
+        ]
+      },
+      "intelligence": {
+        "min": 50
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} décroche un poste de dev. Il se met à rêver en JSON.",
+        "effects": {
+          "metier": "dev",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le test technique demandait un tri. {moi} a trié ses chaussettes. Refusé.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "dev",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_medecin",
+    "menu": "travail",
+    "title": "Devenir médecin",
+    "description": "Blouse blanche, 70 patients par jour, un stéthoscope et beaucoup de café.",
+    "conditions": {
+      "age": {
+        "min": 25
+      },
+      "etudes": "doctorat",
+      "intelligence": {
+        "min": 60
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} ouvre son cabinet. Le premier patient a surtout besoin de parler.",
+        "effects": {
+          "metier": "medecin",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Pas de poste vacant à moins de 200 km. Il y a une clinique à Lourdes-sur-Mer.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "medecin",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_avocat",
+    "menu": "travail",
+    "title": "Devenir avocat",
+    "description": "Plaider, objecter et facturer à la minute.",
+    "conditions": {
+      "age": {
+        "min": 24
+      },
+      "etudes": {
+        "oneOf": [
+          "master",
+          "doctorat"
+        ]
+      },
+      "intelligence": {
+        "min": 55
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} prête serment. Il plaide pour la première fois, et pour un chat.",
+        "effects": {
+          "metier": "avocat",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le barreau refuse : {moi} a plaidé « parce que c'est comme ça » devant le jury.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "avocat",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_prof",
+    "menu": "travail",
+    "title": "Devenir professeur",
+    "description": "Trente élèves, un tableau, de la craie jusqu'aux coudes.",
+    "conditions": {
+      "age": {
+        "min": 22
+      },
+      "etudes": {
+        "oneOf": [
+          "licence",
+          "master",
+          "doctorat"
+        ]
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} est titularisé. Un élève lui offre une pomme (et un mot de ses parents).",
+        "effects": {
+          "metier": "prof",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Concours raté. Question surprise : « Que ferez-vous en cas de bagarre de pigeons ? »",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "prof",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_boulanger",
+    "menu": "travail",
+    "title": "Devenir boulanger",
+    "description": "4 h du matin, de la farine et la gloire d'une baguette.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} pétrit sa première baguette. Elle a la forme d'un saucisson, mais elle plaît.",
+        "effects": {
+          "metier": "boulanger",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le boulanger a testé {moi} : « La pâte est trop sérieuse. »",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "boulanger",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_macon",
+    "menu": "travail",
+    "title": "Devenir maçon",
+    "description": "Truelle, parpaings et beaucoup de poussière.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} est embauché. Son premier mur est droit, ou presque, ou plutôt courbé.",
+        "effects": {
+          "metier": "macon",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Chantier complet. {moi} part avec un casque en cadeau.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "macon",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_pdg_startup",
+    "menu": "travail",
+    "title": "Fonder une start-up",
+    "description": "Une idée, un pitch, un baby-foot. Les bénéfices viendront après.",
+    "conditions": {
+      "age": {
+        "min": 22
+      },
+      "etudes": {
+        "oneOf": [
+          "licence",
+          "master",
+          "doctorat"
+        ]
+      },
+      "intelligence": {
+        "min": 55
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} lève 50 000 € en vendant « Uber pour manteaux ». Le premier client est son oncle.",
+        "effects": {
+          "metier": "pdg_startup",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Les investisseurs demandent « quel est le produit ? » {moi} répond « l'esprit ».",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "pdg_startup",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_sosie_celebrite",
+    "menu": "travail",
+    "title": "Devenir sosie de célébrité",
+    "description": "Vous ressemblez à quelqu'un de très connu. Ou à son cousin.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "apparence": {
+        "min": 55
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} signe avec une agence de sosies. Sa première prestation : un anniversaire de 8 ans.",
+        "effects": {
+          "metier": "sosie_celebrite",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le sosie officiel a porté plainte. Pas pour {moi}, pour le principe.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "sosie_celebrite",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_chasseur_fantomes",
+    "menu": "travail",
+    "title": "Devenir chasseur de fantômes",
+    "description": "Aspirateur, détecteur de bobards et courage de façade.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} est embauché. Première mission : un grenier avec seulement un courant d'air.",
+        "effects": {
+          "metier": "chasseur_fantomes",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Sans formation, sans fantôme. Rien n'a été signalé depuis 1978.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "chasseur_fantomes",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_gouteur_glaces",
+    "menu": "travail",
+    "title": "Devenir goûteur de glaces",
+    "description": "Un métier qui a l'air d'une blague mais paie en pistaches.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} est embauché. Sa langue est assurée pour cinq millions.",
+        "effects": {
+          "metier": "gouteur_glaces",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le poste est gelé. Littéralement, on a mis le dossier au congélateur.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "gouteur_glaces",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_ministre",
+    "menu": "travail",
+    "title": "Devenir ministre",
+    "description": "Costume, promesses et réunion de réunions.",
+    "conditions": {
+      "age": {
+        "min": 35
+      },
+      "etudes": {
+        "oneOf": [
+          "master",
+          "doctorat"
+        ]
+      },
+      "celebrite": {
+        "min": 30
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} est nommé ministre de quelque chose. Le décret est confus mais bien rémunéré.",
+        "effects": {
+          "metier": "ministre",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "On vous préfère un cousin de la sœur du président. Le népotisme est en ordre.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "ministre",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_clown_anniversaire",
+    "menu": "travail",
+    "title": "Devenir clown d'anniversaire",
+    "description": "Faire rire des enfants qui connaissent déjà vos tours.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} enfile le nez rouge. Un enfant lui glisse : « T'es pas drôle mais t'as du ballon. »",
+        "effects": {
+          "metier": "clown_anniversaire",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Un enfant vous dit « t'es nul ». Vous démissionnez avant même de signer.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "clown_anniversaire",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_eleveur_lamas",
+    "menu": "travail",
+    "title": "Devenir éleveur de lamas",
+    "description": "Un champ, trois lamas et un avenir plein de crachats.",
+    "conditions": {
+      "age": {
+        "min": 20
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} achète trois lamas. L'un d'eux se prend pour le chef.",
+        "effects": {
+          "metier": "eleveur_lamas",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Les lamas refusent de partager le champ. Vous repartez couvert de salive.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "eleveur_lamas",
+          "bonheur": 6,
+          "argent": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "postuler_detective_chats",
+    "menu": "travail",
+    "title": "Devenir détective de chats perdus",
+    "description": "« Où est Minou ? » est souvent la mauvaise question.",
+    "conditions": {
+      "age": {
+        "min": 18
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} retrouve son premier chat. Il était dans le frigo du voisin. Depuis trois jours.",
+        "effects": {
+          "metier": "detective_chats",
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le chat est retrouvé, mais pas par {moi}. Le client ne paie pas.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se retrouve embauché par erreur à un poste imaginaire, et il est très bien payé.",
+        "effects": {
+          "metier": "detective_chats",
+          "bonheur": 6,
+          "argent": 2000
         }
       }
     ]

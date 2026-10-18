@@ -1,0 +1,118 @@
+[
+  {
+    "id": "muscu_prison",
+    "menu": "prison",
+    "title": "Faire de la muscu dans la cour",
+    "description": "Les barres sont rouillées, les biceps enflent.",
+    "outcomes": [
+      {
+        "weight": 70,
+        "text": "{moi} soulève de la fonte et soulève les sourcils des gardiens.",
+        "effects": {
+          "sante": 4,
+          "apparence": 3,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Un codétenu bat {moi} au bras de fer. Il pleure de fierté.",
+        "effects": {
+          "bonheur": -2,
+          "sante": 1
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} devient le roi des haltères. Il s'invente un surnom.",
+        "effects": {
+          "apparence": 8,
+          "celebrite": 3,
+          "bonheur": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "tenter_evasion",
+    "menu": "prison",
+    "title": "Tenter de s'évader",
+    "description": "⚠️ 10 % de mourir. Les chiens-policiers sont vraiment rapides.",
+    "outcomes": [
+      {
+        "weight": 35,
+        "text": "{moi} atteint le mur, se prend les pieds dans une cuillère et retourne en cellule.",
+        "effects": {
+          "bonheur": -5
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le tunnel creusé avec une petite cuillère aboutit… dans la cuisine du directeur.",
+        "effects": {
+          "bonheur": -3,
+          "celebrite": 3
+        }
+      },
+      {
+        "weight": 15,
+        "text": "{moi} s'évade en se faisant passer pour un livreur de pizzas. Il court encore.",
+        "effects": {
+          "bonheur": 8,
+          "celebrite": 8,
+          "prison": -5,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      },
+      {
+        "weight": 10,
+        "text": "La tentative finit en fusillade. {moi} ne ressort pas du mur.",
+        "effects": {
+          "mort": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "{moi} est attrapé sur le toit avec une corde à linge. Quelques années de plus.",
+        "effects": {
+          "bonheur": -6,
+          "prison": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "amis_cellule",
+    "menu": "prison",
+    "title": "Se faire des amis en cellule",
+    "description": "Le meilleur réseau professionnel du pays.",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} sympathise avec un faussaire. Ils échangent des recettes de gratin.",
+        "effects": {
+          "bonheur": 4,
+          "intelligence": 1
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le compagnon de cellule ronfle à 120 décibels. {moi} dort debout.",
+        "effects": {
+          "sante": -2,
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Un codétenu lui propose un plan pour sortir. Le plan consiste à faire des crêpes.",
+        "effects": {
+          "bonheur": 5,
+          "celebrite": 2
+        }
+      }
+    ]
+  }
+]

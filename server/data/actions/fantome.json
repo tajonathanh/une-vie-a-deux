@@ -1,0 +1,126 @@
+[
+  {
+    "id": "hanter",
+    "menu": "fantome",
+    "title": "Hanter {autre}",
+    "description": "Un « bouh », deux chaînes qui grincent. {autre} sursaute en renversant son thé.",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} fait grincer la porte. {autre} appelle un exorciste.",
+        "effects": {
+          "autre.bonheur": -4,
+          "compteurs": {
+            "hantises": 1
+          }
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{autre} entend du bruit et accuse la plomberie.",
+        "effects": {
+          "autre.bonheur": -2,
+          "compteurs": {
+            "hantises": 1
+          }
+        }
+      },
+      {
+        "weight": 10,
+        "text": "{moi} apparaît dans le miroir de {autre}. Il hurle en slip.",
+        "effects": {
+          "autre.bonheur": -8,
+          "autre.sante": -3,
+          "compteurs": {
+            "hantises": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "murmurer_conseil",
+    "menu": "fantome",
+    "title": "Murmurer un conseil à {autre}",
+    "description": "Un conseil d'outre-tombe, qui n'a pas de forme mais beaucoup de style.",
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{autre} entend une voix : « Lis un livre ! » Il s'exécute.",
+        "effects": {
+          "autre.intelligence": 3
+        }
+      },
+      {
+        "weight": 25,
+        "text": "{autre} prend le conseil pour un acouphène et en parle à un médecin.",
+        "effects": {
+          "autre.intelligence": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "La voix souffle la réponse à un quiz télévisé. {autre} gagne une cuisinière.",
+        "effects": {
+          "autre.intelligence": 5,
+          "autre.argent": 800
+        }
+      }
+    ]
+  },
+  {
+    "id": "trafiquer_loto",
+    "menu": "fantome",
+    "title": "Trafiquer le loto de {autre}",
+    "description": "Les numéros d'outre-tombe ne sont pas toujours les bons.",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "Les numéros s'alignent un peu. {autre} gagne de quoi payer une pizza.",
+        "effects": {
+          "autre.argent": "risky"
+        }
+      },
+      {
+        "weight": 35,
+        "text": "Le fantôme se trompe de chiffre. {autre} perd son ticket et sa foi.",
+        "effects": {
+          "autre.argent": -100,
+          "autre.bonheur": -2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Jackpot ! {autre} devient riche. Il remercie les saints, pas le fantôme.",
+        "effects": {
+          "autre.argent": 20000,
+          "autre.bonheur": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "apparaitre_repas",
+    "menu": "fantome",
+    "title": "Apparaître pendant un repas",
+    "description": "Un entremets, un fantôme, un tonnerre de cris.",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} surgit au milieu du repas. {autre} lâche sa fourchette dans la soupe.",
+        "effects": {
+          "autre.bonheur": -3
+        },
+        "notifyOther": "reaction_apparition_repas"
+      },
+      {
+        "weight": 40,
+        "text": "{moi} traverse le mur. Le chat de {autre} l'a vu, il est le seul.",
+        "effects": {
+          "autre.bonheur": -1
+        },
+        "notifyOther": "reaction_apparition_repas"
+      }
+    ]
+  }
+]

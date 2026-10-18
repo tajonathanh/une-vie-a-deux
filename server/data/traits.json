@@ -23,5 +23,60 @@
     "id": "radin",
     "label": "Radin légendaire",
     "description": "Garde les tickets de caisse de 1998."
+  },
+  {
+    "id": "maladroit",
+    "label": "Maladroit professionnel",
+    "description": "Trébuche sur les surfaces planes, y compris les siennes."
+  },
+  {
+    "id": "peureux",
+    "label": "Peureux de naissance",
+    "description": "A peur des ombres, des clowns et du wifi gratuit."
+  },
+  {
+    "id": "bavard",
+    "label": "Bavard comme un perroquet",
+    "description": "Peut parler 40 minutes de sa dernière chaussette."
+  },
+  {
+    "id": "dormeur",
+    "label": "Grand dormeur",
+    "description": "Dort même en sautant du trampoline."
+  },
+  {
+    "id": "romantique",
+    "label": "Romantique incurable",
+    "description": "Pleure devant les publicités de yaourt."
+  },
+  {
+    "id": "mythomane",
+    "label": "Mythomane charmant",
+    "description": "A déjà été astronaute, chef et agent secret. Tous les mardis."
+  },
+  {
+    "id": "glouton",
+    "label": "Glouton raffiné",
+    "description": "Compte les calories en dormant, et en mangeant."
+  },
+  {
+    "id": "complotiste",
+    "label": "Complotiste du dimanche",
+    "description": "Les pigeons sont des drones, on le sait."
+  },
+  {
+    "id": "collectionneur",
+    "label": "Collectionneur compulsif",
+    "description": "Possède 312 stylos hôteliers. Aucun ne fonctionne."
+  },
+  {
+    "id": "sportif_du_canape",
+    "label": "Sportif du canapé",
+    "description": "Champion du monde de zapping."
+  },
+  {
+    "id": "gaffeur",
+    "label": "Gaffeur né",
+    "description": "Dit la chose la plus fausse au pire moment."
   }
 ]

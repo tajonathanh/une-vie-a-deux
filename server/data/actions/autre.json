@@ -1,15 +1,546 @@
 [
   {
-    "id": "autre_placeholder",
+    "id": "trainer_ensemble",
     "menu": "autre",
-    "title": "Regarder le plafond",
-    "description": "Il y a quelques fissures intéressantes.",
+    "title": "Traîner avec {autre}",
+    "description": "Rien de précis. Un banc, deux sodas, un scénario improbable.",
     "outcomes": [
       {
-        "weight": 1,
-        "text": "Le plafond vous a appris la patience.",
+        "weight": 65,
+        "text": "{moi} et {autre} refont le monde sur un banc. Le monde reste pareil.",
         "effects": {
-          "intelligence": 1
+          "duo.complicite": 4,
+          "bonheur": 3,
+          "autre.bonheur": 3
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Ils se disputent pour un détail. Ils se réconcilient pour le même.",
+        "effects": {
+          "duo.complicite": 1,
+          "duo.rivalite": 2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Un passant les prend en photo. La photo sera très connue.",
+        "effects": {
+          "duo.complicite": 5,
+          "celebrite": 4,
+          "autre.celebrite": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "offrir_cadeau",
+    "menu": "autre",
+    "title": "Offrir un cadeau à {autre}",
+    "description": "Un cadeau choisi avec soin, ou à la dernière minute.",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{autre} est ravi(e). Le cadeau est un mug en forme de pied.",
+        "effects": {
+          "duo.complicite": 5,
+          "autre.bonheur": 5,
+          "argent": -60
+        }
+      },
+      {
+        "weight": 30,
+        "text": "C'est un cadeau raté. {autre} fait semblant de sourire.",
+        "effects": {
+          "duo.complicite": 1,
+          "autre.bonheur": 1,
+          "argent": -60
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Le cadeau est parfait. {autre} verse une larme et en parle pendant dix ans.",
+        "effects": {
+          "duo.complicite": 8,
+          "duo.confiance": 5,
+          "autre.bonheur": 8,
+          "argent": -100
+        }
+      }
+    ]
+  },
+  {
+    "id": "preter_argent",
+    "menu": "autre",
+    "title": "Prêter de l'argent à {autre}",
+    "description": "« Je te rembourse bientôt », la phrase qui précède souvent l'oubli.",
+    "conditions": {
+      "argent": {
+        "min": 500
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 80,
+        "text": "{moi} prête 500 euros à {autre}. Ils notent la dette sur une serviette.",
+        "effects": {
+          "argent": -500,
+          "autre.argent": 500,
+          "duo.dette": 500,
+          "duo.confiance": 3
+        }
+      },
+      {
+        "weight": 20,
+        "text": "{moi} prête 1 000 euros. {autre} jure de rendre le tout. Cela dépend du calendrier de la terre.",
+        "effects": {
+          "argent": -1000,
+          "autre.argent": 1000,
+          "duo.dette": 1000,
+          "duo.confiance": 4,
+          "duo.complicite": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "voyage_ensemble",
+    "menu": "autre",
+    "title": "Partir en voyage avec {autre}",
+    "description": "⚠️ 3 % de mourir. Les voyages forment la jeunesse. Parfois aussi un beau cercueil.",
+    "conditions": {
+      "argent": {
+        "min": 1500
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 45,
+        "text": "Le voyage est magnifique. Ils rentrent bronzés et un peu brouillés.",
+        "effects": {
+          "argent": -1500,
+          "duo.complicite": 8,
+          "bonheur": 6,
+          "autre.bonheur": 6
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Le voyage tourne au désastre : valise perdue, hôtel inondé. Ils en rient pendant des années.",
+        "effects": {
+          "argent": -1500,
+          "duo.complicite": 6,
+          "bonheur": 2,
+          "autre.bonheur": 2
+        }
+      },
+      {
+        "weight": 22,
+        "text": "Ils se perdent. Ils découvrent un village où tout le monde ressemble à {autre}.",
+        "effects": {
+          "argent": -1200,
+          "duo.complicite": 4,
+          "bonheur": 5,
+          "celebrite": 2
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Un quiproquo avec la douane. {moi} et {autre} passent la nuit au poste.",
+        "effects": {
+          "argent": -1500,
+          "duo.complicite": 5,
+          "prison": 1,
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 3,
+        "text": "Un accident de bateau emporte {moi}. Souvenirs inoubliables, départ définitif.",
+        "effects": {
+          "mort": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "couvrir_autre",
+    "menu": "autre",
+    "title": "Couvrir {autre}",
+    "description": "Un mensonge pour sauver la mise. Sans demander pourquoi.",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} invente un alibi parfait. {autre} jure sur la tête de sa mère.",
+        "effects": {
+          "duo.confiance": 8,
+          "duo.complicite": 3,
+          "autre.bonheur": 4
+        }
+      },
+      {
+        "weight": 30,
+        "text": "L'alibi est bancal. {moi} s'enfonce dans les détails, {autre} ne dit rien.",
+        "effects": {
+          "duo.confiance": 4,
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Le mensonge est repéré. {moi} est puni à la place de {autre}.",
+        "effects": {
+          "duo.confiance": 10,
+          "bonheur": -6,
+          "argent": -400
+        }
+      }
+    ]
+  },
+  {
+    "id": "faire_blague",
+    "menu": "autre",
+    "title": "Faire une blague à {autre}",
+    "description": "⚠️ 3 % de mourir. {autre} a le sens de l'humour… ou pas.",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{autre} tombe dans le panneau. Il (ou elle) ne rira que dans trois jours.",
+        "effects": {
+          "duo.rivalite": 3,
+          "bonheur": 4,
+          "autre.bonheur": -2
+        },
+        "notifyOther": "reaction_blague"
+      },
+      {
+        "weight": 30,
+        "text": "La blague tombe à plat. {moi} explique la chute, ce qui la tue deux fois.",
+        "effects": {
+          "bonheur": -2,
+          "duo.complicite": -1
+        }
+      },
+      {
+        "weight": 12,
+        "text": "{autre} rit aux larmes. Une complicité naît d'une sauce ketchup.",
+        "effects": {
+          "duo.complicite": 6,
+          "bonheur": 5,
+          "autre.bonheur": 5
+        }
+      },
+      {
+        "weight": 3,
+        "text": "{moi} se coince la tête dans un seau. C'était drôle, mais plus après.",
+        "effects": {
+          "mort": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "colporter_ragot",
+    "menu": "autre",
+    "title": "Répandre un ragot sur {autre}",
+    "description": "Les ragots, c'est le cardio des oreilles.",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "Le ragot circule. Le boulanger le connaît déjà, ainsi que son chat.",
+        "effects": {
+          "duo.confiance": -6,
+          "autre.bonheur": -5,
+          "bonheur": 2
+        },
+        "notifyOther": "reaction_ragot"
+      },
+      {
+        "weight": 30,
+        "text": "Personne ne s'intéresse au ragot. {moi} doit le répéter trois fois.",
+        "effects": {
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Le ragot se transforme en légende urbaine. {autre} devient célèbre malgré lui.",
+        "effects": {
+          "duo.confiance": -8,
+          "autre.celebrite": 10,
+          "autre.bonheur": -3,
+          "celebrite": 2
+        },
+        "notifyOther": "reaction_ragot"
+      }
+    ]
+  },
+  {
+    "id": "emprunter_et_oublier",
+    "menu": "autre",
+    "title": "Emprunter de l'argent à {autre} et « oublier »",
+    "description": "« Je te rembourserai » — un air connu.",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{autre} prête 600 euros. {moi} change de sujet à chaque fois.",
+        "effects": {
+          "argent": 600,
+          "autre.argent": -600,
+          "duo.dette": -600,
+          "duo.confiance": -4
+        },
+        "notifyOther": "reaction_emprunt_oublie"
+      },
+      {
+        "weight": 30,
+        "text": "{autre} refuse. {moi} emprunte quand même, à la cuisine.",
+        "effects": {
+          "argent": 80,
+          "autre.argent": -80,
+          "duo.confiance": -2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "{autre} prête 3 000 euros, par erreur. {moi} s'enfuit avec le chèque.",
+        "effects": {
+          "argent": 3000,
+          "autre.argent": -3000,
+          "duo.dette": -3000,
+          "duo.confiance": -12,
+          "duo.rivalite": 5
+        },
+        "notifyOther": "reaction_emprunt_oublie"
+      }
+    ]
+  },
+  {
+    "id": "denoncer_fisc",
+    "menu": "autre",
+    "title": "Dénoncer {autre} au fisc",
+    "description": "Une lettre anonyme, un timbre et un petit sourire.",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "Le fisc débarque chez {autre}. {moi} regarde la scène en riant discrètement.",
+        "effects": {
+          "autre.argent": -2500,
+          "autre.bonheur": -4,
+          "duo.confiance": -10
+        },
+        "notifyOther": "reaction_fisc"
+      },
+      {
+        "weight": 35,
+        "text": "La lettre se perd. {moi} patiente avec un calendrier marqué « bientôt ».",
+        "effects": {
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Le fisc saisit un trésor caché chez {autre}. Un tiers revient à {moi}.",
+        "effects": {
+          "autre.argent": -12000,
+          "argent": 1500,
+          "duo.confiance": -15,
+          "duo.rivalite": 8
+        },
+        "notifyOther": "reaction_fisc"
+      }
+    ]
+  },
+  {
+    "id": "denoncer_police",
+    "menu": "autre",
+    "title": "Dénoncer {autre} à la police",
+    "description": "Un coup de fil, un doigt tremblant, un témoin qui s'enfuit.",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "La police interroge {autre} pendant trois heures. Il avoue qu'il a pris du pain.",
+        "effects": {
+          "autre.bonheur": -6,
+          "duo.confiance": -12,
+          "duo.rivalite": 6
+        },
+        "notifyOther": "reaction_police"
+      },
+      {
+        "weight": 35,
+        "text": "La police note l'appel et mange un biscuit. Rien ne se passe.",
+        "effects": {
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Le tuyau est excellent. {autre} passe un moment compliqué avec la justice.",
+        "effects": {
+          "autre.bonheur": -12,
+          "autre.argent": -1500,
+          "duo.confiance": -20,
+          "celebrite": 2
+        },
+        "notifyOther": "reaction_police"
+      }
+    ]
+  },
+  {
+    "id": "passer_a_l_acte_vengeance",
+    "menu": "autre",
+    "title": "Se venger de {autre}",
+    "description": "Un plat qui se mange froid, avec un peu de piment.",
+    "conditions": {
+      "flags": {
+        "has": [
+          "vengeance_en_attente"
+        ]
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} met du sel dans le sucrier de {autre}. La vengeance est une tarte salée.",
+        "effects": {
+          "autre.bonheur": -5,
+          "bonheur": 4,
+          "duo.rivalite": 6
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} tisse un plan de vengeance, mais il fait trop beau pour agir.",
+        "effects": {
+          "bonheur": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "La vengeance est complète. {autre} reçoit 300 pizzas à 3 h du matin.",
+        "effects": {
+          "autre.bonheur": -8,
+          "autre.argent": -600,
+          "duo.rivalite": 10,
+          "bonheur": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "draguer_conjoint_autre",
+    "menu": "autre",
+    "title": "Draguer {autre.conjoint}",
+    "description": "Un jeu dangereux, surtout si {autre} regarde.",
+    "conditions": {
+      "age": {
+        "min": 16
+      },
+      "autre.pnj.conjoint": {
+        "exists": true
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 40,
+        "text": "{autre.conjoint} rit gentiment. {autre} ne dit rien, mais ne sourit pas non plus.",
+        "effects": {
+          "duo.confiance": -8,
+          "duo.rivalite": 6,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 40,
+        "text": "{autre.conjoint} rejette l'offre d'un air glacial. Le repas de famille sera froid.",
+        "effects": {
+          "duo.confiance": -10,
+          "bonheur": -4
+        }
+      },
+      {
+        "weight": 20,
+        "text": "{autre} entend tout. Un silence de cathédrale s'installe.",
+        "effects": {
+          "duo.confiance": -18,
+          "duo.rivalite": 12,
+          "bonheur": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "presenter_mere",
+    "menu": "autre",
+    "title": "Présenter {moi.mere} à {autre}",
+    "description": "Un thé, une tarte et un interrogatoire digne de la CIA.",
+    "conditions": {
+      "pnj.mere": {
+        "exists": true
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 70,
+        "text": "{moi.mere} adore {autre} et lui offre trois pulls de sa fabrication.",
+        "effects": {
+          "duo.complicite": 5,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 25,
+        "text": "{moi.mere} critique la coiffure de {autre} pendant tout le dîner.",
+        "effects": {
+          "duo.complicite": -2,
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi.mere} et {autre.mere} se découvrent un ancien amour commun. Le dîner devient mémorable.",
+        "effects": {
+          "duo.complicite": 3,
+          "bonheur": 4,
+          "celebrite": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "parier_ensemble",
+    "menu": "autre",
+    "title": "Parier avec {autre}",
+    "description": "Le perdant fera la vaisselle. Ou plus.",
+    "outcomes": [
+      {
+        "weight": 45,
+        "text": "{moi} gagne le pari. {autre} fait la vaisselle en maugréant.",
+        "effects": {
+          "duo.rivalite": 4,
+          "bonheur": 4,
+          "autre.bonheur": -2
+        }
+      },
+      {
+        "weight": 45,
+        "text": "{autre} gagne. {moi} doit chanter en public.",
+        "effects": {
+          "duo.rivalite": 4,
+          "bonheur": -2,
+          "autre.bonheur": 3,
+          "celebrite": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Le pari se termine par une interprétation de comédie musicale en public.",
+        "effects": {
+          "duo.complicite": 8,
+          "celebrite": 5,
+          "autre.celebrite": 5,
+          "bonheur": 5
         }
       }
     ]

@@ -2,41 +2,101 @@
   {
     "id": "serveur",
     "label": "Serveur",
-    "salaire": 1600
+    "salaire": 19000
   },
   {
     "id": "testeur_matelas",
     "label": "Testeur de matelas professionnel",
-    "salaire": 1900
+    "salaire": 24000
   },
   {
     "id": "dresseur_pigeons",
     "label": "Dresseur de pigeons",
-    "salaire": 1400
+    "salaire": 9000
   },
   {
     "id": "influenceur_cactus",
     "label": "Influenceur de cactus",
-    "salaire": 2200,
-    "conditions": {
-      "apparence": {
-        "min": 40
-      }
-    }
+    "salaire": 38000
   },
   {
     "id": "comptable",
     "label": "Comptable",
-    "salaire": 2600,
-    "conditions": {
-      "intelligence": {
-        "min": 40
-      }
-    }
+    "salaire": 36000
   },
   {
     "id": "chauffeur_vtc",
     "label": "Chauffeur VTC",
-    "salaire": 2000
+    "salaire": 22000
+  },
+  {
+    "id": "dev",
+    "label": "Développeur",
+    "salaire": 46000
+  },
+  {
+    "id": "medecin",
+    "label": "Médecin",
+    "salaire": 92000
+  },
+  {
+    "id": "avocat",
+    "label": "Avocat",
+    "salaire": 70000
+  },
+  {
+    "id": "prof",
+    "label": "Professeur",
+    "salaire": 32000
+  },
+  {
+    "id": "boulanger",
+    "label": "Boulanger",
+    "salaire": 25000
+  },
+  {
+    "id": "macon",
+    "label": "Maçon",
+    "salaire": 26000
+  },
+  {
+    "id": "pdg_startup",
+    "label": "PDG de start-up",
+    "salaire": 250000
+  },
+  {
+    "id": "sosie_celebrite",
+    "label": "Sosie de célébrité",
+    "salaire": 15000
+  },
+  {
+    "id": "chasseur_fantomes",
+    "label": "Chasseur de fantômes",
+    "salaire": 12000
+  },
+  {
+    "id": "gouteur_glaces",
+    "label": "Goûteur de glaces",
+    "salaire": 21000
+  },
+  {
+    "id": "ministre",
+    "label": "Ministre",
+    "salaire": 120000
+  },
+  {
+    "id": "clown_anniversaire",
+    "label": "Clown d'anniversaire",
+    "salaire": 14000
+  },
+  {
+    "id": "eleveur_lamas",
+    "label": "Éleveur de lamas",
+    "salaire": 28000
+  },
+  {
+    "id": "detective_chats",
+    "label": "Détective de chats perdus",
+    "salaire": 17000
   }
 ]

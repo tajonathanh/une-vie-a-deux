@@ -1,15 +1,337 @@
 [
   {
-    "id": "argent_placeholder",
+    "id": "casino",
     "menu": "argent",
-    "title": "Compter ses sous",
-    "description": "Les compter deux fois, au cas où ils se seraient multipliés.",
+    "title": "Aller au casino",
+    "description": "⚠️ 3 % de mourir. Surtout au restaurant de l'établissement.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
     "outcomes": [
       {
-        "weight": 1,
-        "text": "Ils n'ont pas bougé. Mais vous vous sentez plus riche.",
+        "weight": 30,
+        "text": "La chance sourit à {moi}. Un gain, du champagne et un regard noir du croupier.",
         "effects": {
+          "argent": "risky",
+          "bonheur": 5
+        }
+      },
+      {
+        "weight": 35,
+        "text": "Tout part sur le rouge. Puis sur le noir. Puis sur le vestiaire.",
+        "effects": {
+          "argent": -3000,
+          "bonheur": -5
+        }
+      },
+      {
+        "weight": 25,
+        "text": "{moi} perd tout, y compris le ticket de métro pour rentrer.",
+        "effects": {
+          "argent": -6000,
+          "bonheur": -8
+        }
+      },
+      {
+        "weight": 7,
+        "text": "Jackpot ! Une sirène retentit. Le directeur offre une photo à {moi}.",
+        "effects": {
+          "argent": 15000,
+          "celebrite": 6,
+          "bonheur": 10
+        }
+      },
+      {
+        "weight": 3,
+        "text": "Un jeu de dés qui tourne mal. Une sale fin, mais élégante.",
+        "effects": {
+          "mort": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "billet_loto",
+    "menu": "argent",
+    "title": "Acheter un ticket de grattage",
+    "description": "Pour un euro, un rêve. Pour deux, une double déception.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "Perdu. Mais le gratteur a des ongles nets.",
+        "effects": {
+          "argent": -3
+        }
+      },
+      {
+        "weight": 25,
+        "text": "{moi} gagne 5 euros et s'en sert pour racheter dix tickets.",
+        "effects": {
+          "argent": 2,
           "bonheur": 1
+        }
+      },
+      {
+        "weight": 13,
+        "text": "Un gain de 500 euros. {moi} fait semblant de rester calme.",
+        "effects": {
+          "argent": 500,
+          "bonheur": 5
+        }
+      },
+      {
+        "weight": 2,
+        "text": "Le gros lot. Le buraliste s'évanouit, {moi} aussi.",
+        "effects": {
+          "argent": 150000,
+          "bonheur": 12,
+          "celebrite": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "investir_crypto",
+    "menu": "argent",
+    "title": "Investir dans une cryptomonnaie",
+    "description": "Risque de ruine totale. Aucune garantie.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 35,
+        "text": "La monnaie, « PigeonCoin », prend de la valeur. Tout le monde est d'accord, brièvement.",
+        "effects": {
+          "argent": "risky",
+          "bonheur": 4
+        }
+      },
+      {
+        "weight": 40,
+        "text": "Le cours s'effondre. {moi} regarde l'écran en répétant « c'est un creux ».",
+        "effects": {
+          "argent": -4000,
+          "bonheur": -5
+        }
+      },
+      {
+        "weight": 20,
+        "text": "Le créateur de la pièce disparaît avec la caisse et un yacht.",
+        "effects": {
+          "argent": -8000,
+          "bonheur": -7,
+          "intelligence": 2
+        }
+      },
+      {
+        "weight": 5,
+        "text": "La monnaie explose. {moi} est riche pour une semaine, puis ruiné pendant dix ans.",
+        "effects": {
+          "argent": 60000,
+          "celebrite": 6,
+          "bonheur": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "vendre_collection",
+    "menu": "argent",
+    "title": "Vendre sa collection d'objets étranges",
+    "description": "Un bidet, des clés rouillées, un dentier d'époque.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "Un brocanteur propose 120 euros. {moi} accepte sans réfléchir.",
+        "effects": {
+          "argent": 120,
+          "bonheur": 1
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Personne n'en veut. Même pas pour rien.",
+        "effects": {
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Une pièce se révèle être un artefact rare. Un musée appelle.",
+        "effects": {
+          "argent": 12000,
+          "celebrite": 6,
+          "bonheur": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "brocante",
+    "menu": "argent",
+    "title": "Faire une brocante",
+    "description": "Un dimanche à vendre ses vieilleries avec une fierté douteuse.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} vend un tiers du stock et la moitié de sa dignité.",
+        "effects": {
+          "argent": 180,
+          "bonheur": 1
+        }
+      },
+      {
+        "weight": 25,
+        "text": "La pluie arrive. La brocante devient une piscine.",
+        "effects": {
+          "argent": -20,
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Un acheteur trouve un vieux tableau dans le tas et le paie très cher.",
+        "effects": {
+          "argent": 3500,
+          "bonheur": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "pari_sportif",
+    "menu": "argent",
+    "title": "Faire un pari sportif",
+    "description": "⚠️ 5 % de mourir. Les supporters sont dangereux.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 40,
+        "text": "{moi} gagne un petit pari. Il en parle pendant une semaine.",
+        "effects": {
+          "argent": 300,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 40,
+        "text": "Le pari rate à la 94e minute. Le café a un goût de regret.",
+        "effects": {
+          "argent": -500,
+          "bonheur": -4
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Gros gain. Plus gros qu'attendu. Les copains veulent tous un prêt.",
+        "effects": {
+          "argent": 5000,
+          "bonheur": 6
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Les supporters adverses apprennent le pari. Fin de l'histoire.",
+        "effects": {
+          "mort": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "creer_cagnotte",
+    "menu": "argent",
+    "title": "Lancer une cagnotte en ligne",
+    "description": "« Pour mon projet de lama volant. » Les gens donnent plus qu'on ne croit.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "La cagnotte atteint 112 euros. Dont 100 de la tante.",
+        "effects": {
+          "argent": 112,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Pas un seul don. Le projet de lama volant est reporté.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Le projet devient viral. 40 000 euros arrivent, et des questions aussi.",
+        "effects": {
+          "argent": 40000,
+          "celebrite": 12,
+          "bonheur": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "declarer_impots",
+    "menu": "argent",
+    "title": "Remplir sa déclaration d'impôts",
+    "description": "Un exercice de style kafkaïen.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{moi} remplit tout sans erreur. L'administration est prise de court.",
+        "effects": {
+          "intelligence": 1,
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Une erreur à 3 000 euros. {moi} soupire en cherchant les bons formulaires.",
+        "effects": {
+          "argent": -3000,
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Un trop-perçu oublié depuis 2009 revient. Le fisc s'excuse presque.",
+        "effects": {
+          "argent": 1800,
+          "bonheur": 5
         }
       }
     ]

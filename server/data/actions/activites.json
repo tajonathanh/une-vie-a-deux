@@ -1,15 +1,352 @@
 [
   {
-    "id": "activites_placeholder",
+    "id": "foot_quartier",
     "menu": "activites",
-    "title": "Faire des trucs",
-    "description": "Une activité qui compte comme du sport si on le dit assez fort.",
+    "title": "Jouer au foot dans la rue",
+    "description": "Un ballon, deux poteaux en cartable, zéro arbitre.",
     "outcomes": [
       {
-        "weight": 1,
-        "text": "Vous avez fait quelque chose. Les voisins n'en reviennent pas.",
+        "weight": 55,
+        "text": "{moi} marque un but magnifique. Personne ne le voit, mais il existe.",
         "effects": {
-          "bonheur": 2
+          "bonheur": 4,
+          "sante": 2
+        }
+      },
+      {
+        "weight": 25,
+        "text": "{moi} envoie le ballon dans la fenêtre de Mme Garnier. Fuite générale.",
+        "effects": {
+          "bonheur": -2,
+          "argent": -80
+        }
+      },
+      {
+        "weight": 15,
+        "text": "{moi} se tord la cheville en célébrant un but qui était hors-jeu.",
+        "effects": {
+          "sante": -5,
+          "bonheur": 1
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Un recruteur passait par là et confond {moi} avec un autre. {moi} signe quand même.",
+        "effects": {
+          "celebrite": 8,
+          "bonheur": 6,
+          "argent": 3000
+        }
+      }
+    ]
+  },
+  {
+    "id": "pate_a_modeler",
+    "menu": "activites",
+    "title": "Faire de la pâte à modeler",
+    "description": "Ça ressemble à un chien. Ou à un oncle.",
+    "conditions": {
+      "age": {
+        "min": 6,
+        "max": 30
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "Le chef-d'œuvre ressemble à un chien. Un chien en colère.",
+        "effects": {
+          "bonheur": 3,
+          "intelligence": 1
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} mange un bout de pâte « pour voir ». C'est salé.",
+        "effects": {
+          "bonheur": 1,
+          "sante": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Une galerie d'art expose la sculpture : « Le chien, 2026 ».",
+        "effects": {
+          "celebrite": 5,
+          "argent": 500
+        }
+      }
+    ]
+  },
+  {
+    "id": "apprendre_guitare",
+    "menu": "activites",
+    "title": "Apprendre la guitare",
+    "description": "Trois accords et beaucoup de confiance.",
+    "outcomes": [
+      {
+        "weight": 45,
+        "text": "{moi} maîtrise trois accords. Tous les morceaux se ressemblent désormais.",
+        "effects": {
+          "intelligence": 2,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Les voisins répondent à la guitare avec un balai contre le plafond.",
+        "effects": {
+          "bonheur": -1,
+          "apparence": 1
+        }
+      },
+      {
+        "weight": 20,
+        "text": "{moi} joue à un mariage et déclenche une danse collective.",
+        "effects": {
+          "celebrite": 3,
+          "bonheur": 5,
+          "argent": 200
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Une vidéo de {moi} devient virale : « Le type qui joue faux avec conviction ».",
+        "effects": {
+          "celebrite": 20,
+          "bonheur": 6,
+          "argent": 2500
+        }
+      }
+    ]
+  },
+  {
+    "id": "salle_de_sport",
+    "menu": "activites",
+    "title": "Aller à la salle de sport",
+    "description": "Surtout pour le cadre du miroir.",
+    "conditions": {
+      "age": {
+        "min": 14
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{moi} soulève de la fonte avec des grognements de cinéma.",
+        "effects": {
+          "sante": 4,
+          "apparence": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} se blesse en faisant des pompes. Des pompes.",
+        "effects": {
+          "sante": -6,
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 15,
+        "text": "{moi} s'abonne un an, y va deux fois. Le gérant remercie.",
+        "effects": {
+          "argent": -420,
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "cuisiner_tout_nouveau",
+    "menu": "activites",
+    "title": "Cuisiner une recette inconnue",
+    "description": "Le chef, c'est vous. Les pompiers, c'est autre chose.",
+    "outcomes": [
+      {
+        "weight": 50,
+        "text": "Le soufflé ne s'effondre pas. {moi} se sent invincible.",
+        "effects": {
+          "bonheur": 4,
+          "sante": 1
+        }
+      },
+      {
+        "weight": 30,
+        "text": "La cuisine fume. Même le détecteur de fumée a demandé à partir.",
+        "effects": {
+          "bonheur": -2,
+          "argent": -60
+        }
+      },
+      {
+        "weight": 15,
+        "text": "{moi} invente accidentellement un plat délicieux. Impossible à reproduire.",
+        "effects": {
+          "bonheur": 6,
+          "intelligence": 1
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Intoxication alimentaire collective. {moi} est rétabli, la belle-famille moins.",
+        "effects": {
+          "sante": -12,
+          "bonheur": -5,
+          "celebrite": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "rave_forestiere",
+    "menu": "activites",
+    "title": "Aller à une rave en forêt",
+    "description": "Il y aura peut-être des écureuils, de la techno, ou les deux.",
+    "conditions": {
+      "age": {
+        "min": 16
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 45,
+        "text": "{moi} danse jusqu'à l'aube avec un type déguisé en champignon.",
+        "effects": {
+          "bonheur": 6,
+          "sante": -3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} se perd en forêt et rentre en pyjama d'un inconnu.",
+        "effects": {
+          "bonheur": 2,
+          "apparence": -3
+        }
+      },
+      {
+        "weight": 20,
+        "text": "Les gendarmes débarquent. {moi} se fait passer pour un arbre. Ça marche.",
+        "effects": {
+          "bonheur": 5,
+          "celebrite": 2
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} se réveille président de l'association « Les Amis du Champignon ».",
+        "effects": {
+          "celebrite": 6,
+          "bonheur": 4,
+          "argent": -300
+        }
+      }
+    ]
+  },
+  {
+    "id": "regarder_serie_marathon",
+    "menu": "activites",
+    "title": "Binge-watcher une série",
+    "description": "« Juste un épisode » est un mensonge fondateur.",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "Onze épisodes plus tard, {moi} voit le soleil se lever sur un canapé.",
+        "effects": {
+          "bonheur": 3,
+          "sante": -3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} découvre une série géniale et la raconte à tout le monde pendant trois semaines.",
+        "effects": {
+          "bonheur": 4,
+          "intelligence": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "La série était si mauvaise que {moi} appelle la chaîne pour se plaindre. On le rappelle pour un casting.",
+        "effects": {
+          "celebrite": 6,
+          "bonheur": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "chasse_aux_champignons",
+    "menu": "activites",
+    "title": "Cueillir des champignons",
+    "description": "⚠️ 5 % de mourir. Le pharmacien n'a pas confirmé.",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{moi} rapporte un panier de cèpes et une fierté démesurée.",
+        "effects": {
+          "bonheur": 4,
+          "argent": 40
+        }
+      },
+      {
+        "weight": 25,
+        "text": "Le pharmacien dit « celui-là, non ». Ni celui-là. Ni celui-là non plus.",
+        "effects": {
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Une nuit de rêves psychédéliques où {moi} discute avec son grille-pain.",
+        "effects": {
+          "sante": -8,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} a confondu un champignon. L'ultime erreur de cueillette.",
+        "effects": {
+          "mort": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "cours_de_poterie",
+    "menu": "activites",
+    "title": "Faire un stage de poterie",
+    "description": "Façonner un vase, ou au moins un cendrier de forme variable.",
+    "conditions": {
+      "age": {
+        "min": 10
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} fabrique un vase asymétrique appelé « œuvre » pour sauver la face.",
+        "effects": {
+          "bonheur": 3,
+          "intelligence": 1
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le tour s'emballe : de l'argile partout, y compris dans les oreilles.",
+        "effects": {
+          "bonheur": 2,
+          "apparence": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Une scène de film culte est recréée par accident. La vidéo fait le tour du web.",
+        "effects": {
+          "celebrite": 12,
+          "bonheur": 5
         }
       }
     ]

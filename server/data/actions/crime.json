@@ -1,13 +1,385 @@
 [
   {
-    "id": "crime_placeholder",
+    "id": "voler_sac",
     "menu": "crime",
-    "title": "Voler un nain de jardin",
-    "description": "Un petit crime, un grand risque de remords.",
+    "title": "Voler un sac à main",
+    "description": "⚠️ 5 % de mourir (la dame a un parapluie).",
+    "conditions": {
+      "age": {
+        "min": 14
+      }
+    },
     "outcomes": [
       {
-        "weight": 1,
-        "text": "Le nain est à vous. Il vous juge en silence.",
+        "weight": 45,
+        "text": "{moi} s'enfuit avec un sac contenant 40 euros et un yaourt tiède.",
+        "effects": {
+          "argent": 40,
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Un passant rattrape {moi}. Il lui rend le sac et lui fait la morale.",
+        "effects": {
+          "bonheur": -5,
+          "celebrite": 1
+        }
+      },
+      {
+        "weight": 20,
+        "text": "La police arrive. {moi} passe une nuit au poste et ressort avec une amende.",
+        "effects": {
+          "argent": -300,
+          "bonheur": -5,
+          "prison": 1
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Le sac est piégé : une alarme, un gaz, un cœur qui lâche.",
+        "effects": {
+          "mort": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "cambrioler_maison",
+    "menu": "crime",
+    "title": "Cambrioler une maison",
+    "description": "⚠️ 6 % de mourir. Le chien s'appelle Brutus.",
+    "conditions": {
+      "age": {
+        "min": 14
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 36,
+        "text": "{moi} repart avec une télé, des couverts d'argent et une peluche inutile.",
+        "effects": {
+          "argent": 2500,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "La maison est vide. Il n'y a qu'un chien qui aboie et une facture EDF.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 23,
+        "text": "Les propriétaires rentrent. {moi} fait passer la fuite pour un spectacle.",
+        "effects": {
+          "bonheur": -5,
+          "prison": 1,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      },
+      {
+        "weight": 6,
+        "text": "Brutus n'était pas un chien. C'était un lion.",
+        "effects": {
+          "mort": 1
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} trouve un coffre, une carte au trésor et un passeport faux. Mauvaise journée pour le propriétaire.",
+        "effects": {
+          "argent": 12000,
+          "bonheur": 6,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "braquer_banque",
+    "menu": "crime",
+    "title": "Braquer une banque",
+    "description": "⚠️ 10 % de mourir. Le cassage de vitrines est inclus.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 25,
+        "text": "{moi} s'échappe avec un sac de billets. Le guichetier a pleuré.",
+        "effects": {
+          "argent": "risky",
+          "bonheur": 7,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le coup rate : l'alarme se déclenche et {moi} se retrouve au sol.",
+        "effects": {
+          "prison": 3,
+          "bonheur": -8,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      },
+      {
+        "weight": 20,
+        "text": "La banque est fermée pour congés. {moi} attend six heures dans le hall.",
+        "effects": {
+          "bonheur": -4
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Un braquage poétique : {moi} récite un poème et la banque donne tout.",
+        "effects": {
+          "argent": 25000,
+          "celebrite": 15,
+          "bonheur": 10,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Une balle perdue, un sac qui explose. La fin d'un truand de comédie.",
+        "effects": {
+          "mort": 1
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Le directeur reconnaît {moi} : c'était son cousin. On arrange tout.",
+        "effects": {
+          "argent": 4000,
+          "bonheur": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "arnaque_internet",
+    "menu": "crime",
+    "title": "Monter une arnaque sur internet",
+    "description": "Un prince nigérian, mais en cousin de Rouen.",
+    "conditions": {
+      "age": {
+        "min": 16
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 40,
+        "text": "Une retraitée envoie 600 euros. {moi} a un début de remords.",
+        "effects": {
+          "argent": 600,
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 35,
+        "text": "Personne ne répond. Sauf un détective privé.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 20,
+        "text": "Les victimes portent plainte. {moi} finit au poste avec ses faux comptes.",
+        "effects": {
+          "prison": 1,
+          "bonheur": -6,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      },
+      {
+        "weight": 5,
+        "text": "L'arnaque fonctionne trop bien. 80 000 euros, un yacht et une notice de la brigade financière.",
+        "effects": {
+          "argent": 80000,
+          "bonheur": 6,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "graffiti",
+    "menu": "crime",
+    "title": "Taguer le commissariat",
+    "description": "Une œuvre d'art, un acte de rébellion, ou juste une moustache.",
+    "conditions": {
+      "age": {
+        "min": 12
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "Une moustache sur le portrait du préfet. L'équipe en rit, discrètement.",
+        "effects": {
+          "bonheur": 4,
+          "celebrite": 2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Un policier prend {moi} sur le fait. Il confisque la bombe et laisse partir.",
+        "effects": {
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Un galeriste adore. {moi} est exposé sous le pseudonyme « Le Moustachu ».",
+        "effects": {
+          "celebrite": 12,
+          "argent": 1500,
+          "bonheur": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "contrebande_fromage",
+    "menu": "crime",
+    "title": "Faire de la contrebande de fromage",
+    "description": "⚠️ 5 % de mourir. Un camembert a déjà fait pire.",
+    "conditions": {
+      "age": {
+        "min": 18
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 45,
+        "text": "Le trafic marche : {moi} vend du comté sous le manteau.",
+        "effects": {
+          "argent": 1800,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "La douane intercepte 300 kilos de bleu. La saisie sent très fort.",
+        "effects": {
+          "argent": -1200,
+          "bonheur": -5
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Les douaniers s'évanouissent à cause de l'odeur. {moi} s'enfuit.",
+        "effects": {
+          "argent": 2500,
+          "bonheur": 5,
+          "celebrite": 3
+        }
+      },
+      {
+        "weight": 5,
+        "text": "Un cartel de fromages rivaux décide d'envoyer un message.",
+        "effects": {
+          "mort": 1
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} est élu « Meilleur fromage de contrebande de l'année ».",
+        "effects": {
+          "celebrite": 12,
+          "argent": 5000,
+          "bonheur": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "fraude_fiscale",
+    "menu": "crime",
+    "title": "Frauder le fisc",
+    "description": "Un classique, avec beaucoup de zéros et de culot.",
+    "conditions": {
+      "age": {
+        "min": 21
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "Ça passe. Le fisc n'a rien vu, ou fait semblant.",
+        "effects": {
+          "argent": 3500,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 35,
+        "text": "Le contrôle fiscal arrive. L'amende est plus longue que le dossier.",
+        "effects": {
+          "argent": -8000,
+          "bonheur": -5,
+          "prison": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Un lanceur d'alerte dénonce. {moi} fait la une du journal.",
+        "effects": {
+          "prison": 2,
+          "celebrite": 10,
+          "bonheur": -8,
+          "setFlags": [
+            "recherche_police"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "se_rendre",
+    "menu": "crime",
+    "title": "Se rendre à la police",
+    "description": "On finit toujours par rendre ses comptes.",
+    "conditions": {
+      "age": {
+        "min": 14
+      },
+      "flags": {
+        "has": [
+          "recherche_police"
+        ]
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 75,
+        "text": "{moi} se présente. La policière lui offre un café et un procès-verbal.",
+        "effects": {
+          "prison": 1,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 25,
+        "text": "{moi} se rend… au mauvais commissariat. On lui dit de repasser.",
         "effects": {
           "bonheur": 1
         }

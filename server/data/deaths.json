@@ -14,5 +14,63 @@
   {
     "id": "matelas",
     "text": "{moi} s'endort sur un matelas d'essai et ne se réveille jamais. Cinq étoiles."
+  },
+  {
+    "id": "mort_de_rire",
+    "text": "{moi} meurt de rire à une blague de {autre}. Le jury est partagé sur la qualité de la blague.",
+    "conditions": {
+      "autre.vivant": true
+    }
+  },
+  {
+    "id": "baguette",
+    "text": "{moi} se fait assommer par une baguette tombée du ciel. Le boulanger s'excuse par un croissant."
+  },
+  {
+    "id": "ascenseur",
+    "text": "{moi} reste coincé dans un ascenseur et finit par apprendre l'ennui à mains nues."
+  },
+  {
+    "id": "selfie",
+    "text": "{moi} tombe d'une falaise en cherchant le meilleur angle. La photo est très réussie."
+  },
+  {
+    "id": "plante",
+    "text": "{moi} est étouffé par une plante verte qu'il croyait morte depuis 2019."
+  },
+  {
+    "id": "lama",
+    "text": "{moi} est piétiné par un lama en fuite. Le propriétaire avait déjà prévenu."
+  },
+  {
+    "id": "fromage",
+    "text": "{moi} meurt d'une overdose de camembert. Son voisin dit : « Il savait ce qu'il faisait. »"
+  },
+  {
+    "id": "toboggan",
+    "text": "{moi} se coince dans un toboggan aquatique. On a fini par le sortir avec de la margarine. Trop tard."
+  },
+  {
+    "id": "tondeuse",
+    "text": "{moi} se bat contre une tondeuse. La tondeuse gagne."
+  },
+  {
+    "id": "karaoke",
+    "text": "{moi} s'écroule en chantant le dernier refrain de « Je t'aime… moi non plus » au karaoké. La salle applaudit."
+  },
+  {
+    "id": "wifi",
+    "text": "{moi} sort chercher du réseau sous l'orage. Il en trouve un excellent. Foudroyé."
+  },
+  {
+    "id": "statue",
+    "text": "{moi} est écrasé par la statue d'un homme célèbre qui n'avait rien demandé."
+  },
+  {
+    "id": "hante",
+    "text": "{moi} meurt de peur devant le fantôme de sa propre tante. {autre} jure ne pas être au courant.",
+    "conditions": {
+      "autre.vivant": true
+    }
   }
 ]
