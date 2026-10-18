@@ -33,3 +33,20 @@ test('content targets', () => {
     for (const o of a.outcomes) for (const k of Object.keys(o.effects)) assert.ok(k.startsWith('autre.') || k === 'compteurs', `${a.id} : effet ${k}`);
   }
 });
+
+test('solo events: counts per age band, prison, traits', () => {
+  const c = loadContent();
+  const solo = c.events.filter((e) => e.target === 'solo' && e.category !== 'chaos');
+  const range = (e) => [e.conditions.age?.min ?? 0, e.conditions.age?.max ?? Infinity];
+  const inBand = (lo, hi) => solo.filter((e) => { const [a, b] = range(e); return a >= lo && b <= hi; }).length;
+  assert.ok(solo.length >= 80, `solo : ${solo.length}`);
+  assert.ok(inBand(0, 5) >= 8, `0-5 : ${inBand(0, 5)}`);
+  assert.ok(inBand(6, 17) >= 15, `6-17 : ${inBand(6, 17)}`);
+  assert.ok(inBand(18, 59) >= 30, `18-59 : ${inBand(18, 59)}`);
+  assert.ok(inBand(60, Infinity) >= 15, `60+ : ${inBand(60, Infinity)}`);
+  assert.ok(solo.filter((e) => e.conditions.prison?.min >= 1).length >= 5, 'prison');
+  for (const t of c.traits) {
+    const n = solo.filter((e) => e.conditions.traits?.includes === t.id).length;
+    assert.ok(n >= 1 && n <= 3, `trait ${t.id} : ${n} événement(s)`);
+  }
+});

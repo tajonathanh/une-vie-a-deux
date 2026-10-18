@@ -1,0 +1,425 @@
+[
+  {
+    "id": "solo_cellule_codetenu",
+    "title": "Le nouveau codétenu",
+    "description": "Il s'appelle Gégé, il a des tatouages sur les mains et une passion pour les puzzles. Il ronfle comme un moteur.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "discuter",
+        "title": "Faire connaissance",
+        "description": "On a le temps.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Gégé est devenu expert de puzzles de 5 000 pièces. Il enseigne à {moi}. Le temps passe.",
+            "effects": {
+              "bonheur": 3,
+              "intelligence": 2
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Gégé a une dette envers un type dangereux. {moi} a maintenant une dette morale.",
+            "effects": {
+              "bonheur": -3,
+              "sante": -2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Gégé est un ancien braqueur de banque qui lègue à {moi} un plan sublime.",
+            "effects": {
+              "celebrite": 2,
+              "intelligence": 3,
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "ignorer",
+        "title": "Faire comme s'il n'existait pas",
+        "description": "Compliqué, il ronfle.",
+        "effects": {
+          "bonheur": -2,
+          "sante": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_cantine",
+    "title": "Le mystère de la cantine",
+    "description": "Un plat gris, des morceaux orange, une odeur qui parle. Personne ne sait ce que c'est.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "manger",
+        "title": "Manger sans poser de questions",
+        "description": "Mieux vaut ne pas savoir.",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "Ça ressemble à de la compote de poisson. {moi} survit.",
+            "effects": {
+              "sante": -1,
+              "bonheur": -1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "La cantine sert à nouveau le fameux gratin. Il est délicieux, il est même excellent.",
+            "effects": {
+              "sante": 1,
+              "bonheur": 4
+            }
+          },
+          {
+            "weight": 5,
+            "text": "L'intoxication touche toute l'aile B. {moi} se retrouve à l'infirmerie, ravi de la sieste.",
+            "effects": {
+              "sante": -4,
+              "bonheur": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "echanger",
+        "title": "Troquer son plat contre des cigarettes",
+        "description": "Une monnaie qui a toujours cours.",
+        "effects": {
+          "argent": 20,
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_evasion",
+    "title": "Un tunnel dans le mur de la douche",
+    "description": "Un codétenu a creusé avec une cuillère. Il prétend avoir presque fini. Depuis dix-huit mois.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "creuser",
+        "title": "Creuser avec lui",
+        "description": "Une cuillère de plus ne fait pas de mal.",
+        "outcomes": [
+          {
+            "weight": 35,
+            "text": "Le tunnel débouche dans le vestiaire des gardiens. Ils sont en caleçon. Tout le monde est gêné.",
+            "effects": {
+              "bonheur": -2,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 45,
+            "text": "Le tunnel s'effondre. Un mois d'infirmerie.",
+            "effects": {
+              "sante": -5,
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 20,
+            "text": "Le tunnel mène à l'extérieur. {moi} sort. Le vent est doux et il y a un camion de glaces.",
+            "effects": {
+              "prison": -3,
+              "celebrite": 4,
+              "bonheur": 8,
+              "setFlags": [
+                "evade"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "denoncer",
+        "title": "Dénoncer le tunnel",
+        "description": "Une bonne conduite se mérite.",
+        "effects": {
+          "prison": -1,
+          "bonheur": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_avocat_commis",
+    "title": "L'avocat commis d'office",
+    "description": "Il arrive avec un dossier à l'envers, un café renversé et un enthousiasme déconcertant.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "faire_confiance",
+        "title": "Lui faire confiance",
+        "description": "Il a l'air sûr de lui, ce qui est une première.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "Le plaidoyer est si émouvant que le juge lui-même pleure. Peine réduite.",
+            "effects": {
+              "prison": -2,
+              "bonheur": 5,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 45,
+            "text": "L'avocat plaide pour l'autre client. La peine reste identique.",
+            "effects": {
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 15,
+            "text": "L'avocat découvre un vice de forme dans le dossier. {moi} sort pour un détail de virgule.",
+            "effects": {
+              "prison": -5,
+              "bonheur": 8,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "se_defendre",
+        "title": "Se défendre soi-même",
+        "description": "Avec Wikipédia et du courage.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Les deux premières phrases sont solides, la suite est un monologue de théâtre.",
+            "effects": {
+              "bonheur": 2,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 50,
+            "text": "Le juge ajoute un an pour « excès de confiance ».",
+            "effects": {
+              "prison": 1,
+              "bonheur": -4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_club_lecture",
+    "title": "Le club de lecture des détenus",
+    "description": "L'aumônier a ouvert un club. Livre du mois : « Les Misérables ». Version complète.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "participer",
+        "title": "Participer avec ferveur",
+        "description": "Les mots sauvent.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "{moi} lit les huit cents pages et donne son avis sur Javert. Le club l'élit président.",
+            "effects": {
+              "intelligence": 5,
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le club se transforme en tribunal de la littérature. {moi} se fait un ennemi à cause de Cosette.",
+            "effects": {
+              "intelligence": 3,
+              "bonheur": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "dormir",
+        "title": "Utiliser le livre comme oreiller",
+        "description": "Un support convenable.",
+        "effects": {
+          "bonheur": 1,
+          "sante": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_parloir",
+    "title": "Une visite au parloir",
+    "description": "Une silhouette attend derrière la vitre. Elle tient un gâteau qu'on ne peut pas passer.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "parler",
+        "title": "Parler pendant une heure",
+        "description": "La vitre est épaisse, les mots passent.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "On parle de tout et de rien, avec le gâteau comme symbole. {moi} sourit longtemps.",
+            "effects": {
+              "bonheur": 5,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le gâteau est confisqué, mangé par les gardiens devant tout le monde.",
+            "effects": {
+              "bonheur": -4
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Refuser la visite",
+        "description": "La fierté est une cellule.",
+        "effects": {
+          "bonheur": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_gang",
+    "title": "Le chef de l'aile B veut {moi}",
+    "description": "Il s'appelle Monsieur Cactus. Il a des lunettes, un cardigan et une réputation terrifiante.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "rejoindre",
+        "title": "Rejoindre son gang",
+        "description": "Un cardigan en prime.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Le gang trafique des mots croisés. {moi} gagne du respect et un stylo.",
+            "effects": {
+              "celebrite": 2,
+              "bonheur": 3,
+              "argent": 100
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Le gang se fait démanteler. {moi} reçoit une année en plus.",
+            "effects": {
+              "prison": 1,
+              "bonheur": -5
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Monsieur Cactus tombe, {moi} prend le cardigan. Il règne maintenant sur l'aile.",
+            "effects": {
+              "celebrite": 5,
+              "bonheur": 5,
+              "argent": 300
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Décliner poliment",
+        "description": "Il apprécie, ou pas.",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "Monsieur Cactus hoche la tête, et laisse tranquille.",
+            "effects": {
+              "bonheur": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Monsieur Cactus ne dit rien, mais le café de {moi} disparaît chaque matin.",
+            "effects": {
+              "bonheur": -3,
+              "sante": -1
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,610 @@
+[
+  {
+    "id": "solo_premier_mot",
+    "title": "Le premier mot de {moi}",
+    "description": "Toute la famille retient son souffle devant la chaise haute. {moi} ouvre la bouche.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 0,
+        "max": 5
+      }
+    },
+    "choices": [
+      {
+        "id": "maman",
+        "title": "« Maman »",
+        "description": "Les parents pleurent. Classique.",
+        "effects": {
+          "bonheur": 3,
+          "sante": 1
+        }
+      },
+      {
+        "id": "impot",
+        "title": "« Impôts »",
+        "description": "Personne ne sait d'où ça sort.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Le mot « impôts » tombe, très net. Les parents échangent un regard inquiet.",
+            "effects": {
+              "intelligence": 4,
+              "bonheur": -1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "{moi} répète « impôts » pendant trois semaines. Un voisin comptable lui offre un hochet en or.",
+            "effects": {
+              "intelligence": 6,
+              "argent": 150,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "gros_mot",
+        "title": "Un gros mot, dans la bouche de mamie",
+        "description": "Elle jure que c'est le chien.",
+        "effects": {
+          "bonheur": 2,
+          "celebrite": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_doudou_disparu",
+    "title": "Le doudou a disparu",
+    "description": "Le doudou a quitté la maison. Personne ne dort plus et tout le monde se soupçonne.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 0,
+        "max": 5
+      }
+    },
+    "choices": [
+      {
+        "id": "fouiller",
+        "title": "Fouiller la maison de fond en comble",
+        "description": "Ça sent la perquisition.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Le doudou dormait dans le four, tiède et très digne.",
+            "effects": {
+              "bonheur": 4
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le doudou est retrouvé dans le jardin, mâchouillé par un renard.",
+            "effects": {
+              "bonheur": -3,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "On retrouve le doudou, et aussi un portefeuille qui n'est pas à la famille.",
+            "effects": {
+              "bonheur": 3,
+              "argent": 120
+            }
+          }
+        ]
+      },
+      {
+        "id": "adopter",
+        "title": "Adopter un autre doudou",
+        "description": "Plus gros, plus propre, moins aimé.",
+        "effects": {
+          "bonheur": -2,
+          "intelligence": 1
+        }
+      },
+      {
+        "id": "hurler",
+        "title": "Hurler jusqu'à ce que ça marche",
+        "description": "Efficace, bruyant, très bien noté par les voisins.",
+        "effects": {
+          "bonheur": 1,
+          "sante": -1,
+          "apparence": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_puree_verte",
+    "title": "La purée verte",
+    "description": "Dans l'assiette, une purée d'une couleur qui n'existe pas dans la nature.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 0,
+        "max": 5
+      }
+    },
+    "choices": [
+      {
+        "id": "manger",
+        "title": "Manger sans broncher",
+        "description": "Un enfant exemplaire, et un peu suspect.",
+        "effects": {
+          "sante": 3,
+          "bonheur": -1
+        }
+      },
+      {
+        "id": "lancer",
+        "title": "La lancer sur le mur",
+        "description": "Le mur a désormais une personnalité.",
+        "outcomes": [
+          {
+            "weight": 75,
+            "text": "La purée trace une œuvre abstraite. Papa dit que ça vaut le coup d'œil, maman moins.",
+            "effects": {
+              "bonheur": 2,
+              "apparence": -1
+            }
+          },
+          {
+            "weight": 25,
+            "text": "Un voisin artiste passe, voit le mur et propose 300 euros pour le dépecer.",
+            "effects": {
+              "argent": 300,
+              "celebrite": 2,
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "cacher_chien",
+        "title": "La donner discrètement au chien",
+        "description": "Le chien a l'air d'avoir déjà compris.",
+        "effects": {
+          "sante": -1,
+          "bonheur": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_ami_imaginaire",
+    "title": "Un ami que personne ne voit",
+    "description": "{moi} discute avec un coin de salon vide. Le coin a l'air sympa.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 1,
+        "max": 5
+      }
+    },
+    "choices": [
+      {
+        "id": "inviter",
+        "title": "L'inviter à table",
+        "description": "Une chaise de plus, ça ne coûte rien.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "L'ami imaginaire mange très peu et raconte de bonnes blagues.",
+            "effects": {
+              "bonheur": 4,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "L'ami imaginaire dit des choses sur les parents. Des choses précises. Le repas s'arrête net.",
+            "effects": {
+              "bonheur": 2,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "ignorer",
+        "title": "Faire comme s'il n'existait pas",
+        "description": "Il le prend mal.",
+        "effects": {
+          "bonheur": -2
+        }
+      },
+      {
+        "id": "chef",
+        "title": "En faire un chef de gang",
+        "description": "Un gang de un. Et demi.",
+        "effects": {
+          "celebrite": 1,
+          "intelligence": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_creche_morsure",
+    "title": "Une morsure à la crèche",
+    "description": "Un petit camarade a goûté le bras de {moi}. La directrice organise une réunion de crise.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 1,
+        "max": 5
+      }
+    },
+    "choices": [
+      {
+        "id": "mordre_retour",
+        "title": "Mordre en retour",
+        "description": "La loi du talion en grenouillère.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "L'autre bébé pleure, {moi} aussi. Match nul, tout le monde est convoqué.",
+            "effects": {
+              "bonheur": -2,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "L'autre bébé respecte soudain {moi}, et lui offre sa compote.",
+            "effects": {
+              "bonheur": 4,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "pleurer",
+        "title": "Pleurer de toutes ses forces",
+        "description": "Un classique qui a fait ses preuves.",
+        "effects": {
+          "bonheur": -1,
+          "sante": 1
+        }
+      },
+      {
+        "id": "pardonner",
+        "title": "Offrir un câlin au mordeur",
+        "description": "Il le mange presque.",
+        "effects": {
+          "bonheur": 3,
+          "apparence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_mur_feutres",
+    "title": "Le mur du salon, version feutres",
+    "description": "Les parents sont sortis trois minutes. Le mur blanc n'a pas fait le poids.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 2,
+        "max": 5
+      }
+    },
+    "choices": [
+      {
+        "id": "chef_doeuvre",
+        "title": "Signer l'œuvre",
+        "description": "Un art majeur, un peu de travers.",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "Le mur est couvert de bonshommes à neuf bras. Les parents hésitent entre fierté et peinture.",
+            "effects": {
+              "intelligence": 2,
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Un critique d'art, ami de la famille, parle d'« une rupture avec le réalisme ». On ne repeint pas.",
+            "effects": {
+              "celebrite": 3,
+              "argent": 200,
+              "intelligence": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "accuser_frere",
+        "title": "Accuser le chien",
+        "description": "Le chien n'a pas de pouce opposable, mais personne ne vérifie.",
+        "effects": {
+          "bonheur": 1,
+          "intelligence": 1
+        }
+      },
+      {
+        "id": "effacer",
+        "title": "Essayer d'effacer avec le rideau",
+        "description": "Le rideau est maintenant l'œuvre.",
+        "effects": {
+          "bonheur": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_bebe_pub_couches",
+    "title": "Casting pour une pub de couches",
+    "description": "Une agence a croisé {moi} au marché. Elle trouve que le regard a de la profondeur.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 0,
+        "max": 5
+      }
+    },
+    "choices": [
+      {
+        "id": "accepter",
+        "title": "Accepter le casting",
+        "description": "Trois heures de tournage, deux de sieste.",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "La pub passe à la télé. {moi} sourit et fait exactement ce qu'on attendait d'un bébé.",
+            "effects": {
+              "celebrite": 3,
+              "argent": 500,
+              "apparence": 1
+            }
+          },
+          {
+            "weight": 25,
+            "text": "Pendant la prise, {moi} vomit sur la star de la pub. La scène devient culte.",
+            "effects": {
+              "celebrite": 6,
+              "argent": 900,
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "{moi} renverse la caméra et gagne le droit d'être « le bébé qui a tout cassé ».",
+            "effects": {
+              "celebrite": 8,
+              "argent": 1500,
+              "apparence": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Refuser, c'est l'heure de la sieste",
+        "description": "Un artiste a ses priorités.",
+        "effects": {
+          "sante": 2,
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_premiers_pas",
+    "title": "Les premiers pas de {moi}",
+    "description": "Debout, bras tendus, trois mètres de moquette à traverser sous l'œil de toute la famille.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 0,
+        "max": 4
+      }
+    },
+    "choices": [
+      {
+        "id": "foncer",
+        "title": "Foncer droit devant",
+        "description": "Le courage avant l'équilibre.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "{moi} traverse le salon et s'écrase sur le pied du canapé. Applaudissements.",
+            "effects": {
+              "bonheur": 3,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "{moi} marche, tombe, repart sur les genoux. La famille se déclare satisfaite.",
+            "effects": {
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "{moi} atteint la porte, l'ouvre et part dans la rue. On le rattrape devant la boulangerie.",
+            "effects": {
+              "celebrite": 2,
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "ramper",
+        "title": "Continuer à ramper, c'est plus sûr",
+        "description": "Un calculateur.",
+        "effects": {
+          "sante": 1,
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_maladroit_enfance",
+    "title": "{moi} et l'étagère de la cuisine",
+    "description": "Il y avait des bocaux en verre. Il y avait {moi}. L'équation n'est pas rassurante.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 1,
+        "max": 5
+      },
+      "traits": {
+        "includes": "maladroit"
+      }
+    },
+    "choices": [
+      {
+        "id": "grimper",
+        "title": "Grimper quand même",
+        "description": "Il y a de l'espoir dans les fesses des enfants.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Tout tombe, rien ne casse sauf le calme de la maison.",
+            "effects": {
+              "sante": -2,
+              "bonheur": 1
+            }
+          },
+          {
+            "weight": 45,
+            "text": "Un bocal se brise, {moi} récolte un pansement en forme de dinosaure. Trophée.",
+            "effects": {
+              "sante": -3,
+              "bonheur": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "regarder",
+        "title": "Regarder d'en bas, le cœur battant",
+        "description": "La prudence a aussi son charme.",
+        "effects": {
+          "intelligence": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_clown_anniversaire_peur",
+    "title": "Le clown de l'anniversaire",
+    "description": "Le clown a un nez rouge, un ballon et un sourire de tueur en série. {moi} le sent.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 2,
+        "max": 5
+      },
+      "traits": {
+        "includes": "peureux"
+      }
+    },
+    "choices": [
+      {
+        "id": "hurler",
+        "title": "Hurler et se cacher sous la table",
+        "description": "Une réaction raisonnable.",
+        "effects": {
+          "bonheur": -3,
+          "sante": -1
+        }
+      },
+      {
+        "id": "attaquer",
+        "title": "Mordre le clown",
+        "description": "Qui sait ce qu'il cache.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Le clown crie et rentre chez lui. Les autres enfants adorent.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le clown est un cousin éloigné. Il pardonne mais ne reviendra jamais.",
+            "effects": {
+              "bonheur": -1,
+              "celebrite": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_dormeur_gateau",
+    "title": "Endormi dans le gâteau",
+    "description": "Le gâteau d'anniversaire était posé là. {moi} aussi, après trois verres de jus de pomme.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 2,
+        "max": 5
+      },
+      "traits": {
+        "includes": "dormeur"
+      }
+    },
+    "choices": [
+      {
+        "id": "ronfler",
+        "title": "Continuer à ronfler dans la crème",
+        "description": "Un choix assumé.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "On le retrouve face dans la meringue. La photo fait le tour de la famille.",
+            "effects": {
+              "bonheur": 3,
+              "apparence": -1,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "La photo est publiée sur un groupe de parents et devient un mème de quartier.",
+            "effects": {
+              "celebrite": 4,
+              "apparence": -2,
+              "bonheur": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "se_reveiller",
+        "title": "Se réveiller en pleurant",
+        "description": "La crème, c'est plein de sucre dans les yeux.",
+        "effects": {
+          "bonheur": -2,
+          "sante": -1
+        }
+      }
+    ]
+  }
+]

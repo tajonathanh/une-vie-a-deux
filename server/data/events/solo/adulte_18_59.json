@@ -1,0 +1,2170 @@
+[
+  {
+    "id": "solo_colocation_cauchemar",
+    "title": "Une colocation, un frigo, un drame",
+    "description": "Quelqu'un mange le yaourt de {moi}. L'étiquette est bien visible. Elle est lue, puis ignorée.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 30
+      }
+    },
+    "choices": [
+      {
+        "id": "enqueter",
+        "title": "Mener l'enquête",
+        "description": "Un détective de salon.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Le coupable est le colocataire du dessus, qui n'habite même pas là. Il s'excuse avec une pizza.",
+            "effects": {
+              "bonheur": 3,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Le coupable est {moi}. Un trou de mémoire, une nuit de fête.",
+            "effects": {
+              "bonheur": -2,
+              "intelligence": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "piege",
+        "title": "Piéger le yaourt avec du piment",
+        "description": "Subtil comme une porte de grange.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Le colocataire hurle à 3 h du matin. Plus personne ne touche aux yaourts.",
+            "effects": {
+              "bonheur": 4
+            }
+          },
+          {
+            "weight": 30,
+            "text": "{moi} a oublié le piment dans son propre yaourt. Les urgences sont enthousiastes.",
+            "effects": {
+              "sante": -4,
+              "bonheur": -3
+            }
+          }
+        ]
+      },
+      {
+        "id": "laisser",
+        "title": "Laisser couler, les yaourts reviendront",
+        "description": "Sage, ou résigné.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_permis_conduire",
+    "title": "Le permis, quatrième tentative",
+    "description": "L'inspecteur a le regard de quelqu'un qui a déjà tout vu et qui ne veut plus rien voir.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 30
+      }
+    },
+    "choices": [
+      {
+        "id": "passer",
+        "title": "Passer l'examen",
+        "description": "Les pédales, les rétros, le stress.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "Permis obtenu. L'inspecteur se signe en sortant de la voiture.",
+            "effects": {
+              "bonheur": 6,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Recalé pour un stop franchi « à la manière d'un cheval ».",
+            "effects": {
+              "bonheur": -4
+            }
+          },
+          {
+            "weight": 15,
+            "text": "{moi} oublie de freiner devant la gendarmerie. Le permis est gagné et perdu dans la même minute.",
+            "effects": {
+              "bonheur": 2,
+              "celebrite": 2,
+              "argent": -400
+            }
+          }
+        ]
+      },
+      {
+        "id": "abandonner",
+        "title": "Renoncer, le vélo ira très bien",
+        "description": "L'écologie avant tout.",
+        "effects": {
+          "sante": 2,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_entretien_absurde",
+    "title": "L'entretien d'embauche le plus étrange",
+    "description": "Le recruteur porte un costume de pizza. Il demande : « Pourquoi vous, plutôt qu'un chien ? »",
+    "category": "travail",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 45
+      },
+      "metier": {
+        "exists": false
+      }
+    },
+    "choices": [
+      {
+        "id": "serieux",
+        "title": "Répondre avec le plus grand sérieux",
+        "description": "Cinq minutes d'argumentaire sur la loyauté.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Embauché. Le chien reste sur le banc de touche.",
+            "effects": {
+              "bonheur": 4,
+              "metier": "serveur"
+            }
+          },
+          {
+            "weight": 50,
+            "text": "Le recruteur trouve la réponse trop crédible. Il garde le chien.",
+            "effects": {
+              "bonheur": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "aboyer",
+        "title": "Aboyer pour montrer sa polyvalence",
+        "description": "Il y a des sacrifices à faire.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Le recruteur applaudit et propose un poste de chasseur de fantômes.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 1,
+              "metier": "chasseur_fantomes"
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le recruteur appelle la sécurité, qui est un autre chien.",
+            "effects": {
+              "bonheur": -4,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "partir",
+        "title": "Partir en silence",
+        "description": "Sans rancune, sans costume.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_rencontre_appli",
+    "title": "Un match qui sent bon",
+    "description": "L'application s'est excitée. Elle dit que {moi} et un inconnu à trois rues sont compatibles à 97 %.",
+    "category": "amour",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 45
+      },
+      "pnj": {
+        "conjoint": {
+          "exists": false
+        }
+      }
+    },
+    "choices": [
+      {
+        "id": "rdv",
+        "title": "Aller au rendez-vous",
+        "description": "En vrai, c'est toujours différent.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "Le dîner est parfait, la conversation aussi. Un début de belle histoire.",
+            "effects": {
+              "bonheur": 8,
+              "addPnj": "conjoint",
+              "apparence": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "L'inconnu arrive avec sa mère et un perroquet. C'est mignon, mais non.",
+            "effects": {
+              "bonheur": -1,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 20,
+            "text": "Le rendez-vous est un concours de chants de baleines. Il y a des fans. {moi} gagne.",
+            "effects": {
+              "bonheur": 5,
+              "celebrite": 3,
+              "addPnj": "ex"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ghost",
+        "title": "Disparaître sans prévenir",
+        "description": "Moderne, lâche, efficace.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_bebe_surprise",
+    "title": "Le test est positif",
+    "description": "Deux petites barres, un silence de cathédrale, et {moi.conjoint} qui sourit trop.",
+    "category": "famille",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 42
+      },
+      "pnj": {
+        "conjoint": {
+          "exists": true
+        }
+      },
+      "enfants": {
+        "max": 3
+      }
+    },
+    "choices": [
+      {
+        "id": "accueillir",
+        "title": "Accueillir la nouvelle",
+        "description": "Une vie qui change.",
+        "effects": {
+          "enfants": 1,
+          "addPnj": "enfant",
+          "bonheur": 8,
+          "sante": -3,
+          "argent": -2000
+        }
+      },
+      {
+        "id": "paniquer",
+        "title": "Paniquer dans la salle de bains",
+        "description": "Quelques heures de réflexion forcée.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "{moi} se calme, un thé aidant. Le bébé arrive en septembre.",
+            "effects": {
+              "enfants": 1,
+              "addPnj": "enfant",
+              "bonheur": 5,
+              "argent": -2000
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Fausse alerte : le test était un test de grossesse pour le chat.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_nouveau_patron",
+    "title": "Un nouveau patron débarque",
+    "description": "Il s'appelle {moi.patron} et il adore les réunions debout. Il serre la main trop fort.",
+    "category": "travail",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 55
+      },
+      "metier": {
+        "exists": true
+      },
+      "pnj": {
+        "patron": {
+          "exists": false
+        }
+      }
+    },
+    "choices": [
+      {
+        "id": "sympathiser",
+        "title": "Lui apporter un café tous les matins",
+        "description": "Une stratégie lente mais chaleureuse.",
+        "effects": {
+          "addPnj": "patron",
+          "bonheur": 2,
+          "intelligence": 1
+        }
+      },
+      {
+        "id": "hostile",
+        "title": "Cultiver une saine méfiance",
+        "description": "Les notes de frais le savent déjà.",
+        "effects": {
+          "addPnj": "patron",
+          "bonheur": -2,
+          "sante": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_augmentation_refusee",
+    "title": "Demander une augmentation",
+    "description": "{moi.patron} reçoit {moi} dans son bureau. Il n'arrête pas de regarder sa montre.",
+    "category": "travail",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 24,
+        "max": 58
+      },
+      "pnj": {
+        "patron": {
+          "exists": true
+        }
+      },
+      "metier": {
+        "exists": true
+      }
+    },
+    "choices": [
+      {
+        "id": "demander",
+        "title": "Demander franchement",
+        "description": "Le sang-froid.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "Accordée. {moi.patron} ajoute même un jeu de société.",
+            "effects": {
+              "argent": 3000,
+              "bonheur": 5
+            }
+          },
+          {
+            "weight": 45,
+            "text": "Refusée, avec un « on en reparle en janvier ». On est en octobre.",
+            "effects": {
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 15,
+            "text": "{moi.patron} éclate en sanglots et avoue que lui non plus n'a pas été augmenté.",
+            "effects": {
+              "bonheur": 2,
+              "argent": 500
+            }
+          }
+        ]
+      },
+      {
+        "id": "menacer",
+        "title": "Menacer de démissionner",
+        "description": "Un joli coup de poker.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "{moi.patron} cède. L'ambiance devient glaciale.",
+            "effects": {
+              "argent": 4000,
+              "bonheur": -2
+            }
+          },
+          {
+            "weight": 50,
+            "text": "{moi.patron} accepte la démission avec enthousiasme.",
+            "effects": {
+              "metier": null,
+              "bonheur": -6,
+              "argent": -500
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_burn_out",
+    "title": "{moi} touche le fond",
+    "description": "Le café n'agit plus. Le réveil non plus. Même le trajet semble hostile.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 28,
+        "max": 55
+      },
+      "metier": {
+        "exists": true
+      }
+    },
+    "choices": [
+      {
+        "id": "arret",
+        "title": "S'arrêter deux mois",
+        "description": "Réapprendre à ne rien faire.",
+        "effects": {
+          "sante": 6,
+          "bonheur": 4,
+          "argent": -1200
+        }
+      },
+      {
+        "id": "continuer",
+        "title": "Continuer à marcher dans le mur",
+        "description": "Pas de réponse parfaite.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Un autre mois de serrage de dents. Puis un effondrement au distributeur de café.",
+            "effects": {
+              "sante": -6,
+              "bonheur": -4
+            }
+          },
+          {
+            "weight": 40,
+            "text": "{moi} saute dans un train au hasard et ouvre une crêperie à Quimper.",
+            "effects": {
+              "metier": "boulanger",
+              "bonheur": 7,
+              "argent": -4000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_crypto_tuyau",
+    "title": "Un tuyau en or",
+    "description": "Un cousin parle d'une cryptomonnaie qui s'appelle « Fromage ». Il promet des rendements « fromagers ».",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 55
+      }
+    },
+    "choices": [
+      {
+        "id": "investir",
+        "title": "Y mettre 2 000 euros",
+        "description": "L'espoir fait vivre.",
+        "outcomes": [
+          {
+            "weight": 35,
+            "text": "Le Fromage monte de 800 %. {moi} regarde la courbe en pleurant de joie.",
+            "effects": {
+              "argent": 16000,
+              "bonheur": 8,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 50,
+            "text": "Le Fromage fond. La cote tombe à zéro et le cousin déménage au Portugal.",
+            "effects": {
+              "argent": -2000,
+              "bonheur": -5
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Le Fromage se révèle être une vraie fromagerie. {moi} reçoit des camemberts à vie.",
+            "effects": {
+              "argent": -2000,
+              "sante": 2,
+              "bonheur": 4,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Refuser poliment",
+        "description": "Un cousin vexé, un portefeuille entier.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_arnaque_en_ligne",
+    "title": "Un prince lointain a besoin de vous",
+    "description": "Le mail est truffé de fautes, mais l'histoire est belle. Un prince, une fortune, un petit frais de dossier.",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 59
+      }
+    },
+    "choices": [
+      {
+        "id": "repondre",
+        "title": "Payer 300 euros de frais",
+        "description": "Une fortune est à portée de main.",
+        "outcomes": [
+          {
+            "weight": 15,
+            "text": "Un colis arrive : une couronne en plastique et une lettre de remerciement. C'est déjà ça.",
+            "effects": {
+              "argent": -300,
+              "bonheur": 2,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 85,
+            "text": "Le prince s'évapore avec les 300 euros.",
+            "effects": {
+              "argent": -300,
+              "bonheur": -4,
+              "intelligence": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "troller",
+        "title": "Répondre en jouant le rôle du roi voisin",
+        "description": "Un jeu de dupes à l'envers.",
+        "outcomes": [
+          {
+            "weight": 75,
+            "text": "Le « prince » s'énerve. {moi} passe la soirée à rire seul devant l'écran.",
+            "effects": {
+              "bonheur": 4,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 25,
+            "text": "Le « prince » est en fait un adolescent très doué. Il propose de monter une boîte ensemble.",
+            "effects": {
+              "bonheur": 3,
+              "argent": 400,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "signaler",
+        "title": "Signaler et passer à autre chose",
+        "description": "L'adulte raisonnable.",
+        "effects": {
+          "intelligence": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_casting_tele_realite",
+    "title": "Casting pour « L'île de la Fourchette »",
+    "description": "Une émission de téléréalité cherche des candidats « authentiques et un peu cassés ». {moi} correspond.",
+    "category": "celebrite",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 40
+      }
+    },
+    "choices": [
+      {
+        "id": "postuler",
+        "title": "Se présenter au casting",
+        "description": "Les lumières, la sueur, la fourchette.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "Sélectionné. Trois semaines sur une île, à se disputer pour une casserole.",
+            "effects": {
+              "celebrite": 8,
+              "argent": 1500,
+              "bonheur": -2,
+              "sante": -2
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Refusé, pas assez « cassé ». {moi} se demande comment se casser.",
+            "effects": {
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 15,
+            "text": "{moi} gagne l'émission et devient le visage d'une marque de conserves.",
+            "effects": {
+              "celebrite": 15,
+              "argent": 12000,
+              "bonheur": 5,
+              "apparence": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Ne pas y aller, la dignité d'abord",
+        "description": "Elle ne paie pas le loyer, mais elle tient chaud.",
+        "effects": {
+          "bonheur": 1,
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_mariage_ex_invitee",
+    "title": "Invitation au mariage de l'ex",
+    "description": "Le carton est doré. Il dit « avec {moi.ex} » en tout petit, comme une blague cruelle.",
+    "category": "amour",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 24,
+        "max": 50
+      },
+      "pnj": {
+        "ex": {
+          "exists": true
+        }
+      }
+    },
+    "choices": [
+      {
+        "id": "y_aller",
+        "title": "Y aller en grande tenue",
+        "description": "On ne rate pas le buffet.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "La soirée est magnifique, {moi} danse avec le DJ et repart avec trois cartes de visite.",
+            "effects": {
+              "bonheur": 5,
+              "apparence": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "{moi} renverse une fontaine à champagne sur la mariée. Les photos sont éternelles.",
+            "effects": {
+              "bonheur": -3,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 15,
+            "text": "En plein discours, {moi} se lève, prend le micro et chante. Personne ne comprend comment la salle applaudit.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "decliner",
+        "title": "Décliner avec un cadeau acide",
+        "description": "Une cafetière, par exemple.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_voisin_barbecue",
+    "title": "Le barbecue du voisin",
+    "description": "Il y a de la fumée, des saucisses, et {moi} sur le balcon avec un linge à étendre.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 59
+      }
+    },
+    "choices": [
+      {
+        "id": "rejoindre",
+        "title": "S'inviter à la fête",
+        "description": "Une saucisse vaut mille amis.",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "Le voisin est ravi, la soirée est un triomphe. {moi} repart avec un tupperware.",
+            "effects": {
+              "bonheur": 5,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Les saucisses étaient périmées. Une nuit à l'hôpital, avec les voisins en fond sonore.",
+            "effects": {
+              "sante": -5,
+              "bonheur": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "plainte",
+        "title": "Appeler la mairie pour la fumée",
+        "description": "Le voisin ne le sait pas encore.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Le voisin ne dit plus bonjour. Un détail, au fond.",
+            "effects": {
+              "bonheur": -2
+            }
+          },
+          {
+            "weight": 45,
+            "text": "Les pompiers arrivent, éteignent le barbecue et s'invitent. Personne ne comprend rien.",
+            "effects": {
+              "bonheur": 4,
+              "celebrite": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_accident_trottinette",
+    "title": "Une trottinette électrique d'occasion",
+    "description": "Le vendeur dit « elle freine presque toujours ». {moi} y voit un bon prix.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 45
+      }
+    },
+    "causeMort": "Trottinette électrique d'occasion et camion de chaises",
+    "choices": [
+      {
+        "id": "essayer",
+        "title": "L'essayer dans la descente",
+        "description": "Le coup de génie.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Elle fonce, mais tient. {moi} arrive au boulot en avance et heureux.",
+            "effects": {
+              "bonheur": 4,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 33,
+            "text": "Le frein lâche, {moi} traverse un marché de légumes. Les carottes s'en souviendront.",
+            "effects": {
+              "sante": -8,
+              "bonheur": -3,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 7,
+            "text": "La trottinette percute un camion de livraison de chaises. C'est la fin.",
+            "effects": {
+              "mort": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Rendre la trottinette au vendeur",
+        "description": "Prudent.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_heritage_oncle_inconnu",
+    "title": "L'oncle d'Amérique n'existait pas, mais il est mort",
+    "description": "Un notaire en cravate appelle. Un oncle dont personne n'a jamais entendu parler a laissé quelque chose.",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 59
+      }
+    },
+    "choices": [
+      {
+        "id": "aller",
+        "title": "Aller chez le notaire",
+        "description": "On ne sait jamais.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "Un joli petit héritage, de la vaisselle, un chien et des dettes. Net : plutôt positif.",
+            "effects": {
+              "argent": 4000,
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 45,
+            "text": "Une collection de 800 boules à neige. Il y en a une qui joue du Céline Dion.",
+            "effects": {
+              "bonheur": 2,
+              "argent": 200
+            }
+          },
+          {
+            "weight": 15,
+            "text": "L'oncle laisse une maison au bord de la mer. Elle a une cave pleine de chats.",
+            "effects": {
+              "argent": 30000,
+              "bonheur": 6,
+              "sante": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "ignorer",
+        "title": "Ne pas répondre à l'appel",
+        "description": "Il y a des mystères qu'on garde.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_cambriolage_chez_soi",
+    "title": "Quelqu'un est venu pendant l'absence de {moi}",
+    "description": "La porte est entrebâillée et la télévision a disparu. La plante, elle, a été arrosée.",
+    "category": "crime",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 59
+      }
+    },
+    "choices": [
+      {
+        "id": "police",
+        "title": "Appeler la police",
+        "description": "Les rapports ne se rédigent pas tout seuls.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Le policier note tout puis garde le stylo. L'enquête sera longue.",
+            "effects": {
+              "argent": -200,
+              "bonheur": -2
+            }
+          },
+          {
+            "weight": 35,
+            "text": "On retrouve le voleur grâce à la plante arrosée : c'était la voisine, en panne de télé.",
+            "effects": {
+              "bonheur": 3,
+              "argent": 100
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Le voleur est un acteur raté, qui rend tout avec un mot d'excuses en vers.",
+            "effects": {
+              "bonheur": 5,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "assurance",
+        "title": "Déclarer à l'assurance",
+        "description": "Patience et formulaires.",
+        "effects": {
+          "argent": 800,
+          "bonheur": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_allergique_lundis_reveil",
+    "title": "Le lundi matin de la honte",
+    "description": "Le réveil sonne, {moi} éternue vingt-sept fois. Le patron attend.",
+    "category": "travail",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 59
+      },
+      "traits": {
+        "includes": "allergique_lundis"
+      }
+    },
+    "choices": [
+      {
+        "id": "y_aller",
+        "title": "Aller travailler en éternuant",
+        "description": "Tout le monde fera semblant de ne pas entendre.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Les collègues fuient. {moi} a l'open space pour soi.",
+            "effects": {
+              "bonheur": 1,
+              "sante": -2
+            }
+          },
+          {
+            "weight": 40,
+            "text": "{moi} éternue sur le dossier du plus gros client. Le contrat est signé par pitié.",
+            "effects": {
+              "argent": 1500,
+              "bonheur": 3,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "malade",
+        "title": "Se déclarer malade",
+        "description": "Le médecin a du mal à y croire.",
+        "effects": {
+          "sante": 1,
+          "argent": -80,
+          "bonheur": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_pigeon_conseil",
+    "title": "Les pigeons ont une idée",
+    "description": "Cinq pigeons attendent {moi} sur le rebord. Ils gargouillent d'un ton qui ressemble à un conseil.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 59
+      },
+      "traits": {
+        "includes": "parle_aux_pigeons"
+      }
+    },
+    "choices": [
+      {
+        "id": "ecouter",
+        "title": "Suivre leur conseil",
+        "description": "Quelle idée.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Ils suggèrent de prendre le bus à l'envers. {moi} y trouve un billet de 20 euros.",
+            "effects": {
+              "argent": 20,
+              "bonheur": 4
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Ils suggèrent de quitter son emploi. {moi} hésite, puis dit non. Les pigeons sont vexés.",
+            "effects": {
+              "bonheur": -1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Ils révèlent l'emplacement d'un trésor. C'est une boîte de pâtée. Elle coûte 80 euros.",
+            "effects": {
+              "argent": 80,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "chasser",
+        "title": "Les chasser",
+        "description": "Les pigeons n'oublient pas.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Les pigeons reviennent, en troupe, lundi à l'aube.",
+            "effects": {
+              "bonheur": -3,
+              "apparence": -1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Un pigeon se venge sur la veste préférée de {moi}. Une taille XL de honte.",
+            "effects": {
+              "bonheur": -4,
+              "apparence": -2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_mythomane_cv",
+    "title": "Le CV très enrichi",
+    "description": "{moi} a écrit : « Ancien cosmonaute, parle sept langues dont le dauphin ». L'entreprise rappelle.",
+    "category": "travail",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 45
+      },
+      "traits": {
+        "includes": "mythomane"
+      }
+    },
+    "choices": [
+      {
+        "id": "maintenir",
+        "title": "Maintenir toute la version",
+        "description": "Le mensonge est une ligne de cœur.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "Embauché comme consultant international. {moi} doit maintenant prouver qu'il parle dauphin.",
+            "effects": {
+              "argent": 3000,
+              "bonheur": 3,
+              "metier": "ministre"
+            }
+          },
+          {
+            "weight": 45,
+            "text": "Le recruteur googlise. Le dossier est refusé, avec une copie pour un ami journaliste.",
+            "effects": {
+              "bonheur": -5,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Le recruteur est aussi mythomane. Ils montent une boîte ensemble, avec un jet privé en carton.",
+            "effects": {
+              "bonheur": 6,
+              "argent": 1200,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "avouer",
+        "title": "Avouer et tout réécrire",
+        "description": "L'honnêteté, cette lenteur.",
+        "effects": {
+          "intelligence": 1,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_glouton_concours",
+    "title": "Le grand concours du hot-dog",
+    "description": "Il y a un trophée, 500 euros et une serviette bavoir à l'effigie d'un chien. {moi} s'inscrit.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 50
+      },
+      "traits": {
+        "includes": "glouton"
+      }
+    },
+    "choices": [
+      {
+        "id": "participer",
+        "title": "Dévorer sans limite",
+        "description": "Le dépassement de soi.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "{moi} avale 42 hot-dogs et remporte le trophée. Le chien sur la serviette est ému.",
+            "effects": {
+              "argent": 500,
+              "celebrite": 3,
+              "sante": -4,
+              "bonheur": 6
+            }
+          },
+          {
+            "weight": 45,
+            "text": "Au 19e, l'estomac proteste. La cérémonie se termine avec un seau et des applaudissements polis.",
+            "effects": {
+              "sante": -5,
+              "bonheur": -2,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 15,
+            "text": "{moi} établit un record du monde. Un journal local parle de lui pendant des semaines.",
+            "effects": {
+              "celebrite": 8,
+              "sante": -8,
+              "bonheur": 5,
+              "argent": 1500
+            }
+          }
+        ]
+      },
+      {
+        "id": "regarder",
+        "title": "Regarder de loin avec un sandwich",
+        "description": "Une sagesse tardive.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_dormeur_reunion",
+    "title": "La réunion de 9 h",
+    "description": "Les slides sont ennuyeuses, la salle chauffée, et {moi} n'a dormi que huit heures.",
+    "category": "travail",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 55
+      },
+      "traits": {
+        "includes": "dormeur"
+      }
+    },
+    "choices": [
+      {
+        "id": "somnoler",
+        "title": "Fermer les yeux cinq minutes",
+        "description": "Le piège classique.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Ronflement discret. {moi} se réveille à 11 h, sans témoin, sans honte.",
+            "effects": {
+              "bonheur": 3,
+              "sante": 2
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Un ronflement sonore, un coup de coude, la voix du directeur : « Vous avez une opinion ? »",
+            "effects": {
+              "bonheur": -3,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "{moi} rêve à voix haute d'une idée géniale de produit. Le directeur la note.",
+            "effects": {
+              "argent": 2500,
+              "bonheur": 5,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "tenir",
+        "title": "Tenir bon avec trois cafés",
+        "description": "Un tremblement de main plus loin.",
+        "effects": {
+          "sante": -2,
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_sport_marathon",
+    "title": "Un défi lancé au bar",
+    "description": "Un ami parie 200 euros que {moi} ne tient pas un marathon. Le canapé, lui, murmure le contraire.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 50
+      },
+      "traits": {
+        "includes": "sportif_du_canape"
+      }
+    },
+    "choices": [
+      {
+        "id": "relever",
+        "title": "Relever le défi",
+        "description": "Quarante-deux kilomètres de regrets.",
+        "outcomes": [
+          {
+            "weight": 30,
+            "text": "{moi} termine en six heures, en marchant. Il touche pourtant les 200 euros.",
+            "effects": {
+              "argent": 200,
+              "sante": 2,
+              "bonheur": 6
+            }
+          },
+          {
+            "weight": 50,
+            "text": "Abandon au 14e kilomètre. {moi} est ramené dans un fourgon avec une couverture.",
+            "effects": {
+              "sante": -2,
+              "bonheur": -3,
+              "argent": -200
+            }
+          },
+          {
+            "weight": 20,
+            "text": "Un spectateur offre un vélo. {moi} finit premier, ce qui déclenche une enquête.",
+            "effects": {
+              "celebrite": 4,
+              "bonheur": 3,
+              "argent": 200
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Refuser et payer la tournée",
+        "description": "L'honneur a un prix.",
+        "effects": {
+          "argent": -60,
+          "bonheur": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_radin_soldes",
+    "title": "Les soldes du siècle",
+    "description": "Moins 70 % sur des produits dont personne n'a besoin. {moi} a rempli le chariot et la voiture.",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 59
+      },
+      "traits": {
+        "includes": "radin"
+      }
+    },
+    "choices": [
+      {
+        "id": "acheter",
+        "title": "Acheter dix lots de serviettes",
+        "description": "Économies ou folie.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Les serviettes servent pour la prochaine décennie. {moi} se sent riche.",
+            "effects": {
+              "argent": -120,
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 45,
+            "text": "À la maison, rien ne rentre. Les serviettes occupent le salon.",
+            "effects": {
+              "argent": -120,
+              "bonheur": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "compter",
+        "title": "Rester devant le rayon avec la calculette",
+        "description": "La patience paie.",
+        "effects": {
+          "intelligence": 2,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_romantique_declaration",
+    "title": "La grande déclaration",
+    "description": "{moi} a écrit trois pages. Il y a des violons dans la tête, et un feu d'artifice dans la poche.",
+    "category": "amour",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 45
+      },
+      "traits": {
+        "includes": "romantique"
+      }
+    },
+    "choices": [
+      {
+        "id": "declarer",
+        "title": "Faire sa déclaration en public",
+        "description": "Une belle tragédie.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "Oui. Les passants applaudissent, quelqu'un pleure dans un kebab.",
+            "effects": {
+              "bonheur": 8,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Non. La personne dit « je suis ton médecin ».",
+            "effects": {
+              "bonheur": -6,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Le feu d'artifice met le feu au kiosque. La vidéo cumule deux millions de vues.",
+            "effects": {
+              "bonheur": 2,
+              "celebrite": 6,
+              "argent": -600
+            }
+          }
+        ]
+      },
+      {
+        "id": "lettre",
+        "title": "Envoyer une lettre anonyme",
+        "description": "Discret, poétique, un peu flippant.",
+        "effects": {
+          "bonheur": 1,
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_peureux_avion",
+    "title": "Un vol, enfin",
+    "description": "Un voyage de rêve, à neuf heures de là. L'avion fait des bruits que {moi} n'aime pas.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 59
+      },
+      "traits": {
+        "includes": "peureux"
+      }
+    },
+    "choices": [
+      {
+        "id": "monter",
+        "title": "Monter malgré tout",
+        "description": "Le courage vient à ceux qui ont avalé un anxiolytique.",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "Le vol passe. {moi} serre l'accoudoir de son voisin pendant neuf heures. Le voisin comprend.",
+            "effects": {
+              "bonheur": 6,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Turbulences. {moi} hurle. L'avion applaudit à l'atterrissage, surtout {moi}.",
+            "effects": {
+              "bonheur": 4,
+              "celebrite": 1,
+              "sante": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "train",
+        "title": "Prendre le train, quarante heures de plus",
+        "description": "Ennuyeux, sûr, très lent.",
+        "effects": {
+          "sante": 1,
+          "bonheur": -1,
+          "argent": -150
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_humour_stand_up",
+    "title": "La soirée micro ouvert",
+    "description": "Le barman annonce « un nouveau talent ». {moi} n'a pas de texte, mais un bon public.",
+    "category": "celebrite",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 50
+      },
+      "traits": {
+        "includes": "humour"
+      }
+    },
+    "choices": [
+      {
+        "id": "monter",
+        "title": "Monter sur scène",
+        "description": "Le vide, une lumière, un tabouret.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Trois blagues, deux rires polis, une vraie ovation d'un ivrogne.",
+            "effects": {
+              "celebrite": 2,
+              "bonheur": 4
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Le micro lâche. {moi} improvise en chantant. Ça marche, personne ne sait pourquoi.",
+            "effects": {
+              "celebrite": 4,
+              "bonheur": 5
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Un producteur est dans la salle. Il propose une émission. C'est mal payé mais ça passe à la télé.",
+            "effects": {
+              "celebrite": 9,
+              "argent": 1000,
+              "bonheur": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "rester",
+        "title": "Rester au bar et boire un jus",
+        "description": "Le public, c'est aussi un métier.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_complot_forum",
+    "title": "Un forum, une vérité",
+    "description": "{moi} passe ses nuits sur un forum où l'on prouve que les moutons sont des drones.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 59
+      },
+      "traits": {
+        "includes": "complotiste"
+      }
+    },
+    "choices": [
+      {
+        "id": "poster",
+        "title": "Poster son enquête",
+        "description": "Les flèches rouges ont encore frappé.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Dix personnes approuvent. Neuf sont des robots.",
+            "effects": {
+              "celebrite": 2,
+              "intelligence": -2,
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Le post est signalé. Le forum de {moi} est fermé. Un second ouvre le lendemain.",
+            "effects": {
+              "bonheur": -2,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Un lanceur d'alerte contacte {moi}. Il est joignable à une adresse qui n'existe pas. Qui a tort ?",
+            "effects": {
+              "celebrite": 5,
+              "intelligence": -1,
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "debrancher",
+        "title": "Débrancher le wifi pour la nuit",
+        "description": "Un peu de silence.",
+        "effects": {
+          "sante": 2,
+          "intelligence": 1,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_collection_vente",
+    "title": "La vente aux enchères",
+    "description": "Une pièce rare, l'objet qui manque, la collection de {moi} est à un chèque du paradis.",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 30,
+        "max": 59
+      },
+      "traits": {
+        "includes": "collectionneur"
+      }
+    },
+    "choices": [
+      {
+        "id": "encherir",
+        "title": "Enchérir à tout prix",
+        "description": "L'argent n'est qu'un chiffre.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "{moi} remporte la pièce. Il s'agit d'une fourchette, mais c'est la bonne.",
+            "effects": {
+              "argent": -5000,
+              "bonheur": 8
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Un inconnu surenchérit jusqu'à la lie. {moi} abandonne en larmes.",
+            "effects": {
+              "bonheur": -5
+            }
+          },
+          {
+            "weight": 15,
+            "text": "L'inconnu est un frère perdu de vue qui voulait aussi la fourchette. Ils la partagent.",
+            "effects": {
+              "argent": -2500,
+              "bonheur": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "abandonner",
+        "title": "Rentrer les mains vides",
+        "description": "Une sagesse chère.",
+        "effects": {
+          "bonheur": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_bavard_podcast",
+    "title": "Un podcast pour tout dire",
+    "description": "Un ami propose d'enregistrer. Il dit « tu parles tout le temps, autant que ça serve ».",
+    "category": "celebrite",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 45
+      },
+      "traits": {
+        "includes": "bavard"
+      }
+    },
+    "choices": [
+      {
+        "id": "lancer",
+        "title": "Lancer le podcast",
+        "description": "Soixante épisodes, quatre auditeurs, tous parents.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Les auditeurs sont fidèles, surtout la mère. {moi} enregistre vingt épisodes de plus.",
+            "effects": {
+              "celebrite": 2,
+              "bonheur": 4
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Un épisode sur les chaussettes devient viral. {moi} devient « le gars aux chaussettes ».",
+            "effects": {
+              "celebrite": 7,
+              "bonheur": 3,
+              "apparence": -1
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Un sponsor propose de payer pour qu'il se taise. {moi} refuse et signe une publicité sur le silence.",
+            "effects": {
+              "celebrite": 4,
+              "argent": 3000,
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Refuser, la parole a un prix",
+        "description": "Pour une fois, le bavard n'a rien à dire.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_maladroit_demenagement",
+    "title": "Le déménagement",
+    "description": "Un canapé, un escalier étroit, et {moi} au bout. Les amis ont soudain des rendez-vous.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 40
+      },
+      "traits": {
+        "includes": "maladroit"
+      }
+    },
+    "choices": [
+      {
+        "id": "porter",
+        "title": "Porter le canapé seul",
+        "description": "On a vu pire, mais pas souvent.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Le canapé reste coincé dans la cage d'escalier. Il y habite maintenant.",
+            "effects": {
+              "bonheur": -3,
+              "sante": -2
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Le canapé passe. Le miroir de l'entrée, lui, est mort en héros.",
+            "effects": {
+              "sante": -2,
+              "bonheur": -1,
+              "argent": -150
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Un voisin retraité, ancien déménageur, prend les choses en main. Il demande juste un café.",
+            "effects": {
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "demenageur",
+        "title": "Payer des déménageurs",
+        "description": "On aime les experts.",
+        "effects": {
+          "argent": -500,
+          "bonheur": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_gaffeur_mariage",
+    "title": "Le discours du témoin",
+    "description": "{moi} doit dire quelques mots. Dans la poche, les notes. Dans la tête, aucun filtre.",
+    "category": "famille",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 25,
+        "max": 55
+      },
+      "traits": {
+        "includes": "gaffeur"
+      }
+    },
+    "choices": [
+      {
+        "id": "discours",
+        "title": "Improviser",
+        "description": "Le micro, l'assemblée, la gaffe.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "Un discours touchant, plein d'anecdotes. {moi} oublie juste le prénom de la mariée.",
+            "effects": {
+              "bonheur": 2,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 45,
+            "text": "{moi} révèle l'ancienne passion du marié pour le karaoké à poil. La mère s'évanouit.",
+            "effects": {
+              "bonheur": -5,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Le discours est applaudi debout. On l'enregistre comme modèle pour les mariages de demain.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "lire",
+        "title": "Lire ses notes mot pour mot",
+        "description": "La sécurité.",
+        "effects": {
+          "intelligence": 1,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_ex_supermarche",
+    "title": "L'ex au rayon fromage",
+    "description": "Le caddie de {moi.ex} contient trois bouteilles de vin et un livre de développement personnel.",
+    "category": "amour",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 59
+      },
+      "pnj": {
+        "ex": {
+          "exists": true
+        }
+      }
+    },
+    "choices": [
+      {
+        "id": "saluer",
+        "title": "Saluer avec naturel",
+        "description": "Calme et dignité.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Conversation polie, dix minutes, un rire sincère. Fin de page.",
+            "effects": {
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 35,
+            "text": "{moi.ex} fait semblant de ne pas voir. {moi} reste figé devant le brie.",
+            "effects": {
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Ils finissent au café du coin. Les vieilles histoires reviennent, avec de la crème.",
+            "effects": {
+              "bonheur": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "fuir",
+        "title": "Se cacher derrière un présentoir de céréales",
+        "description": "Un classique.",
+        "effects": {
+          "bonheur": -1,
+          "celebrite": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_amende_parking",
+    "title": "Un PV de 135 euros",
+    "description": "Une voiture mal garée, un agent zélé, et une explication improvisée.",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 59
+      }
+    },
+    "choices": [
+      {
+        "id": "payer",
+        "title": "Payer sans broncher",
+        "description": "Pas de vagues.",
+        "effects": {
+          "argent": -135
+        }
+      },
+      {
+        "id": "contester",
+        "title": "Contester à l'ancienne",
+        "description": "Lettres, recommandés, vengeance.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "L'amende est annulée pour vice de forme. {moi} savoure.",
+            "effects": {
+              "bonheur": 4,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 50,
+            "text": "La contestation est rejetée, avec majoration de 60 euros.",
+            "effects": {
+              "argent": -195,
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 10,
+            "text": "L'agent est licencié pour un autre motif. {moi} reçoit un mot d'excuses.",
+            "effects": {
+              "bonheur": 5,
+              "celebrite": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_tatouage_regret",
+    "title": "Un tatouage d'un soir",
+    "description": "{moi} se réveille avec « Jean-Michel pour la vie » sur le mollet. {moi} ne connaît personne de ce nom.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 35
+      }
+    },
+    "choices": [
+      {
+        "id": "assumer",
+        "title": "L'assumer, et chercher le Jean-Michel",
+        "description": "Un beau défi.",
+        "outcomes": [
+          {
+            "weight": 40,
+            "text": "Un Jean-Michel est retrouvé dans la ville voisine. Ils deviennent amis.",
+            "effects": {
+              "bonheur": 4,
+              "celebrite": 1,
+              "addPnj": "ami"
+            }
+          },
+          {
+            "weight": 60,
+            "text": "Aucun Jean-Michel. {moi} vit avec cette énigme.",
+            "effects": {
+              "bonheur": -1,
+              "apparence": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "effacer",
+        "title": "Passer au laser",
+        "description": "Douloureux, cher, efficace.",
+        "effects": {
+          "argent": -500,
+          "sante": -2,
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_startup_idee",
+    "title": "Une idée à un million",
+    "description": "Un frigo connecté qui gronde quand on ouvre la porte. {moi} voit déjà l'IPO.",
+    "category": "travail",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 24,
+        "max": 45
+      }
+    },
+    "choices": [
+      {
+        "id": "foncer",
+        "title": "Quitter la routine et lancer la startup",
+        "description": "On n'a qu'une vie.",
+        "outcomes": [
+          {
+            "weight": 25,
+            "text": "La startup décolle. Des investisseurs pleurent de joie. {moi} devient PDG de l'année.",
+            "effects": {
+              "metier": "pdg_startup",
+              "argent": 8000,
+              "celebrite": 6,
+              "bonheur": 5
+            }
+          },
+          {
+            "weight": 55,
+            "text": "Un an d'efforts, le frigo gronde mal. {moi} met la clé sous la porte.",
+            "effects": {
+              "argent": -6000,
+              "bonheur": -5,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 20,
+            "text": "Un géant du frigo rachète l'idée pour une somme honorable et un jambon.",
+            "effects": {
+              "argent": 12000,
+              "bonheur": 4,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "garder_idee",
+        "title": "Garder l'idée pour plus tard",
+        "description": "Un jour, peut-être.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_ami_de_toujours",
+    "title": "Un ami d'enfance refait surface",
+    "description": "Le message dit « salut, tu te souviens de moi ? J'ai changé de métier, de pays et de nom. »",
+    "category": "amitie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 22,
+        "max": 59
+      },
+      "pnj": {
+        "ami": {
+          "exists": false
+        }
+      }
+    },
+    "choices": [
+      {
+        "id": "retrouver",
+        "title": "Dîner avec lui",
+        "description": "Des souvenirs, du vin, un peu de nostalgie.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Les anecdotes volent. {moi} retrouve un copain qu'il croyait perdu.",
+            "effects": {
+              "bonheur": 6,
+              "addPnj": "ami"
+            }
+          },
+          {
+            "weight": 30,
+            "text": "L'ami est devenu un coach de vie très intense. Le dîner dure quatre heures.",
+            "effects": {
+              "bonheur": -2,
+              "intelligence": 1,
+              "addPnj": "ami"
+            }
+          },
+          {
+            "weight": 10,
+            "text": "L'ami est en fuite. Il demande de l'aide pour une valise, sans poser de question.",
+            "effects": {
+              "bonheur": 2,
+              "celebrite": 1,
+              "argent": 400
+            }
+          }
+        ]
+      },
+      {
+        "id": "ignorer",
+        "title": "Laisser le message sans réponse",
+        "description": "Parfois on grandit trop.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_conducteur_taxi_fou",
+    "title": "Le chauffeur qui connaît tout le monde",
+    "description": "Le VTC de {moi} prend un chemin que Google ne connaît pas. Le chauffeur raconte sa vie.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 59
+      }
+    },
+    "choices": [
+      {
+        "id": "ecouter",
+        "title": "L'écouter jusqu'au bout",
+        "description": "Un passionné.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Il a été boxeur, cuisinier et pilote d'hélicoptère. Il dépose {moi} avec un tupperware.",
+            "effects": {
+              "bonheur": 4,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le chauffeur fait une pause à la boulangerie et revient avec un croissant offert. Parfait.",
+            "effects": {
+              "bonheur": 5,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Il reconnaît {moi} comme son fils perdu. Les deux se trompent mais gardent le tupperware.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "casque",
+        "title": "Mettre des écouteurs et fixer la vitre",
+        "description": "La paix, au prix de la politesse.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  }
+]

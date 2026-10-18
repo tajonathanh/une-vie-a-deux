@@ -1,0 +1,889 @@
+[
+  {
+    "id": "solo_retraite_ennui",
+    "title": "Le premier lundi de la retraite",
+    "description": "Plus de réveil, plus de réunion. {moi} regarde l'horloge qui avance sans rien exiger.",
+    "category": "retraite",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 90
+      }
+    },
+    "choices": [
+      {
+        "id": "hobby",
+        "title": "S'inscrire à tous les clubs de la commune",
+        "description": "Un agenda de ministre.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Aquarelle le lundi, bridge le mardi, chorale le mercredi. {moi} chante faux avec joie.",
+            "effects": {
+              "bonheur": 5,
+              "sante": 1,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Le club de bridge est une mafia. {moi} y perd 300 euros et une amitié.",
+            "effects": {
+              "bonheur": -2,
+              "argent": -300
+            }
+          }
+        ]
+      },
+      {
+        "id": "canape",
+        "title": "Se mettre au canapé à plein temps",
+        "description": "Un entraînement de toute une vie.",
+        "effects": {
+          "bonheur": 2,
+          "sante": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_petits_enfants_invasion",
+    "title": "Les petits-enfants débarquent",
+    "description": "Trois enfants, deux chiens, un hamster en fuite. La maison de {moi} tremble.",
+    "category": "famille",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 95
+      },
+      "enfants": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "gater",
+        "title": "Les gâter avec des bonbons",
+        "description": "Les parents hurleront plus tard.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Les enfants adorent {moi}. Les parents menacent de ne plus revenir.",
+            "effects": {
+              "bonheur": 7,
+              "sante": -2,
+              "argent": -80
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Un petit-fils invente un jeu avec la tondeuse. {moi} le regarde avec fierté, de loin.",
+            "effects": {
+              "bonheur": 5,
+              "sante": -3
+            }
+          }
+        ]
+      },
+      {
+        "id": "histoires",
+        "title": "Raconter des histoires de guerre inventées",
+        "description": "Il y avait un dragon, et c'était en 1968.",
+        "effects": {
+          "bonheur": 5,
+          "celebrite": 1,
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_reunion_anciens",
+    "title": "Retrouvailles des anciens du lycée",
+    "description": "Cinquante ans après, tout le monde a changé, sauf le gros qui s'asseyait au fond.",
+    "category": "amitie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 90
+      }
+    },
+    "choices": [
+      {
+        "id": "y_aller",
+        "title": "Y aller en pantoufles",
+        "description": "Le confort avant l'élégance.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Les anecdotes volent et les yeux brillent. {moi} danse sur un slow avec un ancien rival.",
+            "effects": {
+              "bonheur": 6,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Un ancien camarade est devenu ministre et ne reconnaît pas {moi}. Ça fait mal.",
+            "effects": {
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 15,
+            "text": "{moi} y retrouve son premier amour. Ils se mettent d'accord pour ne rien dire à leurs conjoints.",
+            "effects": {
+              "bonheur": 7,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "decliner",
+        "title": "Envoyer une carte et un chèque",
+        "description": "La distance polie.",
+        "effects": {
+          "argent": -50,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_arnaque_telephone",
+    "title": "Le faux petit-fils",
+    "description": "Quelqu'un appelle {moi} en disant « mamie, c'est moi, j'ai besoin de 2 000 euros ». {moi} n'a pas de petit-fils.",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 100
+      }
+    },
+    "choices": [
+      {
+        "id": "payer",
+        "title": "Envoyer l'argent",
+        "description": "Un cœur trop gros.",
+        "outcomes": [
+          {
+            "weight": 80,
+            "text": "Le « petit-fils » ne rappelle jamais. {moi} a donné 2 000 euros à une voix.",
+            "effects": {
+              "argent": -2000,
+              "bonheur": -5
+            }
+          },
+          {
+            "weight": 20,
+            "text": "Un voisin intercepte le virement. {moi} est honteux mais sauvé.",
+            "effects": {
+              "bonheur": -1,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "piege",
+        "title": "Jouer le jeu pour piéger l'arnaqueur",
+        "description": "Un rôle en or.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Pendant quarante minutes, {moi} raconte des histoires de cousins imaginaires. L'arnaqueur raccroche en larmes.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 45,
+            "text": "L'arnaqueur s'attache. Il appelle tous les dimanches. Il s'appelle Kevin.",
+            "effects": {
+              "bonheur": 4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_pilulier_bataille",
+    "title": "Le pilulier dérape",
+    "description": "Dix pilules par jour, des couleurs identiques. {moi} a pris la bleue deux fois.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 100
+      }
+    },
+    "causeMort": "Pilulier mal réparti",
+    "choices": [
+      {
+        "id": "verifier",
+        "title": "Vérifier avec le pharmacien",
+        "description": "Prudent, mais on a vu pire.",
+        "effects": {
+          "sante": 3,
+          "bonheur": 1,
+          "argent": -20
+        }
+      },
+      {
+        "id": "continuer",
+        "title": "Continuer au hasard des couleurs",
+        "description": "L'art de la roulette.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Tout va bien. {moi} se sent même plus rapide, ce qui est inquiétant.",
+            "effects": {
+              "sante": 1,
+              "bonheur": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Un étourdissement, un voisin qui appelle les pompiers, trois heures d'attente.",
+            "effects": {
+              "sante": -5,
+              "bonheur": -2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Mauvaise combinaison. Le pilulier gagne.",
+            "effects": {
+              "mort": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_croisiere_folle",
+    "title": "La croisière tout inclus",
+    "description": "Cinq cents retraités, un buffet infini et un capitaine qui chante.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 90
+      }
+    },
+    "choices": [
+      {
+        "id": "partir",
+        "title": "Embarquer pour les Antilles",
+        "description": "On vit une fois, ou plus.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Soleil, cocktails sans alcool, concours de danse. {moi} gagne un pull.",
+            "effects": {
+              "bonheur": 7,
+              "argent": -2500,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Un cuisinier se met en grève. La croisière se transforme en bataille de yaourts.",
+            "effects": {
+              "bonheur": 5,
+              "argent": -2500,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Le capitaine est un imposteur. Il s'était trompé de bateau. {moi} prend la barre.",
+            "effects": {
+              "bonheur": 8,
+              "celebrite": 5,
+              "argent": -2500
+            }
+          }
+        ]
+      },
+      {
+        "id": "rester",
+        "title": "Rester dans le jardin",
+        "description": "Pas de mal de mer.",
+        "effects": {
+          "bonheur": 1,
+          "sante": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_testament_drame",
+    "title": "Le testament",
+    "description": "{moi} réécrit son testament pour la troisième fois. Le notaire a pris de l'avance sur sa retraite.",
+    "category": "famille",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 105
+      }
+    },
+    "choices": [
+      {
+        "id": "equitable",
+        "title": "Tout partager à parts égales",
+        "description": "Une paix durable, ou presque.",
+        "effects": {
+          "bonheur": 3,
+          "intelligence": 1
+        }
+      },
+      {
+        "id": "chien",
+        "title": "Tout léguer au chien",
+        "description": "Les enfants vont adorer.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Les enfants apprennent la nouvelle. Le chien est subitement très aimé.",
+            "effects": {
+              "bonheur": 5,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Un cousin éloigné engage un avocat et intente un procès contre un chihuahua.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "secret",
+        "title": "Ajouter une clause très secrète",
+        "description": "Des mystères à dévoiler.",
+        "effects": {
+          "bonheur": 4,
+          "celebrite": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_vieux_gang",
+    "title": "Le gang du dimanche",
+    "description": "Cinq retraités se retrouvent sur un banc. Ils parlent de « mission ». Personne ne sait laquelle.",
+    "category": "amitie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 62,
+        "max": 95
+      }
+    },
+    "choices": [
+      {
+        "id": "rejoindre",
+        "title": "Rejoindre le gang",
+        "description": "Un uniforme, un nom de code, un bâton.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Mission : changer la salle de bain de la mairie. La mission réussit. Le gang célèbre avec du thé.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Mission : braquer un vide-grenier. Elle échoue, mais tout le monde garde sa dignité.",
+            "effects": {
+              "bonheur": 3,
+              "argent": -100
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Mission : voler la médaille d'un maire. Ils y arrivent. Un journal titre « Les cinq du banc ».",
+            "effects": {
+              "celebrite": 7,
+              "bonheur": 8,
+              "argent": 600
+            }
+          }
+        ]
+      },
+      {
+        "id": "observer",
+        "title": "Les observer depuis la fenêtre",
+        "description": "Quel bon feuilleton.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_record_du_monde",
+    "title": "Le record du monde du plus long soupir",
+    "description": "Un commissaire du livre des records passe dans la ville. Il cherche des vieux qui ont du souffle.",
+    "category": "celebrite",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 100
+      }
+    },
+    "choices": [
+      {
+        "id": "tenter",
+        "title": "Tenter sa chance",
+        "description": "La retraite se prend dans l'air.",
+        "outcomes": [
+          {
+            "weight": 35,
+            "text": "Quarante-sept secondes de soupir. Un record ! Le maire pleure.",
+            "effects": {
+              "celebrite": 8,
+              "bonheur": 7,
+              "sante": -2
+            }
+          },
+          {
+            "weight": 55,
+            "text": "Au bout de 12 secondes, {moi} tousse. Une petite foule rit, avec bienveillance.",
+            "effects": {
+              "celebrite": 1,
+              "bonheur": 1,
+              "sante": -2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "{moi} souffle si fort que la tente s'envole. Le record est annulé, mais la vidéo est géniale.",
+            "effects": {
+              "celebrite": 6,
+              "bonheur": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Refuser, par pudeur",
+        "description": "Un soupir ne s'étale pas.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_memoire_comique",
+    "title": "Où ai-je mis mes lunettes ?",
+    "description": "Elles sont sur le nez de {moi}. Elles y sont depuis le matin.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 65,
+        "max": 105
+      }
+    },
+    "choices": [
+      {
+        "id": "chercher",
+        "title": "Les chercher partout",
+        "description": "Chaque tiroir est suspect.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Elles étaient sur le nez. {moi} rit tellement qu'il en perd à nouveau ses lunettes.",
+            "effects": {
+              "bonheur": 4,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "{moi} trouve une enveloppe de 400 euros cachée en 1992. Les lunettes, toujours pas.",
+            "effects": {
+              "argent": 400,
+              "bonheur": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "abandonner",
+        "title": "S'habituer à ne plus rien voir",
+        "description": "Le monde est plus doux flou.",
+        "effects": {
+          "bonheur": -1,
+          "sante": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_ex_revient",
+    "title": "L'ancien amour est dans le jardin",
+    "description": "{moi.ex} sonne à la porte avec un gâteau. Quarante ans de silence, un bouquet de pivoines.",
+    "category": "amour",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 100
+      },
+      "pnj": {
+        "ex": {
+          "exists": true
+        }
+      }
+    },
+    "choices": [
+      {
+        "id": "accueillir",
+        "title": "L'inviter à prendre le thé",
+        "description": "Ça ne coûte rien.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Une conversation sincère et un tour de jardin main dans la main. {moi} rajeunit de dix ans.",
+            "effects": {
+              "bonheur": 8,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "L'ex veut juste récupérer un vieux vinyle. {moi} ne sait pas lequel.",
+            "effects": {
+              "bonheur": -2
+            }
+          },
+          {
+            "weight": 15,
+            "text": "L'ex annonce une grande nouvelle : il est milliardaire, et célibataire. Le gâteau est excellent.",
+            "effects": {
+              "bonheur": 6,
+              "argent": 3000,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "fermer",
+        "title": "Fermer la porte, avec politesse",
+        "description": "On ne rouvre pas les placards.",
+        "effects": {
+          "bonheur": -1,
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_jardinier_obsession",
+    "title": "Les tomates de la discorde",
+    "description": "Le voisin affirme que ses tomates sont plus belles. {moi} lui déclare la guerre.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 95
+      }
+    },
+    "choices": [
+      {
+        "id": "concours",
+        "title": "S'inscrire au concours de légumes",
+        "description": "Une histoire de gloire.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "La tomate de {moi} gagne. Le voisin boude dans son potager.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Un orage détruit tout. Tous deux pleurent en silence côte à côte.",
+            "effects": {
+              "bonheur": -3,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Une tomate de {moi} pèse 4 kilos. Elle fait la une et un reportage régional.",
+            "effects": {
+              "celebrite": 6,
+              "bonheur": 7
+            }
+          }
+        ]
+      },
+      {
+        "id": "sabotage",
+        "title": "Saboter discrètement les plants du voisin",
+        "description": "Une guerre très civile.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Les plants flétrissent. Le voisin soupçonne les limaces.",
+            "effects": {
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Le voisin installe une caméra. {moi} apparaît dans le film avec une pelle.",
+            "effects": {
+              "bonheur": -5,
+              "celebrite": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_maladroit_senior",
+    "title": "L'escabeau et la grande idée",
+    "description": "{moi} veut décrocher les rideaux. Il est sur une chaise, sur un tabouret, sur un annuaire.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 100
+      },
+      "traits": {
+        "includes": "maladroit"
+      }
+    },
+    "causeMort": "Chute d'un escabeau improvisé",
+    "choices": [
+      {
+        "id": "grimper",
+        "title": "Grimper jusqu'au sommet",
+        "description": "Altitude 3,2 mètres.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Les rideaux tombent, {moi} aussi, mais sur un pouf.",
+            "effects": {
+              "sante": -2,
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Une chute, un plâtre, trois semaines de petits plats livrés par les voisins.",
+            "effects": {
+              "sante": -6,
+              "bonheur": 1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "La chaise cède, l'annuaire aussi. {moi} ne se relève pas.",
+            "effects": {
+              "mort": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "descendre",
+        "title": "Laisser les rideaux où ils sont",
+        "description": "Ils font un beau décor, au fond.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_glouton_buffet",
+    "title": "Le banquet du club des aînés",
+    "description": "Le buffet compte 47 plats. {moi} a une assiette de la taille d'un plat.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 100
+      },
+      "traits": {
+        "includes": "glouton"
+      }
+    },
+    "causeMort": "Tarte aux noix du banquet des aînés",
+    "choices": [
+      {
+        "id": "se_servir",
+        "title": "Faire trois tours",
+        "description": "Un grand moment de tradition.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "{moi} repart avec la gloire du buffet et un tupperware de trois jours.",
+            "effects": {
+              "bonheur": 6,
+              "sante": -2
+            }
+          },
+          {
+            "weight": 35,
+            "text": "La troisième assiette est la mauvaise. Direction les urgences avec un sourire.",
+            "effects": {
+              "sante": -6,
+              "bonheur": 1
+            }
+          },
+          {
+            "weight": 5,
+            "text": "Une part de tarte aux noix. {moi} est allergique, découvre-t-on trop tard.",
+            "effects": {
+              "mort": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "sobre",
+        "title": "Se servir un seul plat",
+        "description": "Une sagesse exceptionnelle.",
+        "effects": {
+          "sante": 2,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_voisin_jeune_bruyant",
+    "title": "Les jeunes d'à côté",
+    "description": "Une fête déborde jusque sur le palier de {moi}. Il est 3 h, la basse tape sur la cloison.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 60,
+        "max": 95
+      }
+    },
+    "choices": [
+      {
+        "id": "rejoindre",
+        "title": "Descendre en peignoir pour danser",
+        "description": "La jeunesse n'a pas de date de péremption.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "{moi} entame un slow avec un étudiant en droit. La soirée devient légendaire.",
+            "effects": {
+              "bonheur": 7,
+              "celebrite": 3,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "{moi} lâche son peignoir. Le palier est vide en dix secondes.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 2,
+              "apparence": -2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Les jeunes proposent à {moi} de passer un vinyle. Il devient DJ du quartier pour un mois.",
+            "effects": {
+              "celebrite": 6,
+              "bonheur": 8
+            }
+          }
+        ]
+      },
+      {
+        "id": "plainte",
+        "title": "Taper au mur avec un balai",
+        "description": "Une tradition ancestrale.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_heritage_dernier_mot",
+    "title": "Le dernier mot de la famille",
+    "description": "{moi} est le plus ancien du clan. Tout le monde attend un sage conseil. {moi} n'a que le mot « tartiflette ».",
+    "category": "famille",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 70,
+        "max": 105
+      }
+    },
+    "choices": [
+      {
+        "id": "grand_discours",
+        "title": "Faire un grand discours",
+        "description": "Le public est captif.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Le discours est mémorable et un peu confus. La famille l'imprime sur un coussin.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "{moi} s'endort au milieu de la phrase. La famille décide que c'est profond.",
+            "effects": {
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "tartiflette",
+        "title": "Servir une tartiflette",
+        "description": "Le vrai message.",
+        "effects": {
+          "bonheur": 5,
+          "sante": -1
+        }
+      }
+    ]
+  }
+]

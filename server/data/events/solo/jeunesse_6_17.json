@@ -1,0 +1,968 @@
+[
+  {
+    "id": "solo_maitresse_convoque",
+    "title": "Convocation de la directrice",
+    "description": "Une lettre est arrivée. Elle mentionne {moi}, un pétard à confettis et la photocopieuse.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 6,
+        "max": 17
+      }
+    },
+    "choices": [
+      {
+        "id": "nier",
+        "title": "Tout nier en bloc",
+        "description": "Le déni, c'est un art.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Personne ne trouve la preuve. Un petit nuage de confettis flotte encore dans le couloir.",
+            "effects": {
+              "bonheur": 3,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 45,
+            "text": "La caméra du couloir a tout vu, y compris le moonwalk.",
+            "effects": {
+              "bonheur": -4,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "avouer",
+        "title": "Avouer et présenter des excuses",
+        "description": "Du courage, au moins.",
+        "effects": {
+          "bonheur": -1,
+          "intelligence": 2
+        }
+      },
+      {
+        "id": "accuser",
+        "title": "Accuser le surveillant",
+        "description": "Qui n'a rien demandé.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Le surveillant est muté. {moi} se sent mal pendant deux jours, puis moins.",
+            "effects": {
+              "bonheur": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le surveillant vient chez {moi} avec une batte de baseball en mousse. Il a plus de rancune que de force.",
+            "effects": {
+              "bonheur": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_triche_controle",
+    "title": "Le contrôle de maths",
+    "description": "Le sujet est un mur. Le voisin, lui, a l'air d'avoir vu un dessin d'angle.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 8,
+        "max": 17
+      }
+    },
+    "choices": [
+      {
+        "id": "copier",
+        "title": "Copier sur le voisin",
+        "description": "Il est pourtant moins bon que toi.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Les deux copies sont identiques, fautes comprises. Zéro pour tout le monde.",
+            "effects": {
+              "intelligence": -2,
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Le voisin est un génie incompris. {moi} décroche un 17 et une réputation douteuse.",
+            "effects": {
+              "intelligence": 1,
+              "bonheur": 4,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "antiseche",
+        "title": "Sortir l'antisèche cousue dans la manche",
+        "description": "Une technique de la grand-mère.",
+        "outcomes": [
+          {
+            "weight": 80,
+            "text": "L'antisèche est parfaite. La prof n'y voit que du feu.",
+            "effects": {
+              "intelligence": 1,
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 20,
+            "text": "Le prof passe, lit l'antisèche à voix haute et félicite la calligraphie.",
+            "effects": {
+              "bonheur": -4,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "reflechir",
+        "title": "Réfléchir comme un humain",
+        "description": "Étonnant.",
+        "effects": {
+          "intelligence": 4,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_bavard_colle",
+    "title": "Quatre heures de colle",
+    "description": "{moi} a parlé pendant tout le cours d'histoire. Même le tableau en avait marre.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 8,
+        "max": 17
+      },
+      "traits": {
+        "includes": "bavard"
+      }
+    },
+    "choices": [
+      {
+        "id": "discuter_colle",
+        "title": "Discuter pendant la colle aussi",
+        "description": "Il faut tenir son rang.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Le surveillant demande grâce au bout d'une heure. {moi} sort libre.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le surveillant, épuisé, devient son meilleur ami. Ils partent en vacances ensemble des années plus tard.",
+            "effects": {
+              "bonheur": 5,
+              "intelligence": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "silence",
+        "title": "Se taire pour la première fois de sa vie",
+        "description": "Ça fait un effet bizarre.",
+        "effects": {
+          "intelligence": 3,
+          "bonheur": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_grattage_mamie",
+    "title": "Un ticket à gratter dans la boîte à gants",
+    "description": "{moi} a trouvé un ticket oublié par mamie. Il a quatre ans. Peut-être plus.",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 10,
+        "max": 17
+      },
+      "traits": {
+        "includes": "chanceux_grattage"
+      }
+    },
+    "choices": [
+      {
+        "id": "gratter",
+        "title": "Gratter avec une pièce de 2 euros",
+        "description": "Comme dans un film.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Rien. Un cœur, deux trèfles, un « essayez encore ».",
+            "effects": {
+              "bonheur": -1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "10 euros. {moi} se croit déjà milliardaire.",
+            "effects": {
+              "argent": 10,
+              "bonheur": 4
+            }
+          },
+          {
+            "weight": 10,
+            "text": "5 000 euros. Mamie dit qu'elle l'avait fait exprès.",
+            "effects": {
+              "argent": 5000,
+              "bonheur": 8,
+              "celebrite": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "garder",
+        "title": "Le garder, on ne sait jamais",
+        "description": "Du suspense pour la vie.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_collection_capsules",
+    "title": "La collection de capsules",
+    "description": "{moi} possède 3 412 capsules de bouteille. Le voisin en possède 3 413 et ça se sait.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 8,
+        "max": 17
+      },
+      "traits": {
+        "includes": "collectionneur"
+      }
+    },
+    "choices": [
+      {
+        "id": "echanger",
+        "title": "Échanger avec le voisin",
+        "description": "Un grand moment de diplomatie.",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "{moi} obtient la capsule rare, mais en cède trois pour y arriver. Match nul amer.",
+            "effects": {
+              "bonheur": 2,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Le voisin se révèle être un ancien collectionneur de pièces rares. Il offre de quoi se payer un vélo.",
+            "effects": {
+              "argent": 200,
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "voler",
+        "title": "Dérober la 3 413e",
+        "description": "Pour la science.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Réussi. {moi} dort avec la capsule sous l'oreiller.",
+            "effects": {
+              "bonheur": 3,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Le voisin remarque tout. Il décore sa boîte aux lettres avec une photo de {moi}, titrée « Recherché ».",
+            "effects": {
+              "bonheur": -3,
+              "celebrite": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_complotiste_expo",
+    "title": "L'exposé qui dérange",
+    "description": "{moi} a choisi un sujet : « La lune est un hologramme du gouvernement ». Le prof a accepté par épuisement.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 10,
+        "max": 17
+      },
+      "traits": {
+        "includes": "complotiste"
+      }
+    },
+    "choices": [
+      {
+        "id": "present",
+        "title": "Présenter avec conviction",
+        "description": "Des slides, des flèches rouges, une vérité.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "La classe est partagée. Le prof donne un 11 pour l'effort et un conseil à la mère.",
+            "effects": {
+              "intelligence": 1,
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Trois élèves fondent un club. {moi} en est le gourou.",
+            "effects": {
+              "celebrite": 3,
+              "bonheur": 4
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Un journaliste local passe par là. L'exposé devient un article, puis un mème.",
+            "effects": {
+              "celebrite": 6,
+              "bonheur": 3,
+              "intelligence": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "abandonner",
+        "title": "Rendre un exposé sur les pommes",
+        "description": "Trop dangereux pour la vérité.",
+        "effects": {
+          "intelligence": 2,
+          "bonheur": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_radin_tirelire",
+    "title": "La tirelire",
+    "description": "{moi} a 32 euros dans une boîte de thé, gardés depuis cinq ans. Un ami vend un jeu vidéo très cher.",
+    "category": "argent",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 8,
+        "max": 17
+      },
+      "traits": {
+        "includes": "radin"
+      }
+    },
+    "choices": [
+      {
+        "id": "garder",
+        "title": "Ne rien dépenser",
+        "description": "Investir dans l'avenir.",
+        "effects": {
+          "argent": 30,
+          "bonheur": -2
+        }
+      },
+      {
+        "id": "acheter",
+        "title": "Craquer pour le jeu",
+        "description": "Une dépense qui fait mal au dos.",
+        "effects": {
+          "argent": -32,
+          "bonheur": 5
+        }
+      },
+      {
+        "id": "revendre",
+        "title": "Revendre le jeu à un autre ami, plus cher",
+        "description": "Entrepreneur, en culottes courtes.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Plus-value de 8 euros. {moi} compte les centimes avec un air de banquier.",
+            "effects": {
+              "argent": 8,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Deux élèves se disputent le jeu. {moi} le vend 90 euros au plus offrant.",
+            "effects": {
+              "argent": 90,
+              "intelligence": 2,
+              "celebrite": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_humour_proviseur",
+    "title": "La blague au proviseur",
+    "description": "{moi} vient de trouver LA blague. Le proviseur est justement dans le couloir.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 8,
+        "max": 17
+      },
+      "traits": {
+        "includes": "humour"
+      }
+    },
+    "choices": [
+      {
+        "id": "raconter",
+        "title": "La raconter à voix haute",
+        "description": "Le silence qui suit est ce qu'on appelle un tournant.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Le proviseur rit, puis se reprend. Heure de colle quand même.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le proviseur la ressert en conseil de classe et devient un héros.",
+            "effects": {
+              "celebrite": 4,
+              "bonheur": 5
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Le proviseur ne rit pas. Le proviseur rit jamais. {moi} change de collège.",
+            "effects": {
+              "bonheur": -6,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "garder",
+        "title": "La garder pour plus tard",
+        "description": "Une blague mûrit comme un vin.",
+        "effects": {
+          "intelligence": 1,
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_premier_amour_note",
+    "title": "Un mot dans le casier",
+    "description": "Quelqu'un a glissé une lettre parfumée dans le casier de {moi}. L'écriture est horrible.",
+    "category": "amour",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 11,
+        "max": 17
+      }
+    },
+    "choices": [
+      {
+        "id": "repondre",
+        "title": "Répondre avec un poème",
+        "description": "Sans oublier la rime en « -ement ».",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "L'auteur du mot rougit. Une idylle de cour de récré naît.",
+            "effects": {
+              "bonheur": 5,
+              "apparence": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Le mot venait en fait du frère de {moi}, pour une blague. Tout le collège est au courant.",
+            "effects": {
+              "bonheur": -4,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 15,
+            "text": "La lettre était pour le voisin. Le voisin est ravi et demande {moi} en mariage, à 14 ans.",
+            "effects": {
+              "bonheur": 2,
+              "celebrite": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "jeter",
+        "title": "Jeter la lettre sans la lire",
+        "description": "Zéro risque, zéro histoire.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_voyage_scolaire",
+    "title": "Le voyage scolaire",
+    "description": "Quatre jours en car, un guide qui dit « alors, les jeunes ! », et des sandwichs préparés par la grand-mère de quelqu'un.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 10,
+        "max": 17
+      }
+    },
+    "choices": [
+      {
+        "id": "derniere_rangee",
+        "title": "S'installer au fond du car",
+        "description": "Là où se passent les vraies choses.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Un concours de blagues, une guerre de chips, une amitié pour la vie.",
+            "effects": {
+              "bonheur": 5,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "{moi} avale un sandwich périmé et vit le voyage depuis le bus, un seau sur les genoux.",
+            "effects": {
+              "sante": -3,
+              "bonheur": -2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Le car tombe en panne dans un champ de lamas. Le prof pleure, tout le monde adore.",
+            "effects": {
+              "bonheur": 8,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "premier_rang",
+        "title": "Rester au premier rang avec le prof",
+        "description": "Un élève exemplaire.",
+        "effects": {
+          "intelligence": 2,
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_conseil_discipline",
+    "title": "Conseil de discipline",
+    "description": "{moi} a tout fait. {moi} ne sait pas exactement quoi, mais tout le monde a un avis.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 12,
+        "max": 17
+      }
+    },
+    "choices": [
+      {
+        "id": "plaider",
+        "title": "Se défendre avec panache",
+        "description": "Les mots, c'est ce qui reste.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "{moi} s'en tire avec un avertissement et la jalousie de la salle.",
+            "effects": {
+              "bonheur": 3,
+              "intelligence": 2
+            }
+          },
+          {
+            "weight": 45,
+            "text": "Le conseil écoute, hoche la tête, et décide l'exclusion. Chaque mot comptait.",
+            "effects": {
+              "bonheur": -6,
+              "intelligence": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "pleurer",
+        "title": "Pleurer sur commande",
+        "description": "Le talent, quand il s'exprime.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "La directrice cède. Elle propose même un mouchoir et des macarons.",
+            "effects": {
+              "bonheur": 2,
+              "apparence": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Les larmes ne marchent pas, le surveillant a vu la même scène vingt fois.",
+            "effects": {
+              "bonheur": -4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_petit_boulot_ete",
+    "title": "Un job d'été",
+    "description": "Il faut de l'argent pour payer le scooter dont personne n'a encore parlé. Trois annonces tiennent la route.",
+    "category": "travail",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 15,
+        "max": 17
+      }
+    },
+    "choices": [
+      {
+        "id": "glaces",
+        "title": "Vendeur de glaces sur la plage",
+        "description": "Rapide, sucré, risqué.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Un été de glaces fondues et de touristes grincheux. {moi} rentre avec un coup de soleil et 800 euros.",
+            "effects": {
+              "argent": 800,
+              "sante": -1,
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 30,
+            "text": "{moi} sert une célébrité sans le savoir. Elle laisse 200 euros de pourboire et un autographe.",
+            "effects": {
+              "argent": 1100,
+              "celebrite": 2,
+              "bonheur": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "plonge",
+        "title": "Plongeur dans un restaurant",
+        "description": "Des assiettes, de la mousse, une vie.",
+        "effects": {
+          "argent": 900,
+          "sante": -2,
+          "bonheur": -2
+        }
+      },
+      {
+        "id": "promener_chiens",
+        "title": "Promener les chiens du quartier",
+        "description": "Ils sont onze, {moi} aussi.",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "Onze chiens tirent {moi} dans la rue. Trois heures plus tard, tout le monde est vivant.",
+            "effects": {
+              "argent": 500,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Les onze chiens s'échappent. {moi} passe la nuit à chercher un caniche nommé Baudelaire.",
+            "effects": {
+              "argent": 200,
+              "bonheur": -3,
+              "celebrite": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_brevet_bac",
+    "title": "Les résultats arrivent",
+    "description": "La liste est affichée sur le portail. {moi} n'ose pas cliquer.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 17
+      }
+    },
+    "choices": [
+      {
+        "id": "cliquer",
+        "title": "Cliquer",
+        "description": "Le moment de vérité.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Reçu, avec mention « assez bien ». La famille pleure pour des raisons variées.",
+            "effects": {
+              "intelligence": 3,
+              "bonheur": 5
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Recalé de deux points. {moi} promet de réviser et regarde une série entière.",
+            "effects": {
+              "intelligence": -1,
+              "bonheur": -4
+            }
+          },
+          {
+            "weight": 15,
+            "text": "Mention très bien et un article dans le journal local, avec une photo où {moi} a les yeux fermés.",
+            "effects": {
+              "intelligence": 5,
+              "bonheur": 8,
+              "celebrite": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "attendre",
+        "title": "Demander à un cousin de regarder",
+        "description": "Un messager vaut mieux qu'une crise cardiaque.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_fugue_ado",
+    "title": "Fuguer jusqu'à la gare",
+    "description": "{moi} n'en peut plus des règles. Un sac à dos, un sandwich, un horaire de train.",
+    "category": "enfance",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 11,
+        "max": 17
+      }
+    },
+    "choices": [
+      {
+        "id": "partir",
+        "title": "Partir pour de bon",
+        "description": "La liberté, version quatre heures.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "{moi} rentre à 22 h, affamé, en prétendant qu'il revenait de toute façon.",
+            "effects": {
+              "bonheur": -1,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Une dame de la gare l'invite à dîner. {moi} y découvre le vrai goût du couscous.",
+            "effects": {
+              "bonheur": 4,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 15,
+            "text": "{moi} embarque dans le mauvais train et se retrouve à Marseille sans un euro. La police l'accompagne au retour.",
+            "effects": {
+              "celebrite": 2,
+              "bonheur": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "rester",
+        "title": "Rester finalement",
+        "description": "Il faisait froid.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_gaffeur_messagerie",
+    "title": "Le message au mauvais groupe",
+    "description": "{moi} voulait écrire « il est nul, ce prof » à un ami. Le prof est dans le groupe.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 10,
+        "max": 17
+      },
+      "traits": {
+        "includes": "gaffeur"
+      }
+    },
+    "choices": [
+      {
+        "id": "supprimer",
+        "title": "Essayer de supprimer pour tout le monde",
+        "description": "Ça n'efface que dans les films.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Le prof a déjà lu. Il répond « moi aussi, je me trouve nul ». Gêne généralisée.",
+            "effects": {
+              "bonheur": -3,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Le message disparaît. Mais 26 captures d'écran circulent déjà.",
+            "effects": {
+              "bonheur": -4,
+              "celebrite": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "assumer",
+        "title": "Assumer, avec un sourire",
+        "description": "Il n'a pas tort, au fond.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Le prof respecte le courage. Une heure de colle, mais avec du respect.",
+            "effects": {
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 50,
+            "text": "Le prof n'a pas apprécié. Le reste de l'année est long.",
+            "effects": {
+              "bonheur": -4,
+              "intelligence": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_sport_canape_eps",
+    "title": "Le cross de fin d'année",
+    "description": "Cinq kilomètres, un prof qui crie, et un canapé qui manque à {moi}.",
+    "category": "ecole",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 10,
+        "max": 17
+      },
+      "traits": {
+        "includes": "sportif_du_canape"
+      }
+    },
+    "choices": [
+      {
+        "id": "courir",
+        "title": "Courir quand même",
+        "description": "Une résolution héroïque.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "{moi} finit avant-dernier, mais devant le prof de maths. Un triomphe.",
+            "effects": {
+              "sante": 3,
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 40,
+            "text": "{moi} s'arrête à 800 mètres, assis sur un muret, en train de manger une barre chocolatée.",
+            "effects": {
+              "sante": -1,
+              "bonheur": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "certificat",
+        "title": "Fournir un faux certificat médical",
+        "description": "Écrit par {moi}, avec un stylo bleu.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Le prof signe sans lire. Un grand art.",
+            "effects": {
+              "bonheur": 3,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "Le prof lit, rit, et colle un zéro. Puis une demi-heure de gym en plus.",
+            "effects": {
+              "bonheur": -3,
+              "sante": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
