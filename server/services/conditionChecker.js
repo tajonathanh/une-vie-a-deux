@@ -1,23 +1,5 @@
 'use strict';
 
-const STATE_ALIASES = {
-  age: 'age',
-  argent: 'argent',
-  sante: 'sante',
-  bonheur: 'bonheur',
-  stress: 'stress',
-  intelligence: 'intelligence',
-  reputation: 'reputation',
-  etudes: 'etudes',
-  metier: 'metier',
-  relation: 'relation',
-  mariage: 'mariage',
-  enfants: 'enfants',
-  entreprise: 'entreprise',
-  historiqueChoix: 'historiqueChoix',
-  traits: 'traits',
-};
-
 function matchesNumber(value, condition) {
   if (typeof condition === 'number') return value === condition;
   if (!condition || typeof condition !== 'object') return false;
@@ -44,24 +26,36 @@ function matchesCollection(values, condition) {
   if (condition.allOf !== undefined && !condition.allOf.every((value) => collection.includes(value))) return false;
   if (condition.anyOf !== undefined && !condition.anyOf.some((value) => collection.includes(value))) return false;
   if (condition.noneOf !== undefined && condition.noneOf.some((value) => collection.includes(value))) return false;
+  if (condition.has !== undefined && !condition.has.every((value) => collection.includes(value))) return false;
+  if (condition.not !== undefined && condition.not.some((value) => collection.includes(value))) return false;
   return true;
 }
 
-function matchesCondition(key, condition, state) {
-  const stateKey = STATE_ALIASES[key] || key;
-  const value = state[stateKey];
+// Chemin pointe ("duo.complicite", "autre.pnj.mere") dans le contexte.
+function getPath(ctx, key) {
+  return key.split('.').reduce((obj, part) => (obj == null ? undefined : obj[part]), ctx);
+}
 
-  if (key === 'historiqueChoix' || key === 'traits') return matchesCollection(value, condition);
-  if (key === 'enfants' && typeof condition === 'object' && !Array.isArray(condition)) {
-    return matchesNumber(Number(value || 0), condition);
+const COLLECTION_KEYS = ['includes', 'allOf', 'anyOf', 'noneOf', 'has'];
+
+function matchesCondition(key, condition, ctx) {
+  const value = getPath(ctx, key);
+
+  if (condition && typeof condition === 'object' && !Array.isArray(condition) && condition.exists !== undefined) {
+    if ((value != null) !== condition.exists) return false;
+    if (Object.keys(condition).length === 1) return true;
   }
+  const isCollection = Array.isArray(value)
+    || (condition && typeof condition === 'object' && !Array.isArray(condition) && COLLECTION_KEYS.some((k) => k in condition));
+  if (isCollection) return matchesCollection(value, condition);
+  if (value == null) return false; // chemin absent : min/equals/oneOf ne peuvent pas etre vrais
   if (typeof value === 'number') return matchesNumber(value, condition);
   return matchesValue(value, condition);
 }
 
-function areConditionsMet(conditions, state = {}) {
+function areConditionsMet(conditions, ctx = {}) {
   if (!conditions || Object.keys(conditions).length === 0) return true;
-  return Object.entries(conditions).every(([key, condition]) => matchesCondition(key, condition, state));
+  return Object.entries(conditions).every(([key, condition]) => matchesCondition(key, condition, ctx));
 }
 
 module.exports = { areConditionsMet };
