@@ -14,37 +14,36 @@
   },
   "choices": [
     {
-      "id": "discussion_calme",
-      "title": "Vous allez lui parler calmement",
-      "description": "+ santé, un peu de courage social",
-      "effects": {
-        "sante": 3
-      },
-      "weight": 2,
-      "nextEvents": []
-    },
-    {
-      "id": "vengeance_operatique",
-      "title": "Vous vous vengez avec une playlist d'opéra à fond",
-      "description": "+ bonheur, + complicité, aucun regret",
-      "effects": {
-        "bonheur": 4,
-        "duo.complicite": 6
-      },
-      "weight": 2,
-      "nextEvents": []
-    },
-    {
-      "id": "boules_quies",
-      "title": "Vous emménagez des boules Quiès et espérez que ça passe",
-      "description": "- santé (nuits hachées)",
-      "effects": {
-        "sante": -2
-      },
-      "weight": 1,
+      "id": "advienne",
+      "title": "Advienne que pourra",
+      "description": "on verra bien ce que le sort décide",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous allez lui parler calmement.",
+          "effects": {
+            "sante": 3
+          }
+        },
+        {
+          "weight": 2,
+          "text": "Vous vous vengez avec une playlist d'opéra à fond.",
+          "effects": {
+            "bonheur": 4,
+            "duo.complicite": 6
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Vous emménagez des boules Quiès et espérez que ça passe.",
+          "effects": {
+            "sante": -2
+          }
+        }
+      ],
       "nextEvents": []
     }
   ],
   "nextEvents": [],
-  "target": "duo"
+  "target": "solo"
 }

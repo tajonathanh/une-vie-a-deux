@@ -233,11 +233,11 @@
         (b, o) => send(b, 'answer_event', { eventId: ce.id, choiceId: o.id })));
     }
 
-    if (state.results && state.results.length) {
+    if (state.me.results && state.me.results.length) {
       const r = h('section', 'card results');
       r.appendChild(h('div', 'ev-kicker', 'Cette année'));
       const ul = h('ul');
-      state.results.forEach((line) => ul.appendChild(h('li', null, line)));
+      state.me.results.forEach((line) => ul.appendChild(h('li', null, line)));
       r.appendChild(ul);
       main.appendChild(r);
     }

@@ -14,27 +14,29 @@
   },
   "choices": [
     {
-      "id": "gratter_tout_de_suite",
-      "title": "Vous le grattez tout de suite, fébriles",
-      "description": "gain ou déception, mais quel suspense",
-      "effects": {
-        "argent": "risky",
-        "bonheur": 2
-      },
-      "weight": 2,
-      "nextEvents": []
-    },
-    {
-      "id": "garder_precieusement",
-      "title": "Vous le gardez précieusement pour plus tard",
-      "description": "un petit espoir qui traîne dans un tiroir",
-      "effects": {
-        "bonheur": 1
-      },
-      "weight": 1,
+      "id": "advienne",
+      "title": "Advienne que pourra",
+      "description": "on verra bien ce que le sort décide",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous le grattez tout de suite, fébriles.",
+          "effects": {
+            "argent": "risky",
+            "bonheur": 2
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Vous le gardez précieusement pour plus tard.",
+          "effects": {
+            "bonheur": 1
+          }
+        }
+      ],
       "nextEvents": []
     }
   ],
   "nextEvents": [],
-  "target": "duo"
+  "target": "solo"
 }

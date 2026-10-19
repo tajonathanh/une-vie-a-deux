@@ -57,6 +57,8 @@ test('rejects missing funerailles, duplicates, bad duo_titles', () => {
   assert.throws(() => loadContent(mutated('events/funerailles.json', (e) => ({ ...e, id: 'autre' }))), /funerailles/);
   assert.throws(() => loadContent(mutated('jobs.json', (j) => [...j, j[0]])), /dupliqu.*dev/);
   assert.throws(() => loadContent(mutated('duo_titles.json', (t) => t.slice(0, 1))), /duo_titles/);
+  assert.throws(() => loadContent(mutated('names.json', (n) => ({ ...n, prenoms: [] }))), /prenoms.*vide/);
+  assert.throws(() => loadContent(mutated('traits.json', () => [])), /traits.*vide/);
 });
 
 test('accepts celebrite, autre.celebrite and duo.rivalite effects', () => {

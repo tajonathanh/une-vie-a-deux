@@ -84,7 +84,7 @@ test('mid-turn death unblocks the survivor', () => {
   assert.equal(game.turn, 1);
   assert.deepEqual(store.setReady(game, 'B', 1, mid), { ok: true });
   assert.equal(game.turn, 2);
-  assert.deepEqual(game.players.B.queue[0], { eventId: 'funerailles', from: 'A' });
+  assert.deepEqual(game.players.B.queue[0], { eventId: 'funerailles', from: null });
   assert.equal(game.players.B.queue.filter((q) => q.eventId === 'funerailles').length, 1);
 });
 

@@ -124,7 +124,7 @@ function buryDead(game) {
     if (p.vivant || p.enterre) continue;
     Object.assign(p, { queue: [], actionsLeft: 0, ready: true, enterre: true });
     const other = game.players[otherSlot(slot)];
-    if (other.vivant) other.deferred.unshift({ eventId: 'funerailles', from: slot });
+    if (other.vivant) other.deferred.unshift({ eventId: 'funerailles', from: null });
   }
 }
 
@@ -191,10 +191,16 @@ function routeNext(game, slot, ids, duoIds = ids) {
 }
 
 // "(+5 bonheur, −2000 €)" ; vide si rien n'a bougé.
-function deltasSummary(deltas) {
+const LABELS = {
+  sante: 'santé', celebrite: 'célébrité', argent: '€', 'duo.complicite': 'complicité', 'duo.confiance': 'confiance',
+  'duo.rivalite': 'rivalité', 'duo.dette': '€ de dette', 'autre.argent': '€ pour {autre}', prison: 'an(s) de prison', enfants: 'enfant(s)',
+};
+const label = (k) => LABELS[k] || (k.startsWith('autre.') ? `${LABELS[k.slice(6)] || k.slice(6)} de {autre}` : k);
+
+function deltasSummary(deltas, game, slot) {
   const parts = Object.entries(deltas)
     .filter(([, v]) => typeof v === 'number' && v !== 0)
-    .map(([k, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${k === 'argent' ? '€' : k}`);
+    .map(([k, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${renderText(label(k), game, slot)}`);
   return parts.length ? ` (${parts.join(', ')})` : '';
 }
 
@@ -203,7 +209,7 @@ function deltasSummary(deltas) {
 function play(game, slot, res, title, cause, random) {
   const p = game.players[slot];
   const { deltas } = applyEffects(game, slot, res.effects, getContent(), { cause: renderText(cause, game, slot) }, random);
-  const line = renderText(res.text || title, game, slot) + deltasSummary(deltas);
+  const line = renderText(res.text || title, game, slot) + deltasSummary(deltas, game, slot);
   p.results.push(line);
   if (res.improbable) p.moments.push({ age: p.age, text: line });
   if (res.notifyOther) queueReaction(game, slot, res.notifyOther);
@@ -416,10 +422,6 @@ function replay(game, random = Math.random) {
   return { ok: true };
 }
 
-function relLabel(rel) {
-  return REL_LABELS[rel] || rel;
-}
-
 module.exports = {
   createGame,
   getGame,
@@ -429,13 +431,11 @@ module.exports = {
   startTurn,
   answerEvent,
   answerDuoEvent,
-  queueReaction,
   doAction,
   setReady,
   endTurn,
   finishGame,
   replay,
-  relLabel,
   getContent,
   getTopScores: (n) => leaderboard.getTop(n),
   _setContent,

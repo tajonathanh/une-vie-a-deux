@@ -66,7 +66,7 @@ function serializeState(game, slot) {
 
   const d = game.duoEvent;
   let duoEvent = null;
-  if (playing && d) {
+  if (playing && d && me.vivant) {
     const event = eventsById.get(d.eventId);
     const view = d.perspectiveMap ? event.perspectives[d.perspectiveMap[slot]] : event;
     duoEvent = { id: d.eventId, ...renderView(view, game, slot), answered: !!d.answers[slot], otherAnswered: !!d.answers[otherSlot(slot)] };
@@ -92,7 +92,6 @@ function serializeState(game, slot) {
     actionsLeft: me.actionsLeft,
     ready: me.ready,
     otherReady: playing && other.ready,
-    results: me.results,
     ending: game.ending && {
       ...game.ending,
       // badges gagnés révélés en clair (secrets compris), sans les conditions
@@ -229,4 +228,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { start, serializeState };
+module.exports = { start };

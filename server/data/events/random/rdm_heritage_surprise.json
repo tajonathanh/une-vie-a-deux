@@ -14,27 +14,29 @@
   },
   "choices": [
     {
-      "id": "joli_pactole",
-      "title": "Un joli pactole tombe du ciel",
-      "description": "gain incertain mais prometteur",
-      "effects": {
-        "argent": "risky"
-      },
-      "weight": 2,
-      "nextEvents": []
-    },
-    {
-      "id": "vieux_meuble_dette",
-      "title": "Un vieux meuble et une dette à régler",
-      "description": "- argent, un peu d'humour noir en prime",
-      "effects": {
-        "argent": -5000,
-        "bonheur": 2
-      },
-      "weight": 1,
+      "id": "advienne",
+      "title": "Advienne que pourra",
+      "description": "on verra bien ce que le sort décide",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Un joli pactole tombe du ciel.",
+          "effects": {
+            "argent": "risky"
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Un vieux meuble et une dette à régler.",
+          "effects": {
+            "argent": -5000,
+            "bonheur": 2
+          }
+        }
+      ],
       "nextEvents": []
     }
   ],
   "nextEvents": [],
-  "target": "duo"
+  "target": "solo"
 }

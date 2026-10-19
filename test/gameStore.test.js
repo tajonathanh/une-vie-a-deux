@@ -248,3 +248,14 @@ test('jailed player: only prison events and reactions are drawn', () => {
   const ids = p.queue.map((q) => q.eventId);
   assert.ok(ids.includes('cell') && ids.includes('fun') && !ids.includes('adulte'), ids.join());
 });
+
+test('result lines use French labels and the other player name', () => {
+  const e = ev('lab', { repeatable: true, options: [{ id: 'a', t: 'Cadeau', d: '', effects: { 'duo.complicite': 4, 'autre.argent': 500 }, outcomes: null, nextEvents: [], notifyOther: null, conditions: {} }] });
+  store._setContent(makeContent([e, { ...e, id: 'lab2' }]));
+  const game = newGame(() => 0.5);
+  store.answerEvent(game, 'A', game.players.A.queue[0].eventId, 'a', () => 0.5);
+  const line = game.players.A.results[0];
+  assert.match(line, /complicité/);
+  assert.ok(line.includes('Bob'), line);
+  assert.doesNotMatch(line, /duo\.|autre\./);
+});

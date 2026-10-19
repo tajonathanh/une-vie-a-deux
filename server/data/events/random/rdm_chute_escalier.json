@@ -14,28 +14,30 @@
   },
   "choices": [
     {
-      "id": "en_rire_deja",
-      "title": "Vous en riez déjà, entre deux points de suture",
-      "description": "+ bonheur, l'état de santé reste incertain",
-      "effects": {
-        "bonheur": 2,
-        "sante": "risky"
-      },
-      "weight": 2,
-      "nextEvents": []
-    },
-    {
-      "id": "panique_totale",
-      "title": "La panique prend le dessus",
-      "description": "- santé, mais + complicité (on se serre les coudes)",
-      "effects": {
-        "sante": -4,
-        "duo.complicite": 3
-      },
-      "weight": 1,
+      "id": "advienne",
+      "title": "Advienne que pourra",
+      "description": "on verra bien ce que le sort décide",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous en riez déjà, entre deux points de suture.",
+          "effects": {
+            "bonheur": 2,
+            "sante": "risky"
+          }
+        },
+        {
+          "weight": 1,
+          "text": "La panique prend le dessus.",
+          "effects": {
+            "sante": -4,
+            "duo.complicite": 3
+          }
+        }
+      ],
       "nextEvents": []
     }
   ],
   "nextEvents": [],
-  "target": "duo"
+  "target": "solo"
 }

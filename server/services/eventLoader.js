@@ -2,9 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { getFragmentsForFile } = require('./eventFragments');
 
-// Repli pour l'ancien code (gameLogic) ; le nouveau code passe toujours le dossier.
 const EVENTS_DIRECTORY = path.join(__dirname, '..', 'data');
 
 function readJsonFiles(directory) {
@@ -69,10 +67,6 @@ function validateEvent(event, filePath) {
     if (!event[field]) throw new Error(`Champ "${field}" manquant dans ${filePath}.`);
   }
 
-  if (event.shared !== undefined && typeof event.shared !== 'boolean') {
-    throw new Error(`Le champ "shared" doit être booléen dans ${filePath}.`);
-  }
-
   const hasPerspectives = event.perspectives !== undefined;
 
   if (!hasPerspectives) {
@@ -98,7 +92,7 @@ function validateEvent(event, filePath) {
   }
 }
 
-function normalizeChoices(choices, fragments = {}) {
+function normalizeChoices(choices) {
   return (choices || []).map((choice) => ({
     id: choice.id,
     t: choice.title,
@@ -108,29 +102,16 @@ function normalizeChoices(choices, fragments = {}) {
       ? choice.outcomes.map((o) => ({ weight: o.weight !== undefined ? o.weight : 1, text: o.text, effects: o.effects || {}, notifyOther: o.notifyOther || null }))
       : null,
     notifyOther: choice.notifyOther || null,
-    stateEffects: choice.stateEffects || {},
     conditions: choice.conditions || {},
     nextEvents: choice.nextEvents || [],
-    // Groupe nominal court ("la franchise, cash et sans détour") utilisé
-    // pour composer une phrase de résultat commune aux deux joueurs. Pas de
-    // conjugaison à accorder : ça évite d'avoir à gérer l'accord "l'un/l'une"
-    // selon qui a choisi quoi. Optionnel : sans lui, le client retombe sur
-    // un texte générique citant les titres des options choisies.
-    outcomeFragment: choice.outcomeFragment || fragments[choice.id] || null,
-    // Optionnel : sert uniquement aux événements aléatoires, pour tirer au
-    // sort quelle variante se produit (les étapes normales continuent
-    // d'ignorer ce champ, les joueurs choisissant eux-mêmes leur option).
-    weight: choice.weight !== undefined ? choice.weight : 1,
   }));
 }
 
 function normalizeEvent(event, filePath) {
   const hasPerspectives = !!event.perspectives;
-  const fragments = getFragmentsForFile(filePath);
 
   const normalized = {
     ...event,
-    shared: !!event.shared,
     file: filePath,
     target: event.target || 'solo',
     conditions: event.conditions || {},
@@ -142,7 +123,7 @@ function normalizeEvent(event, filePath) {
     // perspectives, et comme pool de tirage pour les événements aléatoires
     // (le hasard tranche une seule fois pour tout le monde, peu importe la
     // perspective narrée à chaque joueur).
-    options: normalizeChoices(event.choices, fragments),
+    options: normalizeChoices(event.choices),
   };
 
   if (hasPerspectives) {
@@ -155,7 +136,7 @@ function normalizeEvent(event, filePath) {
         // Si ce rôle ne définit pas ses propres choix, il hérite de ceux de
         // la racine (cas des événements aléatoires : narration différente,
         // mais aucun choix à faire de toute façon).
-        options: normalizeChoices(perspective.choices || event.choices, fragments),
+        options: normalizeChoices(perspective.choices || event.choices),
       };
     }
   }

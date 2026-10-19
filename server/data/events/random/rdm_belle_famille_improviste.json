@@ -17,28 +17,30 @@
   },
   "choices": [
     {
-      "id": "brunch_improvise",
-      "title": "Vous improvisez un brunch impeccable",
-      "description": "+ complicité, - argent (les courses de dernière minute)",
-      "effects": {
-        "duo.complicite": 4,
-        "argent": -2000
-      },
-      "weight": 2,
-      "nextEvents": []
-    },
-    {
-      "id": "panique_appartement",
-      "title": "C'est la panique dans l'appartement",
-      "description": "- santé, - bonheur (le stress avant l'arrivée)",
-      "effects": {
-        "sante": -3,
-        "bonheur": -2
-      },
-      "weight": 1,
+      "id": "advienne",
+      "title": "Advienne que pourra",
+      "description": "on verra bien ce que le sort décide",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous improvisez un brunch impeccable.",
+          "effects": {
+            "duo.complicite": 4,
+            "argent": -2000
+          }
+        },
+        {
+          "weight": 1,
+          "text": "C'est la panique dans l'appartement.",
+          "effects": {
+            "sante": -3,
+            "bonheur": -2
+          }
+        }
+      ],
       "nextEvents": []
     }
   ],
   "nextEvents": [],
-  "target": "duo"
+  "target": "solo"
 }

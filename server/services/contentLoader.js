@@ -82,6 +82,8 @@ function loadContent(dataDir = DEFAULT_DATA_DIR) {
   indexById(badges, 'badge', 'badges.json');
   const names = readJson(path.join(dataDir, 'names.json'));
   if (!names || !Array.isArray(names.prenoms)) throw new Error('names.json doit contenir { "prenoms": [...] }.');
+  if (!names.prenoms.length) throw new Error('names.json : la liste "prenoms" est vide.');
+  if (!traits.length) throw new Error('traits.json : la liste des traits est vide.');
 
   // 8. duo_titles : non vide, dernier = repli sans condition
   if (!duoTitles.length) throw new Error('duo_titles.json est vide.');

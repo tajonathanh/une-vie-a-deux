@@ -14,28 +14,30 @@
   },
   "choices": [
     {
-      "id": "plonger_ensemble",
-      "title": "Vous plongez ensemble dedans, tant pis pour la dignité",
-      "description": "+ complicité, + bonheur",
-      "effects": {
-        "duo.complicite": 6,
-        "bonheur": 4
-      },
-      "weight": 2,
-      "nextEvents": []
-    },
-    {
-      "id": "un_seul_craque",
-      "title": "L'un de vous craque, l'autre tente de garder son sérieux",
-      "description": "petit décalage assumé",
-      "effects": {
-        "duo.complicite": -2,
-        "bonheur": 2
-      },
-      "weight": 1,
+      "id": "advienne",
+      "title": "Advienne que pourra",
+      "description": "on verra bien ce que le sort décide",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous plongez ensemble dedans, tant pis pour la dignité.",
+          "effects": {
+            "duo.complicite": 6,
+            "bonheur": 4
+          }
+        },
+        {
+          "weight": 1,
+          "text": "L'un de vous craque, l'autre tente de garder son sérieux.",
+          "effects": {
+            "duo.complicite": -2,
+            "bonheur": 2
+          }
+        }
+      ],
       "nextEvents": []
     }
   ],
   "nextEvents": [],
-  "target": "duo"
+  "target": "solo"
 }

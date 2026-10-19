@@ -28,13 +28,3 @@ function bumpStat(el) {
   void el.offsetWidth; // relance l'animation si déjà présente
   el.classList.add('bump');
 }
-
-// Pose la bonne tonalité sur la carte de résultat :
-//   setOutcomeTone(card, 'diverged')  -> les 2 joueurs ont choisi différemment
-//   setOutcomeTone(card, 'converged') -> même choix des 2 côtés
-//   setOutcomeTone(card, null)        -> neutre
-function setOutcomeTone(cardEl, tone) {
-  if (!cardEl) return;
-  cardEl.classList.remove('diverged', 'converged');
-  if (tone) cardEl.classList.add(tone);
-}

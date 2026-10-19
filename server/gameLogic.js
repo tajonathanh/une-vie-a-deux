@@ -1,6 +1,6 @@
 'use strict';
 
-const { PERSONAL_STATS, DUO_STATS, MENUS, NPC_ROLES, SYSTEM_FLAGS, REQUIRED_EVENT_IDS } = require('./services/contentLoader');
+const { PERSONAL_STATS, DUO_STATS, MENUS } = require('./services/contentLoader');
 const { addNpc, removeNpc } = require('./services/npcs');
 
 const REL_LABELS = { couple: 'en couple', siblings: 'frère et sœur', friends: 'meilleurs amis' };
@@ -109,5 +109,5 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
 
 module.exports = {
   REL_LABELS, otherSlot, createDuo, rollValue, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer, updateDuoStatus, BODY_STATS,
-  PERSONAL_STATS, DUO_STATS, MENUS, NPC_ROLES, SYSTEM_FLAGS, REQUIRED_EVENT_IDS,
+  PERSONAL_STATS, DUO_STATS, MENUS,
 };

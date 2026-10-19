@@ -119,6 +119,15 @@
   },
   {
     "conditions": {
+      "duo.dette": {
+        "max": -5000
+      }
+    },
+    "title": "Les débiteurs éternels",
+    "desc": "Le \"je te rembourse demain\" a duré toute une vie."
+  },
+  {
+    "conditions": {
       "duo.confiance": {
         "min": 80
       }
