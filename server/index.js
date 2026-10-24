@@ -18,14 +18,6 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/api/badges', (req, res) => res.json(publicCatalog(store.getContent().badges)));
 // Sonde de santé pour Render (healthCheckPath) et UptimeRobot.
 app.get('/healthz', (req, res) => res.send('ok'));
-// TEMPORAIRE (spike IP) : renvoie à l'appelant ses propres en-têtes d'IP. À retirer après le test.
-app.get('/debug/ip', (req, res) => res.json({
-  xff: req.headers['x-forwarded-for'] ?? null,
-  trueClientIp: req.headers['true-client-ip'] ?? null,
-  cfConnectingIp: req.headers['cf-connecting-ip'] ?? null,
-  xRealIp: req.headers['x-real-ip'] ?? null,
-  remote: req.socket.remoteAddress,
-}));
 
 const server = http.createServer(app);
 const io = new Server(server, { maxHttpBufferSize: 16 * 1024 }); // nos paquets font quelques centaines d'octets
