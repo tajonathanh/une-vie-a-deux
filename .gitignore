@@ -88,3 +88,8 @@ test-results/
 # Leaderboard runtime
 ##############################
 server/runtime/
+
+##############################
+# Worktrees
+##############################
+.claude/worktrees/
