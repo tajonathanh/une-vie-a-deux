@@ -32,17 +32,17 @@
     </ol>
 
     <div class="card">
-      <div class="tabs">
-        <div class="tab selected" id="tab-create">Créer une partie</div>
-        <div class="tab" id="tab-join">Rejoindre</div>
+      <div class="tabs" role="group" aria-label="Type de partie">
+        <button type="button" class="tab selected" id="tab-create" aria-pressed="true">Créer une partie</button>
+        <button type="button" class="tab" id="tab-join" aria-pressed="false">Rejoindre</button>
       </div>
 
       <div id="create-fields">
         <label>Votre lien</label>
-        <div class="rel-grid">
-          <div class="rel-opt selected" data-rel="couple"><span class="ic">💞</span><span class="lb">Couple</span></div>
-          <div class="rel-opt" data-rel="siblings"><span class="ic">👫</span><span class="lb">Frère/Sœur</span></div>
-          <div class="rel-opt" data-rel="friends"><span class="ic">🤝</span><span class="lb">Amis</span></div>
+        <div class="rel-grid" role="group" aria-label="Votre lien">
+          <button type="button" class="rel-opt selected" data-rel="couple" aria-pressed="true"><span class="ic">💞</span><span class="lb">Couple</span></button>
+          <button type="button" class="rel-opt" data-rel="siblings" aria-pressed="false"><span class="ic">👫</span><span class="lb">Frère/Sœur</span></button>
+          <button type="button" class="rel-opt" data-rel="friends" aria-pressed="false"><span class="ic">🤝</span><span class="lb">Amis</span></button>
         </div>
       </div>
 

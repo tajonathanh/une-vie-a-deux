@@ -48,6 +48,8 @@
     currentMode = m;
     el('tab-create').classList.toggle('selected', m === 'create');
     el('tab-join').classList.toggle('selected', m === 'join');
+    el('tab-create').setAttribute('aria-pressed', m === 'create');
+    el('tab-join').setAttribute('aria-pressed', m === 'join');
     el('create-fields').style.display = m === 'create' ? 'block' : 'none';
     el('join-code-wrap').style.display = m === 'join' ? 'block' : 'none';
     el('home-btn').textContent = m === 'create' ? 'Créer la partie →' : 'Rejoindre →';
@@ -60,7 +62,10 @@
   document.querySelectorAll('.rel-opt').forEach((opt) => {
     opt.addEventListener('click', () => {
       currentRel = opt.dataset.rel;
-      document.querySelectorAll('.rel-opt').forEach((o) => o.classList.toggle('selected', o === opt));
+      document.querySelectorAll('.rel-opt').forEach((o) => {
+        o.classList.toggle('selected', o === opt);
+        o.setAttribute('aria-pressed', o === opt);
+      });
     });
   });
 
