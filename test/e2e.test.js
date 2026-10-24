@@ -17,6 +17,7 @@ let url;
 before(async () => {
   store._setLeaderboard(createLeaderboard(lbFile)); // jamais server/runtime/leaderboard.json
   limits.eventsPerSecond = Infinity; // les bots jouent bien plus vite qu'un humain
+  limits.gamesPerIp = Infinity; // tous les bots viennent de 127.0.0.1
   server = await start(0);
   url = `http://localhost:${server.port}`;
 });
@@ -27,8 +28,8 @@ after(async () => {
 });
 
 // Bot : garde le dernier état reçu et la suite des tours vus.
-function bot() {
-  const socket = io(url, { transports: ['websocket'], forceNew: true });
+function bot(extraHeaders) {
+  const socket = io(url, { transports: ['websocket'], forceNew: true, extraHeaders });
   const b = { socket, state: null, turns: [] };
   socket.on('state_update', (s) => {
     b.state = s;
@@ -166,13 +167,20 @@ test('a socket flooding events gets trop_rapide', async () => {
   }
 });
 
-test('one socket cannot create more than 5 games in 10 minutes', async () => {
-  const raw = bot();
+test('one IP cannot create more than 10 games in 10 minutes, across sockets', async () => {
+  // L'IP vient de cf-connecting-ip (posé par Cloudflare devant Render).
+  const ip = (addr) => ({ 'cf-connecting-ip': addr });
+  const sockets = [bot(ip('203.0.113.7')), bot(ip('203.0.113.7')), bot(ip('203.0.113.7')), bot(ip('203.0.113.8'))];
+  const [s1, s2, s3, other] = sockets;
+  limits.gamesPerIp = 10;
   try {
-    for (let i = 0; i < 5; i += 1) assert.equal((await raw.emit('create_game', { name: 'X' })).ok, true);
-    assert.equal((await raw.emit('create_game', { name: 'X' })).error, 'Trop de parties créées, réessaie plus tard.');
+    for (let i = 0; i < 5; i += 1) assert.equal((await s1.emit('create_game', { name: 'X' })).ok, true);
+    for (let i = 0; i < 5; i += 1) assert.equal((await s2.emit('create_game', { name: 'X' })).ok, true);
+    assert.equal((await s3.emit('create_game', { name: 'X' })).error, 'Trop de parties créées, réessaie plus tard.');
+    assert.equal((await other.emit('create_game', { name: 'X' })).ok, true);
   } finally {
-    raw.socket.close();
+    limits.gamesPerIp = Infinity;
+    for (const s of sockets) s.socket.close();
   }
 });
 

@@ -192,4 +192,5 @@ Les parties sont en mémoire : un redémarrage du serveur les efface. Le classem
 
 - Une partie sans aucun joueur connecté depuis 30 min est supprimée (ménage toutes les 5 min), et le serveur refuse au-delà de 500 parties.
 - `create_game` et `join_game` renvoient un `token` secret ; `rejoin` exige `{ code, slot, token }` (le prénom ne suffit plus). Le jeton n'apparaît jamais dans `state_update`.
-- Par socket : 20 événements par seconde au plus (sinon « trop de clics ») et 5 créations de partie par 10 min. Paquets limités à 16 Ko.
+- Par socket : 20 événements par seconde au plus (sinon « trop de clics »). Paquets limités à 16 Ko.
+- Par IP : 10 créations de partie par 10 min. L'IP vient de l'en-tête `cf-connecting-ip`, posé par Cloudflare devant Render et impossible à falsifier depuis l'extérieur ; `x-forwarded-for` ne doit pas servir (le client peut y ajouter une fausse IP). En local, sans cet en-tête, c'est l'adresse du socket.

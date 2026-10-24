@@ -23,8 +23,21 @@ const server = http.createServer(app);
 const io = new Server(server, { maxHttpBufferSize: 16 * 1024 }); // nos paquets font quelques centaines d'octets
 
 // Limites anti-abus (modifiables par les tests : des bots jouent plus vite qu'un humain).
-const limits = { eventsPerSecond: 20, gamesPerSocket: 5 };
+const limits = { eventsPerSecond: 20, gamesPerIp: 10 }; // 10 : une classe ou une famille partage souvent une IP
 const CREATE_WINDOW_MS = 10 * 60 * 1000;
+const createdByIp = new Map(); // ip -> dates de création récentes
+
+// Sur Render, Cloudflare pose toujours cf-connecting-ip et refuse qu'un client le falsifie
+// (vérifié en prod) ; x-forwarded-for, lui, garde la valeur envoyée par le client.
+const clientIp = (socket) => socket.handshake.headers['cf-connecting-ip'] || socket.handshake.address;
+
+const recentCreations = (ip, now) => (createdByIp.get(ip) || []).filter((t) => now - t < CREATE_WINDOW_MS);
+function pruneCreations(now = Date.now()) {
+  for (const ip of createdByIp.keys()) {
+    const recent = recentCreations(ip, now);
+    if (recent.length) createdByIp.set(ip, recent); else createdByIp.delete(ip);
+  }
+}
 
 const ERROR_MESSAGES = {
   introuvable: 'Code de partie introuvable.',
@@ -169,14 +182,14 @@ io.on('connection', (socket) => {
     const cleanedName = cleanName(name) || 'Joueur 1';
     const validRel = ['couple', 'siblings', 'friends'].includes(rel) ? rel : 'couple';
 
-    // shortcut: limite par socket (facile à contourner en rouvrant un socket, MAX_GAMES rattrape) ; passer par IP une fois l'hébergeur et son proxy connus.
     const now = Date.now();
-    const recent = (socket.data.created || []).filter((t) => now - t < CREATE_WINDOW_MS);
-    if (recent.length >= limits.gamesPerSocket) return cb(err('trop_de_parties'));
+    const ip = clientIp(socket);
+    const recent = recentCreations(ip, now);
+    if (recent.length >= limits.gamesPerIp) return cb(err('trop_de_parties'));
 
     const game = store.createGame(validRel, cleanedName);
     if (game.error) return cb(err(game.error));
-    socket.data.created = [...recent, now];
+    createdByIp.set(ip, [...recent, now]);
     store.attachSocket(game, 'A', socket.id);
     socket.join(`game:${game.code}`);
     socket.data.code = game.code;
@@ -239,7 +252,7 @@ io.on('connection', (socket) => {
 
 async function start(port) {
   await store.initLeaderboard(); // charge le classement distant avant d'accepter des joueurs
-  setInterval(() => store.sweepGames(), 5 * 60 * 1000).unref(); // unref : ne garde pas le process en vie
+  setInterval(() => { store.sweepGames(); pruneCreations(); }, 5 * 60 * 1000).unref(); // unref : ne garde pas le process en vie
   return new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, () => resolve({
