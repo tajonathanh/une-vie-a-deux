@@ -124,12 +124,12 @@
   }
 
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, ms = 4000) {
     const t = el('toast');
     t.textContent = msg;
     t.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.hidden = true; }, 4000);
+    toastTimer = setTimeout(() => { t.hidden = true; }, ms);
   }
 
   // Envoie une intention ; le bouton reste désactivé jusqu'au prochain state_update.
@@ -435,21 +435,20 @@
     if (!latestState) return;
     const url = location.origin + '/?code=' + latestState.code;
     if (navigator.share) {
-      // annuler le partage rejette la promesse : on l'ignore
-      try { await navigator.share({ title: 'Une vie à deux', text: 'Rejoins ma partie !', url }); } catch (e) { /* annulé */ }
-      return;
+      // annuler le partage (AbortError) est normal ; toute autre erreur -> copie du lien
+      try { await navigator.share({ title: 'Une vie à deux', text: 'Rejoins ma partie !', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
     try {
       await navigator.clipboard.writeText(url);
       toast('Lien copié');
     } catch (e) {
-      toast(url); // copie impossible : on affiche le lien à copier à la main
+      toast(url, 10000); // copie impossible : on affiche le lien à copier à la main
     }
   });
 
   // code valide dans l'URL (?code=...) ou null ; même alphabet que genCode côté serveur
   function inviteCodeFromUrl() {
-    const c = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase();
+    const c = (new URLSearchParams(location.search).get('code') || '').replace(/\s+/g, '').toUpperCase();
     return /^[A-HJKMNP-Z2-9]{6}$/.test(c) ? c : null;
   }
   function prefillInviteCode() {

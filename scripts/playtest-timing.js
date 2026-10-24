@@ -107,8 +107,10 @@ async function main() {
     const i = process.argv.indexOf(name);
     return i > 0 ? Number(process.argv[i + 1]) : def;
   };
-  const games = arg('--games', 20);
-  const seed = arg('--seed', Date.now() % 2 ** 31);
+  const g0 = arg('--games', 20);
+  const games = Number.isInteger(g0) && g0 > 0 ? g0 : 20;
+  const s0 = arg('--seed', Date.now() % 2 ** 31);
+  const seed = Number.isInteger(s0) ? s0 : Date.now() % 2 ** 31;
   const rand = seeded(seed);
 
   const { io } = require('socket.io-client');

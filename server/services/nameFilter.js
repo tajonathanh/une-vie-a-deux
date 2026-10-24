@@ -5,12 +5,13 @@ const WORDS = new Set([
   'con', 'cons', 'conne', 'connes', 'pute', 'putes', 'nazi', 'nazis', 'pd', 'fdp',
   'ntm', 'bite', 'bites', 'cul', 'culs', 'nique', 'niquer', 'tg', 'ass', 'cunt',
   'slut', 'whore', 'dick', 'cock', 'merde', 'zob', 'chienne', 'porc',
+  'pede', 'pedes', 'negre', 'negres', 'negro', 'shit', 'retard',
 ]);
 // >= 5 lettres, sans ambiguité : aussi cherchés en sous-chaîne (shortcut: "nique" exclu, Dominique).
 const LONG = [
   'connard', 'connasse', 'salope', 'salaud', 'encule', 'batard', 'enfoire', 'fuck', 'bitch', 'nigger',
-  'nigga', 'negro', 'hitler', 'pedophile', 'pedale', 'tapette', 'branleur','shit', 'faggot',
-  'retard', 'suceur', 'putain', 'pouffiasse', 'bougnoule', 'youpin', 'sidaique',
+  'nigga', 'hitler', 'pedophile', 'pedale', 'tapette', 'branleur', 'faggot',
+  'suceur', 'putain', 'pouffiasse', 'bougnoule', 'youpin', 'sidaique', 'petasse', 'couille',
 ];
 const LEET = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's' };
 
