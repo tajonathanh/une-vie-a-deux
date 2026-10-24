@@ -8,7 +8,7 @@ const { io } = require('socket.io-client');
 
 const store = require('../server/gameStore');
 const { createLeaderboard } = require('../server/services/leaderboard');
-const { start } = require('../server/index');
+const { start, limits } = require('../server/index');
 
 const lbFile = path.join(os.tmpdir(), `vie-a-deux-e2e-${process.pid}.json`);
 let server;
@@ -16,6 +16,7 @@ let url;
 
 before(async () => {
   store._setLeaderboard(createLeaderboard(lbFile)); // jamais server/runtime/leaderboard.json
+  limits.eventsPerSecond = Infinity; // les bots jouent bien plus vite qu'un humain
   server = await start(0);
   url = `http://localhost:${server.port}`;
 });
@@ -44,7 +45,7 @@ async function pair() {
   assert.equal(created.ok, true);
   const joined = await b.emit('join_game', { name: 'Bob', code: created.code });
   assert.equal(joined.ok, true);
-  return { a, b, code: created.code };
+  return { a, b, code: created.code, tokens: { A: created.token, B: joined.token } };
 }
 
 const tick = () => new Promise((r) => setTimeout(r, 2));
@@ -105,7 +106,7 @@ const nextState = (b) => new Promise((resolve, reject) => {
 });
 
 test('rejoin restores the current event', async () => {
-  const { a, b, code } = await pair();
+  const { a, b, code, tokens } = await pair();
   try {
     // On joue (A normalement, B sans toucher à ses événements) jusqu'à ce que B en ait un en attente.
     const pending = (s) => s.currentEvent || (s.duoEvent && !s.duoEvent.answered);
@@ -117,7 +118,7 @@ test('rejoin restores the current event', async () => {
     assert.ok(pending(prev), 'B doit avoir un événement en attente');
     b.socket.close();
     const b2 = bot();
-    const res = await b2.emit('rejoin', { code, slot: 'B', name: 'Bob' });
+    const res = await b2.emit('rejoin', { code, slot: 'B', token: tokens.B });
     assert.equal(res.ok, true);
     assert.equal(b2.state.turn, prev.turn);
     assert.equal(b2.state.currentEvent?.id, prev.currentEvent?.id);
@@ -129,19 +130,57 @@ test('rejoin restores the current event', async () => {
     assert.equal(b2.state.autre.connected, true);
     b2.socket.close();
     const intrus = bot();
-    const wrong = await intrus.emit('rejoin', { code, slot: 'B', name: 'Intrus' });
+    // Le prénom est visible de tous : il ne suffit plus à prendre la place de quelqu'un.
+    const byName = await intrus.emit('rejoin', { code, slot: 'B', name: 'Bob' });
+    const badToken = await intrus.emit('rejoin', { code, slot: 'B', token: tokens.A });
     intrus.socket.close();
-    assert.equal(wrong.ok, false);
+    assert.equal(byName.ok, false);
+    assert.equal(badToken.ok, false);
   } finally {
     a.socket.close();
   }
 });
 
+test('tokens are never sent in state updates', async () => {
+  const { a, b, tokens } = await pair();
+  try {
+    for (const bt of [a, b]) {
+      const json = JSON.stringify(bt.state);
+      assert.ok(!json.includes(tokens.A) && !json.includes(tokens.B));
+    }
+  } finally {
+    a.socket.close();
+    b.socket.close();
+  }
+});
+
+test('a socket flooding events gets trop_rapide', async () => {
+  const raw = bot();
+  limits.eventsPerSecond = 20;
+  try {
+    const replies = await Promise.all(Array.from({ length: 25 }, () => raw.emit('do_action', {})));
+    assert.equal(replies.filter((r) => r.error === 'Doucement, trop de clics.').length, 5);
+  } finally {
+    limits.eventsPerSecond = Infinity;
+    raw.socket.close();
+  }
+});
+
+test('one socket cannot create more than 5 games in 10 minutes', async () => {
+  const raw = bot();
+  try {
+    for (let i = 0; i < 5; i += 1) assert.equal((await raw.emit('create_game', { name: 'X' })).ok, true);
+    assert.equal((await raw.emit('create_game', { name: 'X' })).error, 'Trop de parties créées, réessaie plus tard.');
+  } finally {
+    raw.socket.close();
+  }
+});
+
 test('late disconnect of the old socket does not kick the rejoined one', async () => {
-  const { a, b, code } = await pair();
+  const { a, b, code, tokens } = await pair();
   const b2 = bot();
   try {
-    assert.equal((await b2.emit('rejoin', { code, slot: 'B', name: 'Bob' })).ok, true);
+    assert.equal((await b2.emit('rejoin', { code, slot: 'B', token: tokens.B })).ok, true);
     b.socket.close(); // l'ancien socket se déconnecte APRÈS la reprise
     await new Promise((r) => setTimeout(r, 100));
     const update = nextState(b2);

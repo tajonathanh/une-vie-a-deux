@@ -1,6 +1,6 @@
 'use strict';
 
-const { customAlphabet } = require('nanoid');
+const { customAlphabet, nanoid } = require('nanoid');
 const {
   REL_LABELS, BODY_STATS, otherSlot, createDuo, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer,
   updateDuoStatus, rollValue,
@@ -18,6 +18,7 @@ const leaderboards = require('./services/leaderboard');
 const ACTIONS_PER_TURN = 3;
 const MAX_AGE = 110;
 const SLOTS = ['A', 'B'];
+const MAX_GAMES = 500; // garde-fou mémoire d'un serveur public
 
 // Alphabet sans caractères ambigus (pas de 0/O, 1/I) : plus fiable à se dicter à l'oral.
 const genCode = customAlphabet('ABCDEFGHJKMNPQRSTUVWXYZ23456789', 6);
@@ -65,6 +66,7 @@ const isDuoCandidate = (event, game) => (event.hasPerspectives
   : isDuoEligible(event, game, null));
 
 function createGame(rel, nom, random = Math.random) {
+  if (games.size >= MAX_GAMES) return { error: 'serveur_plein' };
   let code;
   do {
     code = genCode();
@@ -82,6 +84,8 @@ function createGame(rel, nom, random = Math.random) {
     ending: null, // rempli par finishGame
     players: { A: newPlayer(nom, random), B: null },
     sockets: { A: null, B: null }, // socket.id courant par slot
+    tokens: { A: nanoid(), B: null }, // secret de reprise par slot, jamais envoyé dans l'état
+    emptySince: null, // date depuis laquelle plus aucun joueur n'est connecté
     createdAt: Date.now(),
   };
   games.set(code, game);
@@ -97,6 +101,7 @@ function joinGame(code, nom, random = Math.random) {
   if (!game) return { error: 'introuvable' };
   if (game.players.B) return { error: 'complet' };
   game.players.B = newPlayer(nom, random);
+  game.tokens.B = nanoid();
   game.duo = createDuo(game.rel);
   game.phase = 'playing';
   game.turn = 1;
@@ -107,12 +112,21 @@ function joinGame(code, nom, random = Math.random) {
 function attachSocket(game, slot, socketId) {
   game.sockets[slot] = socketId;
   game.players[slot].connected = true;
+  game.emptySince = null;
 }
 
 function markDisconnected(game, slot) {
   if (game.sockets[slot]) {
     game.players[slot].connected = false;
     game.sockets[slot] = null;
+    if (!SLOTS.some((s) => game.sockets[s])) game.emptySince = Date.now();
+  }
+}
+
+// Une partie sans aucun joueur connecté depuis plus de `ttl` ms est oubliée (finie ou abandonnée).
+function sweepGames(now = Date.now(), ttl = 30 * 60 * 1000) {
+  for (const [code, game] of games) {
+    if (game.emptySince !== null && now - game.emptySince > ttl) games.delete(code);
   }
 }
 
@@ -428,6 +442,8 @@ module.exports = {
   joinGame,
   attachSocket,
   markDisconnected,
+  sweepGames,
+  MAX_GAMES,
   startTurn,
   answerEvent,
   answerDuoEvent,

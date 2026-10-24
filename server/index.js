@@ -18,7 +18,11 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/api/badges', (req, res) => res.json(publicCatalog(store.getContent().badges)));
 
 const server = http.createServer(app);
-const io = new Server(server);
+const io = new Server(server, { maxHttpBufferSize: 16 * 1024 }); // nos paquets font quelques centaines d'octets
+
+// Limites anti-abus (modifiables par les tests : des bots jouent plus vite qu'un humain).
+const limits = { eventsPerSecond: 20, gamesPerSocket: 5 };
+const CREATE_WINDOW_MS = 10 * 60 * 1000;
 
 const ERROR_MESSAGES = {
   introuvable: 'Code de partie introuvable.',
@@ -35,6 +39,9 @@ const ERROR_MESSAGES = {
   evenement_duo_en_attente: "Réponds d'abord à l'événement à deux.",
   plus_d_actions: "Plus d'actions disponibles cette année.",
   action_invalide: 'Action indisponible.',
+  serveur_plein: 'Le serveur est plein, réessaie dans quelques minutes.',
+  trop_rapide: 'Doucement, trop de clics.',
+  trop_de_parties: 'Trop de parties créées, réessaie plus tard.',
 };
 
 function err(code) {
@@ -147,18 +154,34 @@ function intent(socket, apply) {
 }
 
 io.on('connection', (socket) => {
+  // Fenêtre fixe d'une seconde par socket ; au-delà, le paquet est refusé sans être traité.
+  socket.use((packet, next) => {
+    const now = Date.now();
+    if (!socket.data.rate || now - socket.data.rate.start >= 1000) socket.data.rate = { start: now, n: 0 };
+    if (++socket.data.rate.n <= limits.eventsPerSecond) return next();
+    const cb = packet.at(-1);
+    if (typeof cb === 'function') cb(err('trop_rapide'));
+  });
+
   socket.on('create_game', safe(({ name, rel }, cb) => {
     const cleanedName = cleanName(name) || 'Joueur 1';
     const validRel = ['couple', 'siblings', 'friends'].includes(rel) ? rel : 'couple';
 
+    // shortcut: limite par socket (facile à contourner en rouvrant un socket, MAX_GAMES rattrape) ; passer par IP une fois l'hébergeur et son proxy connus.
+    const now = Date.now();
+    const recent = (socket.data.created || []).filter((t) => now - t < CREATE_WINDOW_MS);
+    if (recent.length >= limits.gamesPerSocket) return cb(err('trop_de_parties'));
+
     const game = store.createGame(validRel, cleanedName);
+    if (game.error) return cb(err(game.error));
+    socket.data.created = [...recent, now];
     store.attachSocket(game, 'A', socket.id);
     socket.join(`game:${game.code}`);
     socket.data.code = game.code;
     socket.data.slot = 'A';
 
     broadcastState(game);
-    cb({ ok: true, code: game.code, slot: 'A' });
+    cb({ ok: true, code: game.code, slot: 'A', token: game.tokens.A });
   }));
 
   socket.on('join_game', safe(({ name, code }, cb) => {
@@ -175,15 +198,15 @@ io.on('connection', (socket) => {
     socket.data.slot = 'B';
 
     broadcastState(result.game);
-    cb({ ok: true, code: normalizedCode, slot: 'B' });
+    cb({ ok: true, code: normalizedCode, slot: 'B', token: result.game.tokens.B });
   }));
 
   // Permet de reprendre une partie après un rafraîchissement de page :
-  // le client garde code/slot/nom en local et tente une reconnexion.
-  socket.on('rejoin', safe(({ code, slot, name }, cb) => {
+  // le client garde code/slot/jeton en local et tente une reconnexion.
+  socket.on('rejoin', safe(({ code, slot, token }, cb) => {
     const normalizedCode = (code || '').toString().trim().toUpperCase();
     const game = store.getGame(normalizedCode);
-    if (!game || !['A', 'B'].includes(slot) || game.players[slot]?.nom !== cleanName(name)) {
+    if (!game || !['A', 'B'].includes(slot) || typeof token !== 'string' || game.tokens[slot] !== token) {
       return cb(err('session_invalide'));
     }
     store.attachSocket(game, slot, socket.id);
@@ -213,6 +236,7 @@ io.on('connection', (socket) => {
 });
 
 function start(port) {
+  setInterval(() => store.sweepGames(), 5 * 60 * 1000).unref(); // unref : ne garde pas le process en vie
   return new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, () => resolve({
@@ -228,4 +252,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { start };
+module.exports = { start, limits };

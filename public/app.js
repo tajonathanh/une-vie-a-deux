@@ -76,7 +76,7 @@
       btn.disabled = false;
       btn.textContent = originalText;
       if (!res.ok) { showHomeError(res.error); return; }
-      saveSession({ code: res.code, slot: res.slot, name: name || 'Joueur 1' });
+      saveSession({ code: res.code, slot: res.slot, token: res.token });
       // l'ack arrive après le state_update : ne pas ré-afficher l'attente par-dessus la partie
       if (!latestState) switchScreen('screen-wait');
     };

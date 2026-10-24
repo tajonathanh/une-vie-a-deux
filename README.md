@@ -178,3 +178,9 @@ Les badges sont évalués à la fin de la partie pour chaque joueur, avec les co
 ## Limite actuelle
 
 Les parties sont en mémoire : un redémarrage du serveur les efface. Seul le classement est écrit sur disque.
+
+## Garde-fous (serveur public)
+
+- Une partie sans aucun joueur connecté depuis 30 min est supprimée (ménage toutes les 5 min), et le serveur refuse au-delà de 500 parties.
+- `create_game` et `join_game` renvoient un `token` secret ; `rejoin` exige `{ code, slot, token }` (le prénom ne suffit plus). Le jeton n'apparaît jamais dans `state_update`.
+- Par socket : 20 événements par seconde au plus (sinon « trop de clics ») et 5 créations de partie par 10 min. Paquets limités à 16 Ko.
