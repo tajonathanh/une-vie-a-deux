@@ -19,6 +19,15 @@ npm test   # node --test "test/**/*.test.js"
 
 Les tests couvrent le chargeur de contenu (fixtures valides et cassées dans `test/fixtures/`), les conditions, la mort, les actions, les badges, le score, le classement, les PNJ, la logique de jeu, et un test e2e où deux bots jouent une vie entière jusqu'à la mort des deux. Le test e2e vérifie aussi qu'un double `ready` n'avance pas deux tours.
 
+## Déployer (Render gratuit)
+
+1. Créez une base Upstash Redis gratuite ; copiez l'URL REST et le token.
+2. Poussez `main` sur `github.com/tajonathanh/jeu-test` ; sur Render, *New → Blueprint*, choisissez le dépôt.
+3. Collez les deux valeurs Upstash dans le tableau de bord Render : `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN`.
+4. Créez un moniteur HTTP UptimeRobot sur `https://<app>.onrender.com/healthz`, toutes les 5 min.
+
+Sans ces variables, le classement retombe sur `server/runtime/leaderboard.json`.
+
 ## Déroulement d'une partie
 
 Les deux joueurs ont toujours le même âge. Un tour fait avancer le temps de 6 ans à la naissance (0 → 6), puis de 2 ans (6–17), 1 an (18–29), 2 ans (30–59) et 3 ans (60+). Si un joueur est mort, le pas est doublé. La partie s'arrête quand les deux sont morts ou à 110 ans.
@@ -177,7 +186,7 @@ Les badges sont évalués à la fin de la partie pour chaque joueur, avec les co
 
 ## Limite actuelle
 
-Les parties sont en mémoire : un redémarrage du serveur les efface. Seul le classement est écrit sur disque.
+Les parties sont en mémoire : un redémarrage du serveur les efface. Le classement est écrit sur disque, ou dans Upstash Redis si configuré.
 
 ## Garde-fous (serveur public)
 

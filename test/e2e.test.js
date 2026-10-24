@@ -224,3 +224,9 @@ test('badge catalog hides secrets', async () => {
     if (badge.secret) assert.equal(badge.name, '???');
   }
 });
+
+test('healthz answers ok', async () => {
+  const res = await fetch(`${url}/healthz`);
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), 'ok');
+});

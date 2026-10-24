@@ -16,6 +16,8 @@ const app = express();
 app.use(express.static(path.join(__dirname, '..', 'public')));
 // Catalogue public : jamais les conditions, secrets masqués.
 app.get('/api/badges', (req, res) => res.json(publicCatalog(store.getContent().badges)));
+// Sonde de santé pour Render (healthCheckPath) et UptimeRobot.
+app.get('/healthz', (req, res) => res.send('ok'));
 
 const server = http.createServer(app);
 const io = new Server(server, { maxHttpBufferSize: 16 * 1024 }); // nos paquets font quelques centaines d'octets
