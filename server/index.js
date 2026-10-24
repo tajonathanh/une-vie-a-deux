@@ -253,6 +253,11 @@ if (require.main === module) {
   start(process.env.PORT || 3001).then(({ port }) => {
     console.log(`Une vie à deux — serveur sur http://localhost:${port}`);
   });
+  // Render envoie SIGTERM au déploiement : on laisse finir les écritures Upstash en attente.
+  process.once('SIGTERM', async () => {
+    await store.flushLeaderboard();
+    process.exit(0);
+  });
 }
 
 module.exports = { start, limits };

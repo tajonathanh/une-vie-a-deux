@@ -186,7 +186,7 @@ Les badges sont évalués à la fin de la partie pour chaque joueur, avec les co
 
 ## Limite actuelle
 
-Les parties sont en mémoire : un redémarrage du serveur les efface. Le classement est écrit sur disque, ou dans Upstash Redis si configuré.
+Les parties sont en mémoire : un redémarrage du serveur les efface. Le classement est écrit sur disque, ou dans Upstash Redis si configuré. Pendant un déploiement Render, l'ancienne et la nouvelle instance peuvent brièvement coexister : un score enregistré sur l'ancienne dans cette fenêtre peut être perdu.
 
 ## Garde-fous (serveur public)
 

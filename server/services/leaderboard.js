@@ -24,9 +24,12 @@ function createLeaderboard(filePath, remote) {
       method: 'POST',
       headers: { Authorization: `Bearer ${remote.token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(cmd),
+      signal: AbortSignal.timeout(5000), // un Upstash muet ne doit pas bloquer la file ni le démarrage
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return (await res.json()).result;
+    const body = await res.json();
+    if (body.error) throw new Error(body.error); // Upstash peut répondre 200 avec { error }
+    return body.result;
   }
 
   async function init() {
@@ -56,10 +59,20 @@ function createLeaderboard(filePath, remote) {
 
   function save() {
     if (remote) {
-      if (!remoteWritable) return;
       const json = JSON.stringify(entries); // instantané : la liste peut encore changer avant l'envoi
       // le catch sur chaque maillon : un échec ne casse pas la file
-      queue = queue.then(() => call(['SET', KEY, json])).catch((err) => {
+      queue = queue.then(async () => {
+        if (!remoteWritable) {
+          // Écritures coupées : on ne reprend qu'après avoir relu la liste distante, pour ne rien écraser.
+          const raw = await call(['GET', KEY]);
+          const remoteList = raw === null ? [] : JSON.parse(raw);
+          if (!Array.isArray(remoteList)) throw new Error('valeur distante invalide');
+          entries = remoteList.concat(entries).sort((a, b) => b.score - a.score).slice(0, MAX_ENTRIES);
+          remoteWritable = true;
+          return call(['SET', KEY, JSON.stringify(entries)]);
+        }
+        return call(['SET', KEY, json]);
+      }).catch((err) => {
         console.error('[leaderboard] écriture Upstash impossible :', err.message);
       });
       return;

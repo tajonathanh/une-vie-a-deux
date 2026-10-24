@@ -100,6 +100,32 @@ for (const [name, reply] of [
   });
 }
 
+test('call treats a 200 { error } body as a failure', async () => {
+  const { calls, remote } = fakeUpstash((cmd) => (cmd[0] === 'GET' ? { status: 200, body: { error: 'ERR x' } } : { body: { result: 'OK' } }));
+  const lb = createLeaderboard(tmpFile(), remote);
+  await lb.init();
+  lb.addScore(entry(5));
+  await lb.flush();
+  assert.equal(calls.filter((c) => c.cmd[0] === 'SET').length, 0);
+});
+
+test('writes resume after the store comes back', async () => {
+  let gets = 0;
+  const { calls, remote } = fakeUpstash((cmd) => {
+    if (cmd[0] !== 'GET') return { body: { result: 'OK' } };
+    if ((gets += 1) === 1) throw new Error('ECONNREFUSED');
+    return { body: { result: JSON.stringify([entry(7)]) } };
+  });
+  const lb = createLeaderboard(tmpFile(), remote);
+  await lb.init();
+  lb.addScore(entry(5));
+  await lb.flush();
+  const sets = calls.filter((c) => c.cmd[0] === 'SET');
+  assert.equal(sets.length, 1);
+  assert.deepEqual(JSON.parse(sets[0].cmd[2]).map((e) => e.score), [7, 5]);
+  assert.deepEqual(lb.getTop(10).map((e) => e.score), [7, 5]);
+});
+
 test('a failed save does not stop the next one', async () => {
   let n = 0;
   const { calls, remote } = fakeUpstash((cmd) => {

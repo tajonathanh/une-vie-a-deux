@@ -455,6 +455,7 @@ module.exports = {
   getContent,
   getTopScores: (n) => leaderboard.getTop(n),
   initLeaderboard: () => leaderboard.init(),
+  flushLeaderboard: () => leaderboard.flush(),
   _setContent,
   _setLeaderboard,
 };
