@@ -70,6 +70,8 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px;}
 .error-banner{background:#FFEAEA;border:1.5px solid var(--coral);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;margin-top:14px;animation:shake .4s ease;}
 @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}50%{transform:translateX(4px);}75%{transform:translateX(-2px);}}
 
+.how-to{font-size:14px;line-height:1.5;color:var(--ink-soft);margin:0 0 20px;padding-left:20px;}
+#btn-invite{margin-bottom:18px;}
 .code-display{text-align:center;background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;margin-bottom:18px;position:relative;overflow:hidden;}
 .code-display::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);background-size:220% 100%;animation:sheen 3s ease-in-out infinite;}
 @keyframes sheen{0%{background-position:160% 0;}100%{background-position:-60% 0;}}

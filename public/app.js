@@ -429,11 +429,43 @@
     renderByPhase(state);
   });
 
+  /* ---------------- Lien d'invitation ---------------- */
+  el('btn-invite').addEventListener('click', async () => {
+    if (!latestState) return;
+    const url = location.origin + '/?code=' + latestState.code;
+    if (navigator.share) {
+      // annuler le partage rejette la promesse : on l'ignore
+      try { await navigator.share({ title: 'Une vie à deux', text: 'Rejoins ma partie !', url }); } catch (e) { /* annulé */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('Lien copié');
+    } catch (e) {
+      toast(url); // copie impossible : on affiche le lien à copier à la main
+    }
+  });
+
+  // code valide dans l'URL (?code=...) ou null ; même alphabet que genCode côté serveur
+  function inviteCodeFromUrl() {
+    const c = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase();
+    return /^[A-HJKMNP-Z2-9]{6}$/.test(c) ? c : null;
+  }
+  function prefillInviteCode() {
+    const c = inviteCodeFromUrl();
+    if (!c) return;
+    setMode('join');
+    el('input-code').value = c;
+    el('input-name').focus();
+  }
+
+  if (!loadSession()) prefillInviteCode();
+
   socket.on('connect', () => {
     const session = loadSession();
     if (session) {
       socket.emit('rejoin', session, (res) => {
-        if (!res.ok) clearSession();
+        if (!res.ok) { clearSession(); prefillInviteCode(); }
       });
     }
   });
