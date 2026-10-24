@@ -363,6 +363,7 @@
     }));
     el('final-score').replaceChildren(...(typeof end.score === 'number' ? [h('div', 'score-value', String(end.score)), h('div', 'score-label', 'points')] : []));
     const ri = end.rankInfo;
+    el('share-url').textContent = location.host;
     el('final-rank').textContent = ri ? `Rang ${ri.rank} sur ${ri.total} partie${ri.total > 1 ? 's' : ''}` : '';
     el('final-leaderboard').replaceChildren(...(state.topScores || []).map((e, i) => {
       const r = h('div', 'board-row');
