@@ -59,7 +59,7 @@ function createLeaderboard(filePath, remote) {
 
   function save() {
     if (remote) {
-      const json = JSON.stringify(entries); // instantané : la liste peut encore changer avant l'envoi
+      // Payload construit à l'envoi, jamais avant : un instantané pris plus tôt écraserait la liste fusionnée.
       // le catch sur chaque maillon : un échec ne casse pas la file
       queue = queue.then(async () => {
         if (!remoteWritable) {
@@ -69,9 +69,8 @@ function createLeaderboard(filePath, remote) {
           if (!Array.isArray(remoteList)) throw new Error('valeur distante invalide');
           entries = remoteList.concat(entries).sort((a, b) => b.score - a.score).slice(0, MAX_ENTRIES);
           remoteWritable = true;
-          return call(['SET', KEY, JSON.stringify(entries)]);
         }
-        return call(['SET', KEY, json]);
+        return call(['SET', KEY, JSON.stringify(entries)]);
       }).catch((err) => {
         console.error('[leaderboard] écriture Upstash impossible :', err.message);
       });

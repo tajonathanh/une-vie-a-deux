@@ -79,8 +79,9 @@ test('addScore SETs the full list, in order', async () => {
   await lb.flush();
   const sets = calls.filter((c) => c.cmd[0] === 'SET');
   assert.equal(sets.length, 2);
-  assert.deepEqual(JSON.parse(sets[0].cmd[2]).map((e) => e.score), [1]);
-  assert.deepEqual(JSON.parse(sets[1].cmd[2]).map((e) => e.score), [2, 1]);
+  // payload construit à l'envoi : le premier SET peut déjà contenir les deux scores, le dernier est complet
+  assert.ok(sets.every((s) => Array.isArray(JSON.parse(s.cmd[2]))));
+  assert.deepEqual(JSON.parse(sets.at(-1).cmd[2]).map((e) => e.score), [2, 1]);
   assert.equal(sets[1].cmd[1], 'uvad:leaderboard');
 });
 
@@ -124,6 +125,24 @@ test('writes resume after the store comes back', async () => {
   assert.equal(sets.length, 1);
   assert.deepEqual(JSON.parse(sets[0].cmd[2]).map((e) => e.score), [7, 5]);
   assert.deepEqual(lb.getTop(10).map((e) => e.score), [7, 5]);
+});
+
+test('two saves queued during a failed read keep the remote entries', async () => {
+  let gets = 0;
+  const { calls, remote } = fakeUpstash((cmd) => {
+    if (cmd[0] !== 'GET') return { body: { result: 'OK' } };
+    if ((gets += 1) === 1) throw new Error('ECONNREFUSED');
+    return { body: { result: JSON.stringify([entry(7)]) } };
+  });
+  const lb = createLeaderboard(tmpFile(), remote);
+  await lb.init();
+  lb.addScore(entry(5));
+  lb.addScore(entry(6));
+  await lb.flush();
+  const sets = calls.filter((c) => c.cmd[0] === 'SET').map((c) => JSON.parse(c.cmd[2]).map((e) => e.score));
+  assert.ok(sets.length >= 1);
+  assert.ok(sets.every((s) => s.includes(7)));
+  assert.deepEqual(sets.at(-1), [7, 6, 5]);
 });
 
 test('a failed save does not stop the next one', async () => {
