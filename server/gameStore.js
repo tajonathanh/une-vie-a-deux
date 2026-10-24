@@ -454,6 +454,7 @@ module.exports = {
   replay,
   getContent,
   getTopScores: (n) => leaderboard.getTop(n),
+  initLeaderboard: () => leaderboard.init(),
   _setContent,
   _setLeaderboard,
 };

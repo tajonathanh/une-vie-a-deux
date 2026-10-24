@@ -4,7 +4,19 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { createLeaderboard } = require('../server/services/leaderboard');
+const { createLeaderboard, remoteFromEnv } = require('../server/services/leaderboard');
+
+// Faux Upstash : enregistre les commandes, répond avec `reply(cmd)` ({ status, body }) ou lève si reply lève.
+function fakeUpstash(reply) {
+  const calls = [];
+  const fetch = async (url, opts) => {
+    const cmd = JSON.parse(opts.body);
+    calls.push({ url, auth: opts.headers.Authorization, cmd });
+    const { status = 200, body } = reply(cmd);
+    return { ok: status < 300, status, json: async () => body };
+  };
+  return { calls, remote: { url: 'https://fake.upstash.io', token: 'tok', fetch } };
+}
 
 const tmpFile = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'lb-')), 'lb.json');
 const entry = (score) => ({ names: ['A', 'B'], rel: 'couple', score, date: '2026-10-18' });
@@ -41,4 +53,71 @@ test('percentile', () => {
   const lb2 = createLeaderboard(tmpFile());
   [400, 300, 200].forEach((s) => lb2.addScore(entry(s)));
   assert.equal(lb2.addScore(entry(100)).percentile, 25);
+});
+
+test('init loads entries from Upstash GET', async () => {
+  const { calls, remote } = fakeUpstash(() => ({ body: { result: JSON.stringify([entry(9)]) } }));
+  const lb = createLeaderboard(tmpFile(), remote);
+  await lb.init();
+  assert.deepEqual(calls[0], { url: 'https://fake.upstash.io', auth: 'Bearer tok', cmd: ['GET', 'uvad:leaderboard'] });
+  assert.deepEqual(lb.getTop(10).map((e) => e.score), [9]);
+});
+
+test('init with missing key starts empty', async () => {
+  const { remote } = fakeUpstash(() => ({ body: { result: null } }));
+  const lb = createLeaderboard(tmpFile(), remote);
+  await lb.init();
+  assert.deepEqual(lb.getTop(10), []);
+});
+
+test('addScore SETs the full list, in order', async () => {
+  const { calls, remote } = fakeUpstash(() => ({ body: { result: null } }));
+  const lb = createLeaderboard(tmpFile(), remote);
+  await lb.init();
+  lb.addScore(entry(1));
+  lb.addScore(entry(2));
+  await lb.flush();
+  const sets = calls.filter((c) => c.cmd[0] === 'SET');
+  assert.equal(sets.length, 2);
+  assert.deepEqual(JSON.parse(sets[0].cmd[2]).map((e) => e.score), [1]);
+  assert.deepEqual(JSON.parse(sets[1].cmd[2]).map((e) => e.score), [2, 1]);
+  assert.equal(sets[1].cmd[1], 'uvad:leaderboard');
+});
+
+for (const [name, reply] of [
+  ['network error', () => { throw new Error('ECONNREFUSED'); }],
+  ['bad token (401)', () => ({ status: 401, body: { error: 'Unauthorized' } })],
+  ['value not a JSON array', () => ({ body: { result: '{"oops":1}' } })],
+]) {
+  test(`failed init (${name}) never writes to Upstash`, async () => {
+    const { calls, remote } = fakeUpstash((cmd) => (cmd[0] === 'GET' ? reply() : { body: { result: 'OK' } }));
+    const lb = createLeaderboard(tmpFile(), remote);
+    await lb.init(); // ne doit pas lever
+    lb.addScore(entry(5));
+    await lb.flush();
+    assert.equal(calls.filter((c) => c.cmd[0] === 'SET').length, 0);
+    assert.equal(lb.getTop(10).length, 1);
+  });
+}
+
+test('a failed save does not stop the next one', async () => {
+  let n = 0;
+  const { calls, remote } = fakeUpstash((cmd) => {
+    if (cmd[0] === 'SET' && (n += 1) === 1) throw new Error('blip');
+    return { body: { result: cmd[0] === 'GET' ? null : 'OK' } };
+  });
+  const lb = createLeaderboard(tmpFile(), remote);
+  await lb.init();
+  lb.addScore(entry(1));
+  lb.addScore(entry(2));
+  await lb.flush();
+  assert.equal(calls.filter((c) => c.cmd[0] === 'SET').length, 2);
+});
+
+test('remoteFromEnv needs both variables', () => {
+  assert.equal(remoteFromEnv({ UPSTASH_REDIS_REST_URL: 'https://x' }), undefined);
+  assert.equal(remoteFromEnv({ UPSTASH_REDIS_REST_TOKEN: 't' }), undefined);
+  const r = remoteFromEnv({ UPSTASH_REDIS_REST_URL: 'https://x', UPSTASH_REDIS_REST_TOKEN: 't' }, () => {});
+  assert.equal(r.url, 'https://x');
+  assert.equal(r.token, 't');
 });

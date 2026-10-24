@@ -235,7 +235,8 @@ io.on('connection', (socket) => {
   });
 });
 
-function start(port) {
+async function start(port) {
+  await store.initLeaderboard(); // charge le classement distant avant d'accepter des joueurs
   setInterval(() => store.sweepGames(), 5 * 60 * 1000).unref(); // unref : ne garde pas le process en vie
   return new Promise((resolve, reject) => {
     server.once('error', reject);
