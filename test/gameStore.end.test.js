@@ -161,6 +161,21 @@ test('game finishes when both dead, ending has both obituaries and a duo title',
   assert.equal(e.rankInfo.total, 1);
 });
 
+test('offensive names are masked on the leaderboard only', () => {
+  const lb = createLeaderboard(path.join(os.tmpdir(), `lb-${process.pid}-${Math.random()}.json`));
+  store._setLeaderboard(lb);
+  const game = store.createGame('friends', 'Connard', mid);
+  const g = store.joinGame(game.code, 'Bob', mid).game;
+  for (const s of ['A', 'B']) g.players[s].age = 20;
+  store.doAction(g, 'A', 'sauter', mid);
+  store.doAction(g, 'B', 'sauter', mid);
+  assert.equal(g.phase, 'finished');
+  const newest = lb.getTop(10)[0];
+  assert.equal(newest.names[0], 'Joueur');
+  assert.equal(newest.names[1], 'Bob');
+  assert.equal(g.players.A.nom, 'Connard');
+});
+
 test('obituary age is the age at death', () => {
   const game = newGame(mid);
   store.doAction(game, 'A', 'sauter', mid);

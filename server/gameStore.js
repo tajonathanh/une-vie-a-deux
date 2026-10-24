@@ -14,6 +14,7 @@ const { yearStep, deathProbability, pickDeathCause } = require('./services/death
 const { evaluateBadges } = require('./services/badges');
 const { computeFinalScore } = require('./services/scoring');
 const leaderboards = require('./services/leaderboard');
+const { isOffensive } = require('./services/nameFilter');
 
 const ACTIONS_PER_TURN = 3;
 const MAX_AGE = 110;
@@ -417,7 +418,7 @@ function finishGame(game, random = Math.random) {
   const score = computeFinalScore({ players: [A, B], duo: game.duo, badgeCount: badges.A.length + badges.B.length });
   let rankInfo = null;
   try {
-    rankInfo = leaderboard.addScore({ names: [A.nom, B.nom], rel: game.rel, score, date: new Date().toISOString() });
+    rankInfo = leaderboard.addScore({ names: [A.nom, B.nom].map((n) => (isOffensive(n) ? 'Joueur' : n)), rel: game.rel, score, date: new Date().toISOString() });
   } catch (err) {
     console.error('[leaderboard] ajout impossible :', err.message);
   }
