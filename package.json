@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test": "node --test \"test/**/*.test.js\""
+    "playtest": "node scripts/playtest-timing.js",
+    "test":"node --test \"test/**/*.test.js\""
   },
   "keywords": [],
   "author": "",
