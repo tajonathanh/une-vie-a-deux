@@ -1,0 +1,469 @@
+[
+  {
+    "id": "solo_residence_mimosas",
+    "title": "La résidence Les Mimosas",
+    "description": "La brochure promet « un cadre de vie dynamique ». {moi} visite : il y a un tournoi de belote, une chorale et un résident qui se prend pour le directeur.",
+    "category": "retraite",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 80,
+        "max": 110
+      }
+    },
+    "choices": [
+      {
+        "id": "emmenager",
+        "title": "S'installer dès la semaine prochaine",
+        "description": "Une chambre, un balcon, un bingo le jeudi.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "{moi} gagne le bingo dès le premier jeudi et s'en vante jusqu'au dessert.",
+            "effects": {
+              "bonheur": 6,
+              "argent": 50,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "La chorale manque de basses. {moi} est enrôlé sur-le-champ, sans audition.",
+            "effects": {
+              "bonheur": 4,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "{moi} découvre que le faux directeur a vraiment du pouvoir. Il obtient le meilleur fauteuil.",
+            "effects": {
+              "bonheur": 7,
+              "sante": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "rester",
+        "title": "Rester chez soi, avec ses pantoufles",
+        "description": "Une indépendance qui fait du bruit dans l'escalier.",
+        "effects": {
+          "bonheur": 2,
+          "sante": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_doyen_village",
+    "title": "Le doyen du village",
+    "description": "Le journal local cherche un portrait. {moi} est le plus âgé de la commune, ce qui n'a jamais rapporté autant d'attention.",
+    "category": "celebrite",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 85,
+        "max": 110
+      }
+    },
+    "choices": [
+      {
+        "id": "poser",
+        "title": "Poser devant la mairie",
+        "description": "Une photo, une légende, une postérité.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "La photo fait la une. {moi} est reconnu au marché, et on lui offre des pommes.",
+            "effects": {
+              "celebrite": 5,
+              "bonheur": 5
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le photographe demande de sourire. {moi} sourit si bien qu'il oublie de prendre la photo.",
+            "effects": {
+              "bonheur": 3,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "La photo devient un autocollant. On en trouve sur toutes les boîtes aux lettres du canton.",
+            "effects": {
+              "celebrite": 12,
+              "bonheur": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Faire répondre que « le doyen est en voyage »",
+        "description": "Modeste, et planqué derrière les rideaux.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_souvenirs_enjolives",
+    "title": "Les souvenirs qui grandissent",
+    "description": "{moi} raconte pour la quarantième fois sa traversée à vélo. À chaque version, la montagne gagne cent mètres.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 80,
+        "max": 110
+      }
+    },
+    "choices": [
+      {
+        "id": "raconter",
+        "title": "Raconter l'histoire, avec les dragons cette fois",
+        "description": "Le public est captif, et il n'a pas le choix.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Les petits dorment à moitié, mais l'un d'eux note tout. L'histoire devient un devoir d'école.",
+            "effects": {
+              "bonheur": 5,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Un voisin proteste : il était là, il n'y avait pas de dragon. Dispute courtoise jusqu'au café.",
+            "effects": {
+              "bonheur": 2,
+              "sante": -1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Un éditeur de passage prend des notes. Le livre sort au printemps.",
+            "effects": {
+              "celebrite": 8,
+              "bonheur": 7,
+              "argent": 400
+            }
+          }
+        ]
+      },
+      {
+        "id": "taire",
+        "title": "Se taire et sourire mystérieusement",
+        "description": "On dira que {moi} a des secrets.",
+        "effects": {
+          "bonheur": 1,
+          "celebrite": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_arriere_petit_enfant",
+    "title": "Le premier arrière-petit-enfant",
+    "description": "On pose un bébé dans les bras de {moi}. Il pèse trois kilos et regarde {moi} comme un monument historique.",
+    "category": "famille",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 80,
+        "max": 110
+      }
+    },
+    "choices": [
+      {
+        "id": "bercer",
+        "title": "Le bercer en chantant",
+        "description": "Le répertoire est vaste, mais bancal.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Le bébé fait un rot de contentement. Toute la famille y voit un signe.",
+            "effects": {
+              "bonheur": 8,
+              "sante": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "{moi} s'endort avec le bébé dans les bras. Les parents les bordent tous les deux.",
+            "effects": {
+              "bonheur": 6
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Le bébé attrape un doigt de {moi} et ne le lâche plus. {moi} pleure de bonheur dans son foulard.",
+            "effects": {
+              "bonheur": 12,
+              "sante": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "passer",
+        "title": "Le rendre vite à ses parents",
+        "description": "Un geste de prudence, ou de lunettes introuvables.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_assistant_vocal",
+    "title": "L'enceinte qui répond",
+    "description": "La famille a offert à {moi} une enceinte connectée. {moi} lui parle comme à un ancien camarade de régiment.",
+    "category": "vie",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 80,
+        "max": 110
+      }
+    },
+    "choices": [
+      {
+        "id": "discuter",
+        "title": "Lui demander son avis sur tout",
+        "description": "Elle répond, à peu près.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "L'enceinte propose une recette de gratin. {moi} la corrige, elle s'excuse.",
+            "effects": {
+              "bonheur": 4,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Elle comprend « commander mille oignons ». Un camion arrive jeudi.",
+            "effects": {
+              "argent": -150,
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "{moi} lui apprend la belote. Elle perd, et demande une revanche tous les soirs.",
+            "effects": {
+              "bonheur": 7,
+              "intelligence": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "tiroir",
+        "title": "La ranger au fond du tiroir",
+        "description": "Elle s'y tient mal, mais elle s'y tient.",
+        "effects": {
+          "bonheur": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_course_deambulateurs",
+    "title": "La course de déambulateurs",
+    "description": "La résidence organise la grande course du printemps. Les déambulateurs sont gonflés à bloc et les paris sont ouverts.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 80,
+        "max": 105
+      }
+    },
+    "causeMort": "Virage fatal lors de la course de déambulateurs",
+    "choices": [
+      {
+        "id": "courir",
+        "title": "Prendre le départ avec un déambulateur customisé",
+        "description": "⚠️ 3 % de mourir. Le virage de la salle à manger est traître.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "{moi} franchit la ligne dernier, mais acclamé, sous les serpentins du personnel.",
+            "effects": {
+              "bonheur": 7,
+              "sante": -1,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le déambulateur dérape dans le virage. {moi} finit dans le buffet, indemne et fier.",
+            "effects": {
+              "bonheur": 4,
+              "sante": -3
+            }
+          },
+          {
+            "weight": 22,
+            "text": "{moi} gagne la course en abusant des raccourcis. Le jury ferme les yeux, le trophée est en plastique.",
+            "effects": {
+              "bonheur": 9,
+              "celebrite": 4,
+              "argent": 100
+            }
+          },
+          {
+            "weight": 3,
+            "text": "Le virage de la salle à manger est le dernier de {moi}.",
+            "effects": {
+              "mort": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "arbitrer",
+        "title": "Tenir le chronomètre et les paris",
+        "description": "Une vocation tardive pour la finance.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "{moi} encaisse les commissions en nougats et en rires.",
+            "effects": {
+              "bonheur": 4,
+              "argent": 40
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Un parieur conteste. Le chronomètre de {moi} avait une heure de retard.",
+            "effects": {
+              "bonheur": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_lunettes_introuvables",
+    "title": "Les lunettes introuvables",
+    "description": "{moi} cherche ses lunettes depuis une heure. Il les cherche, d'ailleurs, avec ses lunettes de rechange.",
+    "category": "sante",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 80,
+        "max": 110
+      }
+    },
+    "choices": [
+      {
+        "id": "fouiller",
+        "title": "Retourner tout le salon",
+        "description": "Un inventaire méthodique, enfin presque.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Elles étaient dans le frigo, à côté du beurre. Elles sont très fraîches.",
+            "effects": {
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Elles étaient sur le nez. Le chat a tout vu et ne dira rien.",
+            "effects": {
+              "bonheur": 2,
+              "intelligence": -1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Sous le canapé, {moi} retrouve aussi une pièce de 1962 et deux dominos manquants.",
+            "effects": {
+              "bonheur": 6,
+              "argent": 60
+            }
+          }
+        ]
+      },
+      {
+        "id": "demander",
+        "title": "Appeler un petit-fils pour qu'il cherche",
+        "description": "Une logistique familiale bien rodée.",
+        "effects": {
+          "bonheur": 1,
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_secret_longevite",
+    "title": "Le secret de la longévité",
+    "description": "Une jeune journaliste tend un micro à {moi} : « Quel est votre secret pour vivre aussi longtemps ? » Le salon retient son souffle.",
+    "category": "celebrite",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 80,
+        "max": 110
+      }
+    },
+    "choices": [
+      {
+        "id": "sincere",
+        "title": "Répondre honnêtement : une sieste, un verre de rouge",
+        "description": "Simple, efficace, impossible à vérifier.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "L'interview devient virale. Le rouge, lui, reçoit des remerciements du syndicat des vignerons.",
+            "effects": {
+              "celebrite": 6,
+              "bonheur": 5
+            }
+          },
+          {
+            "weight": 40,
+            "text": "La journaliste note « sieste » trois fois. La sieste sera créditée dans le titre.",
+            "effects": {
+              "celebrite": 3,
+              "bonheur": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "inventer",
+        "title": "Citer un légume exotique inventé sur place",
+        "description": "Le « kornichon sauvage », très rare.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Les supermarchés manquent de kornichons sauvages. {moi} reçoit un panier de remerciements.",
+            "effects": {
+              "celebrite": 4,
+              "bonheur": 4,
+              "argent": 200
+            }
+          },
+          {
+            "weight": 50,
+            "text": "Un botaniste vérifie : le kornichon sauvage n'existe pas. Son courrier est cinglant.",
+            "effects": {
+              "celebrite": 2,
+              "bonheur": -3
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

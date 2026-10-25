@@ -1,0 +1,51 @@
+{
+  "id": "rdm_colis_mauvaise_adresse",
+  "title": "Un colis destiné à quelqu'un d'autre atterrit devant votre porte.",
+  "description": "Le nom n'est pas le vôtre, l'adresse non plus, mais le carton est étonnamment lourd.",
+  "category": "random",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 18
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "advienne",
+      "title": "Advienne que pourra",
+      "description": "on verra bien ce que le sort décide",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous le rapportez à son destinataire, qui vous offre un café et un carnet de timbres.",
+          "effects": {
+            "bonheur": 3,
+            "argent": 20
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Vous l'ouvrez par erreur. Un nain de jardin vous regarde, mécontent. Vous le renvoyez avec des excuses.",
+          "effects": {
+            "bonheur": 1,
+            "celebrite": 1
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Le destinataire est introuvable. Le nain de jardin reste dans le salon, à son aise, et la facture de transport suit.",
+          "effects": {
+            "bonheur": 2,
+            "argent": -30
+          }
+        }
+      ],
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "solo"
+}

@@ -114,5 +114,102 @@
         }
       }
     ]
+  },
+  {
+    "id": "bonne_conduite",
+    "menu": "prison",
+    "title": "Soigner sa conduite",
+    "description": "Un sourire, un « bonjour » aux gardiens, une plante verte pour l'ambiance.",
+    "outcomes": [
+      {
+        "weight": 50,
+        "text": "{moi} salue tout le monde, y compris la caméra. Le directeur le signale dans un rapport.",
+        "effects": {
+          "bonheur": 2,
+          "prison": -1
+        }
+      },
+      {
+        "weight": 35,
+        "text": "Une semaine de bonne conduite. Personne n'a rien remarqué, sauf le chat de la prison.",
+        "effects": {
+          "bonheur": 1
+        }
+      },
+      {
+        "weight": 15,
+        "text": "Le directeur est ému par la plante. {moi} est cité en exemple devant la commission.",
+        "effects": {
+          "bonheur": 5,
+          "prison": -2,
+          "celebrite": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "ecrire_memoires",
+    "menu": "prison",
+    "title": "Écrire ses mémoires",
+    "description": "Un stylo, un cahier de cantine et beaucoup à raconter (et à embellir).",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} remplit cent pages. Quatre-vingt-dix sont le menu de la cantine.",
+        "effects": {
+          "intelligence": 2,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le cahier est confisqué : « contenu trop fidèle ». {moi} recommence de mémoire.",
+        "effects": {
+          "bonheur": -2,
+          "intelligence": 1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Une maison d'édition flaire le bon filon. Le livre fait un tabac chez les lecteurs en liberté.",
+        "effects": {
+          "celebrite": 8,
+          "argent": 500,
+          "bonheur": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "tournoi_cartes",
+    "menu": "prison",
+    "title": "Organiser un tournoi de cartes",
+    "description": "Une monnaie en cigarettes, un arbitre qui triche.",
+    "outcomes": [
+      {
+        "weight": 50,
+        "text": "{moi} gagne trois parties, deux amitiés et un paquet de biscuits.",
+        "effects": {
+          "bonheur": 4,
+          "argent": 20
+        }
+      },
+      {
+        "weight": 35,
+        "text": "On accuse {moi} de tricher. {moi} est innocent, ce qui surprend tout le monde.",
+        "effects": {
+          "bonheur": -3
+        }
+      },
+      {
+        "weight": 15,
+        "text": "La finale se joue contre le directeur. {moi} perd exprès. Une faveur lui est accordée.",
+        "effects": {
+          "bonheur": 5,
+          "celebrite": 2,
+          "prison": -1
+        }
+      }
+    ]
   }
 ]

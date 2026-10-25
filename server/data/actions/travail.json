@@ -1139,5 +1139,200 @@
         }
       }
     ]
+  },
+  {
+    "id": "argent_de_poche",
+    "menu": "travail",
+    "title": "Gagner son argent de poche",
+    "description": "Ranger sa chambre, vider le lave-vaisselle, sourire en espérant la monnaie.",
+    "conditions": {
+      "age": {
+        "min": 6,
+        "max": 11
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} range sa chambre. Les jouets sont alignés, les chaussettes toujours sous le lit. Deux euros.",
+        "effects": {
+          "argent": 2,
+          "bonheur": 2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Le lave-vaisselle est vidé, mais pas à la bonne place. Le contrat est renégocié à la baisse.",
+        "effects": {
+          "argent": 1,
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "La grand-mère trouve que {moi} travaille trop bien. Elle double la prime.",
+        "effects": {
+          "argent": 10,
+          "bonheur": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "vendre_dessins",
+    "menu": "travail",
+    "title": "Vendre ses dessins devant la maison",
+    "description": "Un carton en guise de table, un prix en bonbons.",
+    "conditions": {
+      "age": {
+        "min": 6,
+        "max": 11
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{moi} vend trois dessins à ses oncles. Ils les accrochent par politesse.",
+        "effects": {
+          "argent": 5,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 35,
+        "text": "Il pleut. Les dessins fondent. {moi} vend les restes en « œuvres abstraites ».",
+        "effects": {
+          "argent": 1,
+          "bonheur": -2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Un passant achète tout le stock en disant « je reviens dans vingt ans ». Il a la tête de quelqu'un qui reviendra.",
+        "effects": {
+          "argent": 15,
+          "celebrite": 2,
+          "bonheur": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "baby_sitting",
+    "menu": "travail",
+    "title": "Faire du baby-sitting",
+    "description": "Deux gamins, un canapé, un mot de passe pour la télé.",
+    "conditions": {
+      "age": {
+        "min": 13,
+        "max": 17
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{moi} lit une histoire. Les enfants s'endorment, {moi} aussi. Les parents rentrent à minuit, ravis.",
+        "effects": {
+          "argent": 40,
+          "bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "Les enfants ont négocié le coucher à 23 h. {moi} a signé sans lire.",
+        "effects": {
+          "argent": 25,
+          "bonheur": -3,
+          "sante": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Le plus petit apprend à dire « merci {moi} ». Les parents ajoutent une prime et un gâteau.",
+        "effects": {
+          "argent": 80,
+          "bonheur": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "laver_voitures",
+    "menu": "travail",
+    "title": "Laver les voitures du quartier",
+    "description": "Un seau, une éponge et une affiche écrite au feutre.",
+    "conditions": {
+      "age": {
+        "min": 12,
+        "max": 17
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{moi} lave quatre voitures en une matinée. Le voisin l'invite à revenir, mais pas pour la sienne.",
+        "effects": {
+          "argent": 30,
+          "bonheur": 2,
+          "sante": 1
+        }
+      },
+      {
+        "weight": 35,
+        "text": "Le tuyau se retourne et {moi} lave surtout {moi}. La voiture du boulanger reste sale.",
+        "effects": {
+          "argent": 10,
+          "bonheur": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Un client est si content qu'il laisse un billet de 50 euros et un dessin de sa propre voiture.",
+        "effects": {
+          "argent": 60,
+          "bonheur": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "job_ete",
+    "menu": "travail",
+    "title": "Décrocher un job d'été",
+    "description": "Plage, glacier ou caisse de supermarché : on prend ce qui vient.",
+    "conditions": {
+      "age": {
+        "min": 16,
+        "max": 17
+      }
+    },
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{moi} vend des glaces tout l'été. Il connaît désormais trente parfums et une collègue.",
+        "effects": {
+          "argent": 450,
+          "bonheur": 4
+        }
+      },
+      {
+        "weight": 35,
+        "text": "{moi} range des rayons. Il y apprend que les boîtes de conserve font un bruit de mur qui s'écroule.",
+        "effects": {
+          "argent": 300,
+          "bonheur": -1,
+          "sante": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Le patron adore {moi} : prime, contrat renouvelé et photo encadrée au fond de la boutique.",
+        "effects": {
+          "argent": 700,
+          "bonheur": 6,
+          "celebrite": 1
+        }
+      }
+    ]
   }
 ]

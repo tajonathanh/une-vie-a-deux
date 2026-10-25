@@ -1,0 +1,303 @@
+[
+  {
+    "id": "solo_prison_atelier",
+    "title": "L'atelier de réinsertion",
+    "description": "Le directeur a lancé un atelier de paniers en osier. Le slogan est « Tresser son avenir ». Personne n'a la moindre idée de ce qu'est l'osier.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "tresser",
+        "title": "S'inscrire et tresser sérieusement",
+        "description": "Un panier par jour, une dignité par panier.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Le panier est droit et même solide. Le directeur le garde pour son pique-nique.",
+            "effects": {
+              "bonheur": 4,
+              "intelligence": 1,
+              "argent": 30
+            }
+          },
+          {
+            "weight": 35,
+            "text": "{moi} tresse un panier fermé de partout. Il est inutilisable, mais admirable.",
+            "effects": {
+              "bonheur": 2,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Un styliste de passage commande cent paniers. {moi} devient « artisan » dans la presse.",
+            "effects": {
+              "bonheur": 7,
+              "celebrite": 5,
+              "argent": 300
+            }
+          }
+        ]
+      },
+      {
+        "id": "secher",
+        "title": "Sécher l'atelier pour faire la sieste",
+        "description": "La seule activité qui ne demande pas de matériel.",
+        "effects": {
+          "bonheur": 1,
+          "sante": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_spectacle",
+    "title": "Le spectacle de fin d'année",
+    "description": "Le directeur a décidé d'organiser un grand spectacle dans la cour. Au programme : magie, chorale et un numéro de claquettes en chaussures de sécurité.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "monter",
+        "title": "Monter sur scène avec un numéro de magie",
+        "description": "Un foulard, une carte, un grand sourire.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "{moi} fait disparaître une carte. Elle réapparaît dans la poche du directeur, qui applaudit sans s'en rendre compte.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 3
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Le tour rate : la colombe était un pigeon, et il va directement sur le chapeau du public.",
+            "effects": {
+              "bonheur": 1,
+              "celebrite": 2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Le numéro est filmé par l'aumônier. La vidéo fait le tour du pays pénitentiaire.",
+            "effects": {
+              "celebrite": 8,
+              "bonheur": 7
+            }
+          }
+        ]
+      },
+      {
+        "id": "public",
+        "title": "Rester au premier rang et applaudir fort",
+        "description": "Un public, ça se mérite.",
+        "effects": {
+          "bonheur": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_potager",
+    "title": "Le potager de la cour",
+    "description": "Un coin de la cour, quatre bacs de terre et une pancarte « Ne pas piétiner les radis ». {moi} est volontaire, comme tout le monde puisque c'est ça ou la sieste.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "jardiner",
+        "title": "Planter des radis avec amour",
+        "description": "Un début de vie meilleure, en rangs serrés.",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "Les radis poussent, un peu tordus. Le cuisinier en fait une salade que personne ne regrette.",
+            "effects": {
+              "bonheur": 4,
+              "sante": 2
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Un pigeon déterre tout pendant la nuit. {moi} accuse le pigeon, qui n'a jamais été jugé.",
+            "effects": {
+              "bonheur": -2
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Un des radis atteint la taille d'un ballon. Le journal local vient le photographier.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "pietiner",
+        "title": "Piétiner les radis, par principe",
+        "description": "Les pancartes, ça se contredit.",
+        "effects": {
+          "bonheur": 1,
+          "prison": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_greve_desserts",
+    "title": "La grève des desserts",
+    "description": "Ce midi, la cantine a oublié le dessert. Une rumeur court dans les couloirs, des cuillères tapent sur les plateaux, et un codétenu monte sur un banc.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "rejoindre",
+        "title": "Rejoindre le mouvement, cuillère en main",
+        "description": "Une cause noble, ou presque.",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "Le directeur cède : yaourt pour tous, lundi. {moi} est salué comme un héros.",
+            "effects": {
+              "bonheur": 6,
+              "celebrite": 3
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Le mouvement se dissout quand le dessert arrive. Il n'avait pas de revendications précises.",
+            "effects": {
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 15,
+            "text": "On retient {moi} comme meneur. Un an de plus pour avoir crié trop fort.",
+            "effects": {
+              "bonheur": -4,
+              "prison": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "mediateur",
+        "title": "Négocier entre le directeur et les cuillères",
+        "description": "Un talent diplomatique insoupçonné.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "{moi} obtient un compromis : un biscuit et un soupir collectif.",
+            "effects": {
+              "bonheur": 3,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Chaque camp l'accuse d'être de l'autre. {moi} mange son dessert seul.",
+            "effects": {
+              "bonheur": -2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_prison_courrier",
+    "title": "Une lettre pour {moi}",
+    "description": "Le courrier est rare, ici. Cette fois, l'enveloppe est parfumée et l'écriture très appliquée. Quelqu'un s'est découvert une passion pour les détenus.",
+    "category": "prison",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 14,
+        "max": 110
+      },
+      "prison": {
+        "min": 1
+      }
+    },
+    "choices": [
+      {
+        "id": "repondre",
+        "title": "Répondre avec un poème",
+        "description": "Quelques alexandrins, beaucoup de tendresse.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "Le correspondant répond par un autre poème. La correspondance devient le meilleur moment de la semaine.",
+            "effects": {
+              "bonheur": 7,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "Le correspondant est le releveur de compteurs. Il cherchait le bon bâtiment.",
+            "effects": {
+              "bonheur": -1,
+              "celebrite": 1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "Le poème est publié dans une revue de poésie carcérale. {moi} gagne un lectorat.",
+            "effects": {
+              "celebrite": 6,
+              "bonheur": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "jeter",
+        "title": "La glisser sous le matelas sans la lire",
+        "description": "On ne sait jamais.",
+        "effects": {
+          "bonheur": 1
+        }
+      }
+    ]
+  }
+]

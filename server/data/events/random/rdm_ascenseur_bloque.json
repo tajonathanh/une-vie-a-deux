@@ -1,0 +1,50 @@
+{
+  "id": "rdm_ascenseur_bloque",
+  "title": "L'ascenseur s'arrête entre deux étages, et un inconnu se met à chanter.",
+  "description": "Pas de réseau, un bouton qui ne répond plus, et un baryton amateur en guise de compagnie.",
+  "category": "random",
+  "tone": "drole",
+  "conditions": {
+    "age": {
+      "min": 18
+    }
+  },
+  "probabilities": {
+    "weight": 1
+  },
+  "choices": [
+    {
+      "id": "advienne",
+      "title": "Advienne que pourra",
+      "description": "on verra bien ce que le sort décide",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous finissez par chanter en chœur. Les pompiers applaudissent à l'ouverture.",
+          "effects": {
+            "bonheur": 4,
+            "celebrite": 1
+          }
+        },
+        {
+          "weight": 1,
+          "text": "L'attente dure deux heures. Le baryton connaît quatre chansons et les rejoue en boucle.",
+          "effects": {
+            "bonheur": -2
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Les pompiers arrivent avec une caméra. Vous passez au journal de 20 h, de dos.",
+          "effects": {
+            "celebrite": 3,
+            "bonheur": 2
+          }
+        }
+      ],
+      "nextEvents": []
+    }
+  ],
+  "nextEvents": [],
+  "target": "solo"
+}

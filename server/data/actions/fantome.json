@@ -122,5 +122,158 @@
         "notifyOther": "reaction_apparition_repas"
       }
     ]
+  },
+  {
+    "id": "cacher_cles",
+    "menu": "fantome",
+    "title": "Cacher les clés de {autre}",
+    "description": "Un grand classique des fantômes, et des grands-parents.",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "{autre} cherche ses clés pendant une heure. Elles étaient dans le frigo. {moi} jubile.",
+        "effects": {
+          "autre.bonheur": -2
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{autre} retrouve ses clés en dix minutes et accuse le chat. Le chat est innocent.",
+        "effects": {
+          "autre.bonheur": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "{autre} rate son bus à cause des clés. Le bus a eu un accident. Merci, fantôme.",
+        "effects": {
+          "autre.bonheur": 4,
+          "autre.sante": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "message_buee",
+    "menu": "fantome",
+    "title": "Écrire un message sur la buée du miroir",
+    "description": "Un « je pense à toi », ou un « tu as une tache sur le menton ».",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "« Courage » apparaît sur le miroir. {autre} sourit, essuie et se sent un peu moins seul.",
+        "effects": {
+          "autre.bonheur": 4
+        }
+      },
+      {
+        "weight": 35,
+        "text": "{autre} lit « Cour… » et part courir. Il tombe en chemin.",
+        "effects": {
+          "autre.bonheur": -1,
+          "autre.sante": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "« Tu es beau » : {autre} prend confiance et ressort cinq centimètres plus grand.",
+        "effects": {
+          "autre.apparence": 4,
+          "autre.bonheur": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "veiller_sur",
+    "menu": "fantome",
+    "title": "Veiller sur {autre} pendant la nuit",
+    "description": "Un fantôme discret, peu bruyant, très protecteur.",
+    "outcomes": [
+      {
+        "weight": 65,
+        "text": "{moi} chasse un cauchemar. {autre} dort comme un bébé et se réveille de bonne humeur.",
+        "effects": {
+          "autre.sante": 3,
+          "autre.bonheur": 3
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} s'endort aussi, ce qui est gênant pour un fantôme. {autre} se réveille en forme quand même.",
+        "effects": {
+          "autre.sante": 1
+        }
+      },
+      {
+        "weight": 5,
+        "text": "{moi} repousse un cambrioleur d'un grand « bouh ». La police veut remercier le courageux, sans le trouver.",
+        "effects": {
+          "autre.bonheur": 6,
+          "autre.celebrite": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "reparer_wifi",
+    "menu": "fantome",
+    "title": "Réparer le wifi de {autre}",
+    "description": "Passer dans les câbles, ça se fait, et ça chatouille.",
+    "outcomes": [
+      {
+        "weight": 60,
+        "text": "Le voyant redevient vert. {autre} crie « ça marche ! » à personne en particulier.",
+        "effects": {
+          "autre.bonheur": 4
+        }
+      },
+      {
+        "weight": 30,
+        "text": "{moi} traverse le routeur, qui plante. {autre} le redémarre pendant deux heures en maudissant les dieux.",
+        "effects": {
+          "autre.bonheur": -1
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Le wifi marche tellement bien que {autre} télécharge un film en trois secondes et en pleure d'émotion.",
+        "effects": {
+          "autre.bonheur": 6,
+          "autre.intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "concert_spectral",
+    "menu": "fantome",
+    "title": "Donner un concert spectral dans le grenier",
+    "description": "Des chaînes en percussion, des plaintes en chœur. Public : un seul, mal réveillé.",
+    "outcomes": [
+      {
+        "weight": 55,
+        "text": "{autre} applaudit à minuit, sans trop savoir pourquoi. Il réclame un bis.",
+        "effects": {
+          "autre.bonheur": 3,
+          "autre.celebrite": 1
+        }
+      },
+      {
+        "weight": 35,
+        "text": "{autre} appelle le syndic. Le syndic répond : « Ça doit être le chauffe-eau. »",
+        "effects": {
+          "autre.bonheur": -2
+        }
+      },
+      {
+        "weight": 10,
+        "text": "Un voisin enregistre le concert et le poste. « Le fantôme du grenier » dépasse un million de vues.",
+        "effects": {
+          "autre.celebrite": 8,
+          "autre.bonheur": 4
+        }
+      }
+    ]
   }
 ]

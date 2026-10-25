@@ -1,0 +1,125 @@
+[
+  {
+    "id": "solo_distributeur_generos",
+    "title": "Le distributeur trop généreux",
+    "description": "Le distributeur de billets crache des billets, puis d'autres, puis un ticket « merci de votre fidélité ». {moi} compte 500 euros de trop.",
+    "category": "crime",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 18,
+        "max": 59
+      }
+    },
+    "choices": [
+      {
+        "id": "garder",
+        "title": "Les garder, sans regarder la caméra",
+        "description": "La fortune sourit à ceux qui se couvrent le visage.",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "Le débit est corrigé à la fin du mois. {moi} a eu le temps de dîner trois fois.",
+            "effects": {
+              "argent": 80,
+              "bonheur": 3
+            }
+          },
+          {
+            "weight": 40,
+            "text": "La banque appelle dès le lendemain. {moi} rend tout, plus une amende pour l'avoir gardé.",
+            "effects": {
+              "argent": -150,
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 15,
+            "text": "La banque se trompe de nouveau, dans le bon sens, et ne le remarque jamais.",
+            "effects": {
+              "argent": 500,
+              "bonheur": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "rapporter",
+        "title": "Rapporter les billets au guichet",
+        "description": "Une honnêteté qui fait de la peine à tout le monde.",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "Le banquier remercie {moi} d'une poignée de main molle et d'un stylo publicitaire.",
+            "effects": {
+              "bonheur": 2
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Le conseiller, ému, propose à {moi} un livret très avantageux. {moi} le prend.",
+            "effects": {
+              "bonheur": 4,
+              "argent": 100
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solo_montre_trottoir",
+    "title": "La montre de luxe à vingt euros",
+    "description": "Un homme en imperméable ouvre son manteau : douze montres, toutes « authentiques », toutes à vingt euros. Il a une tête de fraudeur, mais une très belle voix.",
+    "category": "crime",
+    "target": "solo",
+    "conditions": {
+      "age": {
+        "min": 20,
+        "max": 59
+      }
+    },
+    "choices": [
+      {
+        "id": "acheter",
+        "title": "En acheter une, pour le style",
+        "description": "Les bonnes affaires se saisissent. Surtout sur un trottoir.",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "La montre s'arrête le soir même. {moi} la porte quand même : elle donne l'heure juste deux fois par jour.",
+            "effects": {
+              "argent": -20,
+              "bonheur": 1,
+              "apparence": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "Les gendarmes confisquent la montre, notent le nom de {moi} et rendent un sourire poli.",
+            "effects": {
+              "argent": -20,
+              "bonheur": -3
+            }
+          },
+          {
+            "weight": 15,
+            "text": "La montre est vraie. Le vendeur est un horloger sans le savoir. {moi} la revend à un expert.",
+            "effects": {
+              "argent": 900,
+              "bonheur": 8
+            }
+          }
+        ]
+      },
+      {
+        "id": "refuser",
+        "title": "Décliner, il y a une odeur de plastique",
+        "description": "La prudence est la mère de l'ennui.",
+        "effects": {
+          "intelligence": 1
+        }
+      }
+    ]
+  }
+]
