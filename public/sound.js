@@ -20,7 +20,8 @@ const MUSIC_VOLUME = 0.035; // l'ambiance reste bien plus basse que les effets
     return ctx;
   }
   // Les navigateurs bloquent l'audio avant un geste : on réveille le contexte au premier.
-  function unlock() { const c = audio(); if (c && c.state === 'suspended') c.resume().catch(() => {}); }
+  // Au réveil, on relance l'ambiance si la partie en cours en attendait un geste.
+  function unlock() { const c = audio(); if (c && c.state === 'suspended') c.resume().then(sync).catch(() => {}); }
   ['pointerdown', 'keydown'].forEach((e) => document.addEventListener(e, unlock, { passive: true }));
 
   /* ---------- Effets ---------- */
@@ -69,7 +70,7 @@ const MUSIC_VOLUME = 0.035; // l'ambiance reste bien plus basse que les effets
 
   function padUp() {
     const c = audio();
-    if (!c || pad || document.hidden) return;
+    if (!c || pad || document.hidden || c.state !== 'running') return; // suspendu : on attend le premier geste (unlock)
     const master = c.createGain(), filter = c.createBiquadFilter();
     filter.type = 'lowpass'; filter.frequency.value = 600;
     master.gain.setValueAtTime(0.0001, c.currentTime);
@@ -123,7 +124,7 @@ const MUSIC_VOLUME = 0.035; // l'ambiance reste bien plus basse que les effets
     musBtn.setAttribute('aria-pressed', String(prefs.musicOn));
   }
   render();
-  document.body.appendChild(bar);
+  document.body.prepend(bar); // premier dans l'ordre de tabulation
 
   window.playSound = playSound;
   window.startMusic = startMusic;
