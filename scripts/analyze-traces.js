@@ -1,14 +1,55 @@
 'use strict';
 // Analyse des traces de parties (simulation, fichier ou Upstash) : voir spec §2.
-// Usage : npm run analyze -- (--sim f.json | --file f.jsonl | --live [--days N]) [--json]
+// Usage : npm run analyze -- (--sim f.json | --file f.jsonl | --live [--days N]) [--json | --list]
 const fs = require('fs');
 const { loadContent } = require('../server/services/contentLoader');
 const { fitsBand, BANDS } = require('./event-coverage');
+const { percentile } = require('./playtest-timing');
 
 const DEFAULTS = { fakeMin: 30, fakeShare: 0.85, overuse: 1.5 };
 const bandOf = (age) => (BANDS.find((b) => age >= b.lo && age <= b.hi) || BANDS[BANDS.length - 1]).label;
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
 const round1 = (x) => Math.round(x * 10) / 10;
+const DEATH_BANDS = [['0-17', 0, 17], ['18-29', 18, 29], ['30-59', 30, 59], ['60-79', 60, 79], ['80+', 80, Infinity]];
+
+// Mesures de preuve (problèmes 1, 3) : seulement avec des instantanés (simulation). Sinon null.
+function proofMetrics(traces, content) {
+  let turns = 0; let soloTurns = 0; let ms = 0; let soloMs = 0; let shared = 0;
+  const deaths = []; const est = [];
+  const solo = new Set(content.events.filter((e) => (e.target || 'solo') === 'solo').map((e) => e.id));
+  for (const t of traces) {
+    const byTurn = new Map(); // tour -> { A: vivant, B: vivant, a: âge }
+    for (const sn of t.snapshots) {
+      const x = byTurn.get(sn.t) || { a: sn.a };
+      x[sn.s] = sn.alive;
+      byTurn.set(sn.t, x);
+    }
+    const soloAt = new Set();
+    let first = null;
+    for (const [turn, x] of [...byTurn].sort((p, q) => p[0] - q[0])) {
+      if (x.A === undefined || x.B === undefined) continue;
+      turns += 1;
+      if (x.A !== x.B) { soloTurns += 1; soloAt.add(turn); }
+      if (first === null && (!x.A || !x.B)) first = (t.snapshots.find((sn) => sn.t === turn && !sn.alive) || {}).a;
+    }
+    if (first !== null) deaths.push(first);
+    for (const d of t.decisions || []) { ms += d.ms || 0; if (soloAt.has(d.t)) soloMs += d.ms || 0; }
+    // sharedSolo : ids d'événements solo (target solo, k 'event') décidés par A ET par B dans la même partie, comptés une fois par partie.
+    const by = { A: new Set(), B: new Set() };
+    for (const d of t.decisions || []) if (d.k === 'event' && solo.has(d.id) && by[d.s]) by[d.s].add(d.id);
+    shared += [...by.A].filter((id) => by.B.has(id)).length;
+    if (typeof t.estMinutes === 'number') est.push(t.estMinutes);
+  }
+  const bands = Object.fromEntries(DEATH_BANDS.map(([l, lo, hi]) => [l, deaths.length ? deaths.filter((a) => a >= lo && a <= hi).length / deaths.length : 0]));
+  est.sort((a, b) => a - b);
+  const share = (f) => est.filter(f).length / est.length;
+  return {
+    soloShare: { turns: turns ? soloTurns / turns : 0, time: ms ? soloMs / ms : 0 },
+    firstDeathAge: { n: deaths.length, bands, before60: deaths.length ? deaths.filter((a) => a < 60).length / deaths.length : 0 },
+    durationBands: est.length ? { lt15: share((m) => m < 15), mid: share((m) => m >= 15 && m <= 25), gt25: share((m) => m > 25), p10: percentile(est, 0.1), p50: percentile(est, 0.5), p90: percentile(est, 0.9) } : null,
+    sharedSolo: traces.length ? shared / traces.length : 0,
+  };
+}
 
 function analyze(traces, content, opts = {}) {
   const o = { ...DEFAULTS, ...opts };
@@ -79,12 +120,17 @@ function analyze(traces, content, opts = {}) {
     }
   }
 
-  const dropOff = {};
-  for (const t of traces) if (t.end === 'abandoned' && t.turn !== undefined) dropOff[t.turn] = (dropOff[t.turn] || 0) + 1;
+  const dropOff = {}; const dropOffByAge = {};
+  for (const t of traces) {
+    if (t.end !== 'abandoned') continue;
+    if (t.turn !== undefined) dropOff[t.turn] = (dropOff[t.turn] || 0) + 1;
+    if (t.age !== undefined) dropOffByAge[bandOf(t.age)] = (dropOffByAge[bandOf(t.age)] || 0) + 1;
+  }
+  const proof = hasSnap ? proofMetrics(traces.map((t) => ({ ...t, snapshots: t.snapshots || [] })), content) : { soloShare: null, firstDeathAge: null, durationBands: null, sharedSolo: null };
 
   return {
     games, finished, abandoned: games - finished, completionRate: games ? finished / games : 0,
-    events, actions, neverSeen, overused, topSeen, fakeChoices, timeByBand, medianMsByKind, statsByBand, dropOff,
+    events, actions, neverSeen, overused, topSeen, fakeChoices, timeByBand, medianMsByKind, statsByBand, dropOff, dropOffByAge, ...proof,
     unknown: [...unknown],
   };
 }
@@ -101,12 +147,28 @@ function formatReport(r) {
   L.push(`Les plus vus : ${r.topSeen.join(', ') || '(aucun)'}`);
   L.push(`Jamais vus (${r.neverSeen.length}) : ${r.neverSeen.join(', ') || '(aucun)'}`);
   L.push('', 'Abandons par tour : ' + (Object.entries(r.dropOff).map(([t, n]) => `${t}:${n}`).join(', ') || '(aucun)'));
+  L.push('Abandons par âge : ' + (Object.entries(r.dropOffByAge).map(([b, n]) => `${b}:${n}`).join(', ') || '(aucun)'));
+  if (r.soloShare) {
+    const pc = (x) => `${(100 * x).toFixed(1)} %`;
+    L.push('', `Un seul joueur en vie : ${pc(r.soloShare.turns)} des tours, ${pc(r.soloShare.time)} du temps`);
+    L.push(`Âge à la première mort (${r.firstDeathAge.n} parties) : ${Object.entries(r.firstDeathAge.bands).map(([b, x]) => `${b} ${pc(x)}`).join(', ')} ; avant 60 ans ${pc(r.firstDeathAge.before60)}`);
+    if (r.durationBands) L.push(`Durée estimée : < 15 min ${pc(r.durationBands.lt15)}, 15-25 ${pc(r.durationBands.mid)}, > 25 ${pc(r.durationBands.gt25)} (p10 ${r.durationBands.p10.toFixed(1)} / p50 ${r.durationBands.p50.toFixed(1)} / p90 ${r.durationBands.p90.toFixed(1)} min)`);
+    L.push(`Solos vus par les deux joueurs : ${r.sharedSolo.toFixed(1)} par partie`);
+  }
   if (r.statsByBand) {
     L.push('', 'Stats moyennes par tranche :');
     for (const [b, s] of Object.entries(r.statsByBand)) L.push(`  ${b} : ${Object.entries(s).map(([k, v]) => `${k} ${v}`).join(', ')}`);
   }
   if (r.unknown.length) L.push('', `Ids absents du contenu actuel (ignorés) : ${r.unknown.join(', ')}`);
   return L.join('\n');
+}
+
+// Une ligne par partie « début(local) rel fin tours minutes décisions », triée par heure de début : sert à rapprocher une séance de sa trace.
+function listGames(traces) {
+  const p = (n) => String(n).padStart(2, '0');
+  const iso = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+  return [...traces].sort((a, b) => a.startedAt - b.startedAt)
+    .map((t) => `${iso(t.startedAt)} ${t.rel} ${t.end} ${t.turns ?? t.turn ?? '-'} ${t.minutes ?? '-'} ${(t.decisions || []).length}`);
 }
 
 // Lecture seule : LRANGE uniquement, jamais d'écriture.
@@ -139,13 +201,14 @@ async function main() {
   } else if (argv.includes('--live')) {
     traces = await liveTraces(argv.includes('--days') ? Number(arg('--days')) : 7);
   } else {
-    console.error('Usage : npm run analyze -- (--sim f.json | --file f.jsonl | --live [--days N]) [--json]');
+    console.error('Usage : npm run analyze -- (--sim f.json | --file f.jsonl | --live [--days N]) [--json | --list]');
     process.exit(1);
   }
+  if (argv.includes('--list')) { console.log(listGames(traces).join('\n')); return; }
   const r = analyze(traces, loadContent());
   console.log(argv.includes('--json') ? JSON.stringify(r, null, 2) : formatReport(r));
 }
 
-module.exports = { analyze, formatReport };
+module.exports = { analyze, formatReport, listGames };
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

@@ -1,14 +1,16 @@
 'use strict';
 // Simulation de vies avec un modèle de joueur réaliste (pas « toujours la 1re option ») : voir spec §3.
-// Usage : npm run simulate -- [--lives N=2000] [--seed S=1]  ->  docs/reports/sim-<date>.json + rapport.
-// --seed ne rend reproductibles que les choix du modèle : le jeu serveur utilise Math.random.
+// Usage : npm run simulate -- [--lives N=2000] [--seed S] [--rel couple|friends|siblings]  ->  docs/reports/sim-<date>-s<seed>-n<vies>.json + rapport.
+// --seed initialise le RNG du modèle, mais les parties concurrentes se le partagent dans un ordre non déterministe
+// et le jeu serveur utilise Math.random : les résultats sont comparables statistiquement, pas identiques.
 const fs = require('fs');
 const path = require('path');
-const { setupServer, makeBot, seeded, percentile, estimateMinutes } = require('./playtest-timing');
+const { setupServer, makeBot, seeded, estimateMinutes } = require('./playtest-timing');
 
 const LAZY = 0.3; // probabilité de prendre la 1re option sans réfléchir
 const ACTIONS_PER_TURN = [0.1, 0.2, 0.3, 0.4]; // P(0, 1, 2, 3 actions ce tour)
 const CONCURRENCY = 8;
+const RELS = ['couple', 'friends', 'siblings'];
 const MODEL = { lazy: LAZY, actionsPerTurn: ACTIONS_PER_TURN };
 
 const pick = (rand, list) => list[Math.floor(rand() * list.length)];
@@ -26,7 +28,7 @@ async function step(b, rand) {
   if (!b.snaps.has(s.turn)) {
     b.snaps.add(s.turn);
     const { bonheur, sante, intelligence, apparence, celebrite, argent } = s.me;
-    b.snapshots.push({ s: s.slot, t: s.turn, a: s.me.age, stats: { bonheur, sante, intelligence, apparence, celebrite, argent } });
+    b.snapshots.push({ s: s.slot, t: s.turn, a: s.me.age, alive: s.me.vivant, stats: { bonheur, sante, intelligence, apparence, celebrite, argent } });
   }
   if (s.currentEvent) {
     const r = await b.emit('answer_event', { eventId: s.currentEvent.id, choiceId: chooseOption(rand, s.currentEvent.options).id });
@@ -54,12 +56,12 @@ async function step(b, rand) {
   return false;
 }
 
-async function playGame(io, url, rand) {
+async function playGame(io, url, rand, rel) {
   const mk = () => Object.assign(makeBot(io, url), { plan: new Map(), snaps: new Set(), snapshots: [] });
   const a = mk();
   const b = mk();
   try {
-    const created = await a.emit('create_game', { name: 'Alice', rel: 'couple' });
+    const created = await a.emit('create_game', { name: 'Alice', rel });
     const joined = await b.emit('join_game', { name: 'Bob', code: created.code });
     if (!created.ok || !joined.ok) throw new Error('création/jonction de partie');
     while (a.state.turn <= 200 && !(a.state.phase === 'finished' && b.state.phase === 'finished')) {
@@ -76,7 +78,7 @@ async function playGame(io, url, rand) {
 }
 
 // lives = nombre de joueurs (2 par partie). Retourne { meta, traces, minutes }.
-async function simulate({ lives = 2000, seed = 1 } = {}) {
+async function simulate({ lives = 2000, seed = 1, rel = null } = {}) {
   const rand = seeded(seed);
   const { io, server, lbFile, url, store } = await setupServer();
   // Le ring mémoire de traces s'arrête à 500 : on collecte chaque trace dès son flush pour ne perdre aucune partie.
@@ -97,11 +99,13 @@ async function simulate({ lives = 2000, seed = 1 } = {}) {
     const worker = async () => {
       while (next < games) {
         const g = next++;
-        const { code, log, snapshots } = await playGame(io, url, rand);
+        store.sweepGames(Infinity); // MAX_GAMES=500 : les parties finies (déjà envoyées) ne doivent pas s'accumuler ; celles en cours ont des sockets
+        const { code, log, snapshots } = await playGame(io, url, rand, rel || pick(rand, RELS));
         if (!collected.has(code)) throw new Error(`trace manquante pour la partie ${g + 1}`);
-        out.push({ ...collected.get(code), snapshots });
+        const estMinutes = estimateMinutes(log, rand);
+        out.push({ ...collected.get(code), snapshots, estMinutes });
         collected.delete(code);
-        minutes.push(estimateMinutes(log, rand));
+        minutes.push(estMinutes);
       }
     };
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, games) }, worker)); // parties en parallèle : le temps est surtout de l'attente réseau
@@ -109,24 +113,26 @@ async function simulate({ lives = 2000, seed = 1 } = {}) {
     await server.close();
     fs.rmSync(lbFile, { force: true });
   }
-  return { meta: { lives, seed, model: MODEL }, traces: out, minutes };
+  return { meta: { lives, seed, rel: rel || 'mixte', model: MODEL }, traces: out, minutes };
 }
 
 async function main() {
   const argv = process.argv.slice(2);
   const arg = (n, def) => { const i = argv.indexOf(n); const v = i >= 0 ? Number(argv[i + 1]) : def; return Number.isInteger(v) && v > 0 ? v : def; };
   const lives = arg('--lives', 2000);
-  const seed = arg('--seed', 1);
+  const seed = arg('--seed', Math.floor(Math.random() * 2 ** 31)); // sans --seed : graine tirée au hasard, notée dans meta et dans le nom du fichier
+  const relArg = argv.includes('--rel') ? argv[argv.indexOf('--rel') + 1] : null;
+  if (relArg && !RELS.includes(relArg)) throw new Error(`--rel doit valoir ${RELS.join(', ')}`);
   const t0 = Date.now();
-  const { meta, traces, minutes } = await simulate({ lives, seed });
+  const { meta, traces, minutes } = await simulate({ lives, seed, rel: relArg });
   const dir = path.join(__dirname, '..', 'docs', 'reports');
   fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, `sim-${new Date().toISOString().slice(0, 10)}.json`);
+  const file = path.join(dir, `sim-${new Date().toISOString().slice(0, 10)}-s${seed}-n${lives}.json`);
   fs.writeFileSync(file, JSON.stringify({ meta, traces }));
   const { analyze, formatReport } = require('./analyze-traces');
-  console.log(formatReport(analyze(traces, require('../server/services/contentLoader').loadContent())));
-  minutes.sort((x, y) => x - y);
-  const [p10, p50, p90] = [0.1, 0.5, 0.9].map((p) => percentile(minutes, p));
+  const r = analyze(traces, require('../server/services/contentLoader').loadContent());
+  console.log(formatReport(r));
+  const { p10, p50, p90 } = r.durationBands; // calculés par l'analyseur à partir de estMinutes
   console.log(`\n${lives} vies (seed ${seed}) en ${((Date.now() - t0) / 1000).toFixed(0)} s : durée estimée p10 ${p10.toFixed(1)} / p50 ${p50.toFixed(1)} / p90 ${p90.toFixed(1)} min\nécrit : ${file}`);
 }
 

@@ -48,15 +48,15 @@ app.get('/stats', async (req, res, next) => {
   if (!expected.length || given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) {
     return next(); // le 404 par défaut d'Express répond, comme pour toute route inconnue
   }
-  const { days, total } = await store.statsReport(30);
-  let observation;
+  // Lectures en parallèle : un Upstash lent sur l'une ne doit pas s'ajouter à l'autre.
+  const [{ days, total }, traces] = await Promise.all([store.statsReport(30), store.readTraces(30).catch((err) => { console.error('[traces] /stats', err.message); return []; })]);
+  let observation = '<p>pas encore de données</p>';
   try {
-    const traces = await store.readTraces(30);
-    observation = traces.length ? observationHtml(analyze(traces, store.getContent())) : '<p>pas encore de données</p>';
+    if (traces.length) observation = observationHtml(analyze(traces, store.getContent()));
   } catch (err) {
     console.error('[traces] /stats', err.message);
-    observation = '<p>pas encore de données</p>';
   }
+
   res.set('Cache-Control', 'no-store').type('html').send(`<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Statistiques</title>

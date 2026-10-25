@@ -29,7 +29,7 @@ Une hypothèse est jugée avec deux sources : les **chiffres du jeu** (traces an
 - `/stats?key=…` : taux de complétion, nombre de contenus jamais vus, temps de décision par tranche d'âge (0-5, 6-17, 18-29, 30-59, 60-79, 80+), abandons par tour, faux choix. Fenêtre de 30 jours, **toutes les parties publiques mélangées** : pendant les séances, les chiffres incluent aussi des inconnus.
 - `npm run analyze -- --live` : même analyse en ligne de commande, avec le détail par événement.
 - La simulation (`npm run simulate`) estime une partie médiane à environ 18-19 minutes : c'est la référence à comparer au chronomètre.
-- Les traces **n'ont pas d'heure** : seulement l'ordre des décisions, le tour, l'âge et le temps entre deux décisions. Une partie se retrouve donc par son tour, son âge et sa durée, pas par son heure d'affichage. Pour que le rapprochement soit simple, **fais jouer un duo à la fois, ou fais lancer les parties à des heures bien distinctes**, et note l'heure de début et de fin.
+- Chaque trace porte son **heure de début** (`startedAt`, en millisecondes depuis 1970) : pour retrouver une partie, rapproche l'heure de début notée sur la feuille et la durée. `npm run analyze -- --live --list` (ou `--sim f.json`, `--file f.jsonl`) liste une ligne par partie, triée par heure de début (heure locale) : début, relation, fin, tours, minutes, nombre de décisions.
 - Les traces sont envoyées une seule fois, à la fin de la partie : attends la fin avant de consulter les chiffres.
 
 ## Protocole pour 5 duos
@@ -56,7 +56,7 @@ Pose les cinq questions ouvertes de la feuille, dans l'ordre, sans suggérer de 
 
 **Après les 5 duos**
 1. Ouvre `/stats?key=…` (ou lance `npm run analyze -- --live`) et relève : part du temps par tranche, abandons, complétion.
-2. Retrouve chaque partie par son heure de fin, son âge final et sa durée, puis rapproche les moments de la feuille des traces (tour, âge, genre de décision).
+2. Retrouve chaque partie avec `npm run analyze -- --live --list` : rapproche l'**heure de début** notée sur la feuille de la colonne `début` et vérifie avec la durée, puis rapproche les moments de la feuille des traces (tour, âge, genre de décision).
 3. Pour chaque hypothèse, applique sa règle de jugement et inscris : confirmée, infirmée ou non tranchée.
 
 ## Feuille d'observation (une page A4, à imprimer)

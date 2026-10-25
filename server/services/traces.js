@@ -42,9 +42,11 @@ function createTraces(remote, { now = Date.now, timeoutMs } = {}) {
     if (end === 'finished') Object.assign(out, { turns: game.turn, minutes: Math.round((now() - tr.startedAt) / 6000) / 10 });
     else Object.assign(out, { turn: game.turn, age: Math.max(game.players.A.age, game.players.B?.age ?? 0), phase: game.phase });
     Object.assign(out, { dropped: tr.dropped, decisions: tr.decisions });
-    ring.push(out);
-    if (ring.length > RING) ring.shift();
-    if (!call) return;
+    if (!call) { // le ring ne sert qu'en mode mémoire : avec Upstash, garder 500 traces en RAM est inutile
+      ring.push(out);
+      if (ring.length > RING) ring.shift();
+      return;
+    }
     const key = dayKey(now());
     send(['RPUSH', key, JSON.stringify(out)]);
     if (!expiring.has(key)) { expiring.add(key); send(['EXPIRE', key, String(TTL)]); }

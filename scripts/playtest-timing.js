@@ -1,7 +1,7 @@
 'use strict';
 // Estime la durée humaine d'une partie : des bots jouent à pleine vitesse, on compte les décisions par tour,
 // puis on applique des temps de réflexion tirés au hasard (événement 8-20 s, action 3-8 s, « Vieillir » 2 s).
-// Seul l'échantillonnage des temps est reproductible avec --seed : le jeu côté serveur utilise Math.random.
+// --seed initialise le RNG des temps, mais le jeu serveur utilise Math.random : les résultats sont comparables statistiquement, pas identiques.
 const assert = require('node:assert/strict');
 const os = require('os');
 const path = require('path');
@@ -154,6 +154,6 @@ module.exports = { estimateMinutes, setupServer, makeBot, seeded, percentile };
 
 if (require.main !== module) { /* importé par scripts/simulate.js : rien à lancer */ } else if (process.argv.includes('--help')) {
   console.log('Usage : npm run playtest -- [--games N=20] [--seed S] [--self-check]\n'
-    + '--seed ne rend reproductible que les temps de réflexion : le jeu serveur utilise Math.random.');
+    + '--seed initialise le RNG des temps ; le jeu serveur utilise Math.random : résultats comparables statistiquement, pas identiques.');
 } else if (process.argv.includes('--self-check')) selfCheck();
 else if (require.main === module) main().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
