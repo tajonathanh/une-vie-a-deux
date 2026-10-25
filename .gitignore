@@ -93,3 +93,8 @@ server/runtime/
 # Worktrees
 ##############################
 .claude/worktrees/
+
+##############################
+# Simulation reports
+##############################
+docs/reports/sim-*.json

@@ -12,6 +12,7 @@
     "playtest": "node scripts/playtest-timing.js",
     "coverage": "node scripts/event-coverage.js",
     "analyze": "node scripts/analyze-traces.js",
+    "simulate": "node scripts/simulate.js",
     "test": "node --test \"test/**/*.test.js\""
   },
   "keywords": [],

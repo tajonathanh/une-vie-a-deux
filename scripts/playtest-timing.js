@@ -20,7 +20,22 @@ function estimateMinutes(turnLog, rand) {
   return turnLog.reduce((sum, t) => sum + Math.max(player(t.A), player(t.B)), 0) / 60;
 }
 
-module.exports = { estimateMinutes };
+// Serveur en process, tout en mémoire (classement temporaire, stats et traces mémoire), limites levées. Jamais d'Upstash réel.
+async function setupServer() {
+  const { io } = require('socket.io-client');
+  const store = require('../server/gameStore');
+  const { createLeaderboard } = require('../server/services/leaderboard');
+  const { start, limits } = require('../server/index');
+  const lbFile = path.join(os.tmpdir(), `vie-a-deux-playtest-${process.pid}-${Date.now()}.json`);
+  store._setLeaderboard(createLeaderboard(lbFile)); // jamais server/runtime/leaderboard.json
+  store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
+  store._setTraces(require('../server/services/traces').createTraces()); // traces en mémoire : jamais d'Upstash réel
+  limits.eventsPerSecond = Infinity;
+  limits.gamesPerIp = Infinity;
+  const server = await start(0);
+  return { io, server, lbFile, url: `http://localhost:${server.port}`, store };
+}
+
 
 // PRNG déterministe (mulberry32), comme dans test/gameStore.test.js.
 function seeded(seed) {
@@ -113,18 +128,7 @@ async function main() {
   const seed = Number.isInteger(s0) ? s0 : Date.now() % 2 ** 31;
   const rand = seeded(seed);
 
-  const { io } = require('socket.io-client');
-  const store = require('../server/gameStore');
-  const { createLeaderboard } = require('../server/services/leaderboard');
-  const { start, limits } = require('../server/index');
-  const lbFile = path.join(os.tmpdir(), `vie-a-deux-playtest-${process.pid}.json`);
-  store._setLeaderboard(createLeaderboard(lbFile)); // jamais server/runtime/leaderboard.json
-  store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
-  store._setTraces(require('../server/services/traces').createTraces()); // traces en mémoire : jamais d'Upstash réel
-  limits.eventsPerSecond = Infinity;
-  limits.gamesPerIp = Infinity;
-  const server = await start(0);
-  const url = `http://localhost:${server.port}`;
+  const { io, url, server, lbFile } = await setupServer();
 
   const minutes = [];
   try {
@@ -146,7 +150,9 @@ async function main() {
   console.log(`p50 ${p50 >= 15 && p50 <= 25 ? 'DANS' : 'HORS de'} la cible 15-25 min`);
 }
 
-if (process.argv.includes('--help')) {
+module.exports = { estimateMinutes, setupServer, makeBot, seeded, percentile };
+
+if (require.main !== module) { /* importé par scripts/simulate.js : rien à lancer */ } else if (process.argv.includes('--help')) {
   console.log('Usage : npm run playtest -- [--games N=20] [--seed S] [--self-check]\n'
     + '--seed ne rend reproductible que les temps de réflexion : le jeu serveur utilise Math.random.');
 } else if (process.argv.includes('--self-check')) selfCheck();
