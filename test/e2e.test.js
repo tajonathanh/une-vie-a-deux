@@ -283,3 +283,34 @@ test('/stats is hidden without STATS_KEY or with a wrong key, served with the ri
     if (saved === undefined) delete process.env.STATS_KEY; else process.env.STATS_KEY = saved;
   }
 });
+
+test('/stats observation section: empty, then filled after one finished game', { timeout: 60000 }, async () => {
+  const saved = process.env.STATS_KEY;
+  process.env.STATS_KEY = 'secret-key';
+  store._setTraces(require('../server/services/traces').createTraces()); // vide
+  try {
+    const empty = await (await fetch(`${url}/stats?key=secret-key`)).text();
+    assert.match(empty, /Observation \(30 jours\)/);
+    assert.match(empty, /pas encore de données/);
+    assert.doesNotMatch(empty, /NaN|undefined/);
+
+    const { a, b } = await pair();
+    try {
+      while (a.state.turn <= 200 && !(a.state.phase === 'finished' && b.state.phase === 'finished')) {
+        const moved = (await step(a)) | (await step(b));
+        if (!moved) await tick();
+      }
+    } finally { a.socket.close(); b.socket.close(); }
+    await store.flushTraces();
+    const html = await (await fetch(`${url}/stats?key=secret-key`)).text();
+    const section = html.slice(html.indexOf('Observation (30 jours)'));
+    assert.doesNotMatch(section, /pas encore de données|NaN|undefined/);
+    assert.match(section, /Complétion<\/th><td>\d+(,\d)? %/);
+    assert.match(section, /Parties<\/th><td>1</);
+    for (const band of ['0-5', '6-17', '18-29', '30-59', '60-79', '80+']) assert.ok(section.includes(band), band);
+    assert.match(section, /Faux choix/);
+    assert.match(section, /Jamais vus<\/th><td>\d+</);
+  } finally {
+    if (saved === undefined) delete process.env.STATS_KEY; else process.env.STATS_KEY = saved;
+  }
+});

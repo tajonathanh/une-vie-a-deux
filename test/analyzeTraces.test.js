@@ -39,6 +39,12 @@ test('faux choix : 29 non, 30 à 86 % oui, 30 à 85 % non', () => {
   assert.equal(r.fakeChoices[0].n, 30);
 });
 
+test('faux choix : un événement à une seule option n\'en est jamais un', () => {
+  const mk = (id) => [game(Array.from({ length: 30 }, (_, i) => dec('event', id, i < 27 ? 0 : 1, 10)))];
+  assert.equal(analyze([game(Array.from({ length: 30 }, () => dec('event', 'e2', 0, 90)))], content).fakeChoices.length, 0); // 1 option, 100 %
+  assert.equal(analyze(mk('e1'), content).fakeChoices.length, 1); // 2 options, 90 %
+});
+
 test('jamais vus limité aux âges atteignables ; surutilisés', () => {
   const r = analyze([game([dec('event', 'e1', 0, 10), dec('event', 'e1', 0, 10)])], content);
   assert.ok(r.neverSeen.includes('d1') && r.neverSeen.includes('a1'));

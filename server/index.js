@@ -12,6 +12,7 @@ const { getAvailableActions } = require('./services/actions');
 const { renderText, resolvePlaceholder } = require('./services/npcs');
 const { publicCatalog } = require('./services/badges');
 const { areConditionsMet } = require('./services/conditionChecker');
+const { analyze } = require('../scripts/analyze-traces'); // pur : le CLI ne démarre que si lancé directement
 
 const app = express();
 // Images gardées 1 h. HTML, JS et CSS toujours revalidés (304 si inchangés) : leurs noms n'ont pas
@@ -28,6 +29,18 @@ const pct = (r) => (r === null ? '–' : `${Math.round(r * 100)} %`);
 const dec = (v) => (v === null ? '–' : (Math.round(v * 10) / 10).toString().replace('.', ','));
 const row = (label, c) => `<tr><td>${label}</td><td>${c.started}</td><td>${c.finished}</td><td>${pct(c.completionRate)}</td><td>${dec(c.avgTurns)}</td><td>${dec(c.avgMinutes)}</td></tr>`;
 
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const kv = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+function observationHtml(r) {
+  const bands = Object.entries(r.timeByBand).map(([b, v]) => `<tr><td>${escapeHtml(b)}</td><td>${Math.round(v.ms / 1000)} s</td><td>${dec(100 * v.share)} %</td></tr>`).join('');
+  const drops = Object.entries(r.dropOff).map(([t, n]) => `<tr><td>${escapeHtml(t)}</td><td>${n}</td></tr>`).join('');
+  const fakes = r.fakeChoices.map((f) => `<li>${escapeHtml(f.id)} : choix ${escapeHtml(f.choice)} à ${dec(f.pct)} % (${f.n} obs)</li>`).join('');
+  return `<table>${kv('Parties', r.games)}${kv('Complétion', `${dec(100 * r.completionRate)} %`)}${kv('Jamais vus', r.neverSeen.length)}</table>
+<h3>Temps de décision par tranche d'âge</h3><table><tbody>${bands}</tbody></table>
+<h3>Abandons par tour</h3>${drops ? `<table><tbody>${drops}</tbody></table>` : '<p>aucun</p>'}
+<h3>Faux choix</h3>${fakes ? `<ul>${fakes}</ul>` : '<p>aucun</p>'}`;
+}
+
 // Page privée : 404 identique sans clé configurée ou avec une mauvaise clé (on ne révèle pas qu'elle existe).
 app.get('/stats', async (req, res, next) => {
   const expected = Buffer.from(process.env.STATS_KEY || '');
@@ -36,6 +49,14 @@ app.get('/stats', async (req, res, next) => {
     return next(); // le 404 par défaut d'Express répond, comme pour toute route inconnue
   }
   const { days, total } = await store.statsReport(30);
+  let observation;
+  try {
+    const traces = await store.readTraces(30);
+    observation = traces.length ? observationHtml(analyze(traces, store.getContent())) : '<p>pas encore de données</p>';
+  } catch (err) {
+    console.error('[traces] /stats', err.message);
+    observation = '<p>pas encore de données</p>';
+  }
   res.set('Cache-Control', 'no-store').type('html').send(`<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Statistiques</title>
@@ -43,7 +64,8 @@ app.get('/stats', async (req, res, next) => {
 </head><body><h1>Statistiques (30 derniers jours, UTC)</h1>
 <table><thead><tr><th>Date</th><th>Lancées</th><th>Finies</th><th>Taux</th><th>Tours moy.</th><th>Minutes moy.</th></tr></thead>
 <tbody>${days.slice().reverse().map((d) => row(d.date, d)).join('')}</tbody>
-<tfoot>${row('Total (depuis le début)', total)}</tfoot></table></body></html>`);
+<tfoot>${row('Total (depuis le début)', total)}</tfoot></table>
+<h2>Observation (30 jours)</h2>${observation}</body></html>`);
 });
 // Sonde de santé pour Render (healthCheckPath) et UptimeRobot.
 app.get('/healthz', (req, res) => res.send('ok'));

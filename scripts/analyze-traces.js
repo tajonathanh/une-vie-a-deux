@@ -53,7 +53,9 @@ function analyze(traces, content, opts = {}) {
     e.choices = {};
     for (const [c, k] of Object.entries(counts)) e.choices[c] = round1((100 * k) / n);
     const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-    if (top && n >= o.fakeMin && top[1] / n > o.fakeShare) fakeChoices.push({ id, choice: top[0], pct: round1((100 * top[1]) / n), n });
+    // Un seul choix possible (ex. « advienne ») n'est pas un faux choix.
+    const nOpts = (content.events.find((x) => x.id === id).options || []).length;
+    if (nOpts >= 2 && top && n >= o.fakeMin && top[1] / n > o.fakeShare) fakeChoices.push({ id, choice: top[0], pct: round1((100 * top[1]) / n), n });
   }
 
   // « Jamais vu » : seulement si une tranche d'âge réellement tracée croise les conditions d'âge.
