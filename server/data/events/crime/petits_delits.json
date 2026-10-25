@@ -96,7 +96,7 @@
           },
           {
             "weight": 30,
-            "text": "Les gendarmes confisquent la montre, et lui adressent un sourire poli.",
+            "text": "Les gendarmes confisquent la montre, notent le nom de {moi} et lui adressent un sourire poli.",
             "effects": {
               "argent": -20,
               "bonheur": -3
@@ -104,7 +104,7 @@
           },
           {
             "weight": 15,
-            "text": "La montre est vraie. La montre est vraie, et le vendeur n'en savait rien. {moi} la revend à un expert.",
+            "text": "La montre est vraie, et le vendeur n'en savait rien. {moi} la revend à un expert.",
             "effects": {
               "argent": 900,
               "bonheur": 8
