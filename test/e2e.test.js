@@ -238,3 +238,17 @@ test('healthz answers ok', async () => {
   assert.equal(res.status, 200);
   assert.equal(await res.text(), 'ok');
 });
+
+test('images are cached 1 h; HTML, JS and CSS are always revalidated', async () => {
+  for (const p of ['/og-image.png', '/favicon.svg']) {
+    const img = await fetch(`${url}${p}`);
+    assert.equal(img.headers.get('cache-control'), 'public, max-age=3600', p);
+  }
+  // Noms de fichiers sans empreinte : un JS en cache avec un HTML neuf casserait la page après un déploiement.
+  for (const p of ['/', '/index.html', '/app.js', '/style.css']) {
+    const res = await fetch(`${url}${p}`);
+    assert.equal(res.headers.get('cache-control'), 'no-cache', p);
+  }
+  const robots = await fetch(`${url}/robots.txt`);
+  assert.equal(robots.status, 200);
+});

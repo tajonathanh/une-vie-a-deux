@@ -13,7 +13,12 @@ const { publicCatalog } = require('./services/badges');
 const { areConditionsMet } = require('./services/conditionChecker');
 
 const app = express();
-app.use(express.static(path.join(__dirname, '..', 'public')));
+// Images gardées 1 h. HTML, JS et CSS toujours revalidés (304 si inchangés) : leurs noms n'ont pas
+// d'empreinte, donc un JS en cache avec un HTML neuf casserait la page juste après un déploiement.
+app.use(express.static(path.join(__dirname, '..', 'public'), {
+  maxAge: '1h',
+  setHeaders: (res, file) => { if (/\.(html|js|css)$/.test(file)) res.setHeader('Cache-Control', 'no-cache'); },
+}));
 // Catalogue public : jamais les conditions, secrets masqués.
 app.get('/api/badges', (req, res) => res.json(publicCatalog(store.getContent().badges)));
 // Sonde de santé pour Render (healthCheckPath) et UptimeRobot.

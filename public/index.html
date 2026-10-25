@@ -4,14 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Une vie à deux</title>
+<meta name="description" content="Une simulation de vie à deux joueurs, chacun sur son écran : vous choisissez sans voir l'autre, et votre histoire s'écrit à partir des deux. Gratuit, dans le navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://une-vie-a-deux.onrender.com/">
+<meta property="og:title" content="Une vie à deux">
+<meta property="og:description" content="Chacun sur son écran, vous choisissez sans voir l'autre. Gratuit, dans le navigateur.">
+<meta property="og:image" content="https://une-vie-a-deux.onrender.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
-<div class="app">
+<main class="app">
 
   <!-- SCREEN: HOME -->
   <section class="screen active" id="screen-home">
@@ -130,10 +140,10 @@
     <button class="btn-outline" id="btn-collection-back" type="button">← Retour</button>
   </section>
 
-</div>
+</main>
 
-<script src="/socket.io/socket.io.js"></script>
-<script src="/motion.js"></script>
-<script src="/app.js"></script>
+<script src="/socket.io/socket.io.min.js" defer></script>
+<script src="/motion.js" defer></script>
+<script src="/app.js" defer></script>
 </body>
 </html>

@@ -378,13 +378,33 @@
     if (typeof triggerConfetti === 'function') setTimeout(() => triggerConfetti(), 250);
   }
 
+  // html2canvas (37 Ko) n'est chargé qu'au clic : il bloquait l'affichage de chaque visite.
+  let html2canvasLoading = null;
+  function loadHtml2canvas() {
+    if (!html2canvasLoading) {
+      html2canvasLoading = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        s.integrity = 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H';
+        s.crossOrigin = 'anonymous';
+        s.onload = () => resolve(window.html2canvas);
+        s.onerror = () => { html2canvasLoading = null; reject(new Error('html2canvas')); };
+        document.head.appendChild(s);
+      });
+    }
+    return html2canvasLoading;
+  }
+
   el('btn-download').addEventListener('click', () => {
-    html2canvas(el('share-card'), { backgroundColor: null, scale: 2 }).then((canvas) => {
-      const link = document.createElement('a');
-      link.download = 'notre-vie-a-deux.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    });
+    loadHtml2canvas()
+      .then((h2c) => h2c(el('share-card'), { backgroundColor: null, scale: 2 }))
+      .then((canvas) => {
+        const link = document.createElement('a');
+        link.download = 'notre-vie-a-deux.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      })
+      .catch(() => toast('Téléchargement impossible, réessaie.'));
   });
 
   el('btn-replay').addEventListener('click', (e) => { if (latestState && latestState.ending) send(e.currentTarget, 'replay'); });
