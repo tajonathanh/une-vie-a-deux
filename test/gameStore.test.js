@@ -9,6 +9,7 @@ const { createLeaderboard } = require('../server/services/leaderboard');
 // Classement jetable : les fins de partie n'écrivent jamais dans server/runtime/.
 store._setLeaderboard(createLeaderboard(path.join(os.tmpdir(), `lb-${process.pid}.json`)));
 store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
+store._setTraces(require('../server/services/traces').createTraces()); // traces en mémoire : jamais d'Upstash réel
 
 // PRNG déterministe (mulberry32) pour des parties reproductibles.
 function seeded(seed) {

@@ -34,6 +34,8 @@ let leaderboard = leaderboards.default;
 function _setLeaderboard(lb) { leaderboard = lb; } // tests uniquement : jamais d'écriture dans server/runtime/
 let stats = require('./services/stats').default;
 function _setStats(s) { stats = s; } // tests uniquement : jamais d'Upstash réel
+let traces = require('./services/traces').default;
+function _setTraces(t) { traces = t; } // tests uniquement : jamais d'Upstash réel
 
 function newPlayer(nom, random) {
   return {
@@ -110,6 +112,7 @@ function joinGame(code, nom, random = Math.random) {
   game.turn = 1;
   game.startedAt = Date.now();
   stats.recordStart();
+  traces.begin(game);
   startTurn(game, random);
   return { game, slot: 'B' };
 }
@@ -131,7 +134,10 @@ function markDisconnected(game, slot) {
 // Une partie sans aucun joueur connecté depuis plus de `ttl` ms est oubliée (finie ou abandonnée).
 function sweepGames(now = Date.now(), ttl = 30 * 60 * 1000) {
   for (const [code, game] of games) {
-    if (game.emptySince !== null && now - game.emptySince > ttl) games.delete(code);
+    if (game.emptySince !== null && now - game.emptySince > ttl) {
+      traces.flush(game, 'abandoned'); // sans effet si finie (déjà envoyée) ou jamais démarrée
+      games.delete(code);
+    }
   }
 }
 
@@ -303,6 +309,7 @@ function answerEvent(game, slot, eventId, choiceId, random = Math.random) {
   const choice = event.options.find((o) => o.id === choiceId);
   if (!choice || !areConditionsMet(choice.conditions, buildContext(game, slot))) return { error: 'option_invalide' };
 
+  traces.record(game, slot, { k: 'event', id: eventId, c: choiceId });
   p.queue.shift();
   if (!p.seen.includes(eventId)) p.seen.push(eventId);
   play(game, slot, resolveChoice(choice, random), choice.t, event.causeMort || event.title, random);
@@ -321,6 +328,7 @@ function answerDuoEvent(game, slot, choiceId, random = Math.random) {
   const choice = viewOf(event, d.perspectiveMap, slot).options.find((o) => o.id === choiceId);
   if (!choice || !areConditionsMet(choice.conditions, buildContext(game, slot))) return { error: 'option_invalide' };
 
+  traces.record(game, slot, { k: 'duo', id: d.eventId, c: choiceId });
   d.answers[slot] = choiceId;
   settle(game, random);
   return { ok: true };
@@ -334,6 +342,7 @@ function doAction(game, slot, actionId, random = Math.random) {
   const action = findAvailableAction(getContent(), game, slot, actionId);
   if (!action) return { error: 'action_invalide' };
 
+  traces.record(game, slot, { k: 'action', id: actionId, c: null }); // c : l'issue tirée n'est pas exposée par resolveChoice
   p.actionsLeft -= 1;
   play(game, slot, resolveChoice(action, random), action.title, action.causeMort || action.title, random);
   if (!p.vivant) p.ready = true; // fantôme : une action puis prêt d'office
@@ -348,6 +357,7 @@ function setReady(game, slot, turn, random = Math.random) {
   if (p.queue.length) return { error: 'evenements_en_attente' };
   if (game.duoEvent && game.duoEvent.answers[slot] === null) return { error: 'evenement_duo_en_attente' };
   if (p.ready) return { ok: true };
+  traces.record(game, slot, { k: 'ready', id: null, c: null });
   p.ready = true;
   settle(game, random);
   return { ok: true };
@@ -408,6 +418,7 @@ function obituary(p, content, random) {
 function finishGame(game, random = Math.random) {
   game.phase = 'finished';
   if (game.ending) return;
+  traces.flush(game, 'finished');
   const content = getContent();
   const { A, B } = game.players;
   const badges = {};
@@ -439,6 +450,7 @@ function replay(game, random = Math.random) {
   }
   Object.assign(game, { phase: 'playing', turn: 1, duo: createDuo(game.rel), duoEvent: null, nextDuoEventId: null, seenDuo: [], ending: null, startedAt: Date.now() });
   stats.recordStart();
+  traces.begin(game);
   startTurn(game, random);
   return { ok: true };
 }
@@ -465,9 +477,12 @@ module.exports = {
   flushLeaderboard: () => leaderboard.flush(),
   initStats: () => stats.init(),
   flushStats: () => stats.flush(),
+  flushTraces: () => traces.flushAll(),
+  readTraces: (days) => traces.readDays(days),
   publicLives: () => stats.publicLives(),
   statsReport: (days) => stats.report(days),
   _setContent,
   _setLeaderboard,
   _setStats,
+  _setTraces,
 };

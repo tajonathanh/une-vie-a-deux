@@ -297,7 +297,7 @@ if (require.main === module) {
   });
   // Render envoie SIGTERM au déploiement : on laisse finir les écritures Upstash en attente.
   process.once('SIGTERM', async () => {
-    await Promise.all([store.flushLeaderboard(), store.flushStats()]);
+    await Promise.all([store.flushLeaderboard(), store.flushStats(), store.flushTraces()]);
     process.exit(0);
   });
 }

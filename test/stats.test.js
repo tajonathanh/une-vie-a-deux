@@ -92,6 +92,7 @@ test('a game through gameStore is counted without any player name', async () => 
   const { calls, remote } = fakeUpstash();
   const s = createStats(remote);
   store._setStats(s);
+  store._setTraces(require('../server/services/traces').createTraces()); // traces en mémoire : jamais d'Upstash réel
   store._setLeaderboard(createLeaderboard(path.join(os.tmpdir(), `lb-stats-${process.pid}.json`)));
   const game = store.createGame('friends', 'Ana');
   store.joinGame(game.code, 'Bob');

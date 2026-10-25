@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const store = require('../server/gameStore');
 store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
+store._setTraces(require('../server/services/traces').createTraces()); // traces en mémoire : jamais d'Upstash réel
 
 const MIN = 60 * 1000;
 

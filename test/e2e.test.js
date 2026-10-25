@@ -17,6 +17,7 @@ let url;
 before(async () => {
   store._setLeaderboard(createLeaderboard(lbFile)); // jamais server/runtime/leaderboard.json
   store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
+  store._setTraces(require('../server/services/traces').createTraces()); // traces en mémoire : jamais d'Upstash réel
   limits.eventsPerSecond = Infinity; // les bots jouent bien plus vite qu'un humain
   limits.gamesPerIp = Infinity; // tous les bots viennent de 127.0.0.1
   server = await start(0);
