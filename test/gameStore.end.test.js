@@ -47,6 +47,7 @@ function makeContent() {
 // Classement jetable : les tests n'écrivent jamais dans server/runtime/.
 test.beforeEach(() => {
   store._setLeaderboard(createLeaderboard(path.join(os.tmpdir(), `lb-${process.pid}-${Math.random()}.json`)));
+  store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
   store._setContent(makeContent());
 });
 

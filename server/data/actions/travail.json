@@ -1170,7 +1170,7 @@
       },
       {
         "weight": 10,
-        "text": "La grand-mère trouve que {moi} travaille trop bien. Elle double la prime.",
+        "text": "La grand-mère trouve que {moi} travaille trop bien. Elle ajoute un billet de dix euros.",
         "effects": {
           "argent": 10,
           "bonheur": 4
@@ -1200,7 +1200,7 @@
       },
       {
         "weight": 35,
-        "text": "Il pleut. Les dessins fondent. {moi} vend les restes en « œuvres abstraites ».",
+        "text": "Il pleut. Les feutres dégoulinent. {moi} vend les restes en « œuvres abstraites ».",
         "effects": {
           "argent": 1,
           "bonheur": -2
@@ -1270,7 +1270,7 @@
     "outcomes": [
       {
         "weight": 55,
-        "text": "{moi} lave quatre voitures en une matinée. Le voisin l'invite à revenir, mais pas pour la sienne.",
+        "text": "{moi} lave quatre voitures en une matinée. Le voisin le félicite, mais lave la sienne lui-même.",
         "effects": {
           "argent": 30,
           "bonheur": 2,

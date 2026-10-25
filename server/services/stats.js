@@ -13,8 +13,8 @@ const fromFlat = (flat) => { // HGETALL Upstash : [champ, valeur, champ, valeurâ
   return c;
 };
 
-function createStats(remote, { now = Date.now } = {}) {
-  const call = remote && createUpstashCall(remote);
+function createStats(remote, { now = Date.now, timeoutMs } = {}) {
+  const call = remote && createUpstashCall(remote, { timeoutMs });
   const total = empty();
   const days = new Map(); // date UTC -> compteurs (secours quand il n'y a pas d'Upstash)
   let queue = Promise.resolve();
@@ -51,7 +51,8 @@ function createStats(remote, { now = Date.now } = {}) {
   const publicLives = () => (total.finished * 2 < 10 ? null : total.finished * 2);
 
   async function report(nbDays = 30) {
-    await queue;
+    // Au plus 1 s d'attente des Ã©critures en file : un Upstash muet ne doit pas bloquer la page.
+    await Promise.race([queue, new Promise((r) => setTimeout(r, 1000).unref())]);
     const dates = Array.from({ length: nbDays }, (_, i) => new Date(now() - (nbDays - 1 - i) * 86400000).toISOString().slice(0, 10));
     const rows = await Promise.all(dates.map(async (date) => {
       let c = days.get(date) || empty();

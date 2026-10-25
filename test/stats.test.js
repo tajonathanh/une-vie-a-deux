@@ -108,3 +108,14 @@ test('a game through gameStore is counted without any player name', async () => 
   await s.flush();
   assert.equal(calls.filter((c) => c[0] === 'HINCRBY' && c[2] === 'started').length, 4);
 });
+
+test('report does not wait on a hanging Upstash', quiet(async () => {
+  // fetch muet : ne répond qu'à l'abandon par le délai
+  const fetch = (url, { signal }) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(new Error('timeout'))));
+  const s = createStats({ url: 'https://fake.upstash.io', token: 'tok', fetch }, { now: at('2026-10-20T10:00:00Z'), timeoutMs: 300 });
+  for (let i = 0; i < 10; i++) s.recordStart(); // 20 écritures en file, 300 ms chacune
+  const t0 = Date.now();
+  const r = await s.report(1);
+  assert.ok(Date.now() - t0 < 2000, `report a pris ${Date.now() - t0} ms`);
+  assert.equal(r.total.started, 10);
+}));

@@ -119,6 +119,7 @@ async function main() {
   const { start, limits } = require('../server/index');
   const lbFile = path.join(os.tmpdir(), `vie-a-deux-playtest-${process.pid}.json`);
   store._setLeaderboard(createLeaderboard(lbFile)); // jamais server/runtime/leaderboard.json
+  store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
   limits.eventsPerSecond = Infinity;
   limits.gamesPerIp = Infinity;
   const server = await start(0);

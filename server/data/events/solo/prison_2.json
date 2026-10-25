@@ -90,7 +90,7 @@
           },
           {
             "weight": 35,
-            "text": "Le tour rate : la colombe était un pigeon, et il va directement sur le chapeau du public.",
+            "text": "Le tour rate : la colombe était un pigeon, et il file se poser sur le chapeau de l'aumônier.",
             "effects": {
               "bonheur": 1,
               "celebrite": 2
@@ -98,7 +98,7 @@
           },
           {
             "weight": 10,
-            "text": "Le numéro est filmé par l'aumônier. La vidéo fait le tour du pays pénitentiaire.",
+            "text": "Le numéro est filmé par l'aumônier. La vidéo fait le tour des prisons du pays.",
             "effects": {
               "celebrite": 8,
               "bonheur": 7
@@ -119,7 +119,7 @@
   {
     "id": "solo_prison_potager",
     "title": "Le potager de la cour",
-    "description": "Un coin de la cour, quatre bacs de terre et une pancarte « Ne pas piétiner les radis ». {moi} est volontaire, comme tout le monde puisque c'est ça ou la sieste.",
+    "description": "Un coin de la cour, quatre bacs de terre et une pancarte « Ne pas piétiner les radis ». {moi} est volontaire, comme tout le monde puisque c'est ça ou la corvée de vaisselle.",
     "category": "prison",
     "target": "solo",
     "conditions": {
@@ -165,7 +165,7 @@
       {
         "id": "pietiner",
         "title": "Piétiner les radis, par principe",
-        "description": "Les pancartes, ça se contredit.",
+        "description": "Une pancarte, ça se conteste.",
         "effects": {
           "bonheur": 1,
           "prison": 1
@@ -211,7 +211,7 @@
           },
           {
             "weight": 15,
-            "text": "On retient {moi} comme meneur. Un an de plus pour avoir crié trop fort.",
+            "text": "{moi} est désigné comme meneur. Un an de plus pour avoir crié trop fort.",
             "effects": {
               "bonheur": -4,
               "prison": 1
@@ -234,7 +234,7 @@
           },
           {
             "weight": 30,
-            "text": "Chaque camp l'accuse d'être de l'autre. {moi} mange son dessert seul.",
+            "text": "Chaque camp l'accuse d'être du côté de l'autre. {moi} mange son dessert seul.",
             "effects": {
               "bonheur": -2
             }
@@ -274,7 +274,7 @@
           },
           {
             "weight": 35,
-            "text": "Le correspondant est le releveur de compteurs. Il cherchait le bon bâtiment.",
+            "text": "La lettre était pour le voisin de cellule. Le gardien s'est trompé de porte.",
             "effects": {
               "bonheur": -1,
               "celebrite": 1

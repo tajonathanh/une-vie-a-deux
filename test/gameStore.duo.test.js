@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const store = require('../server/gameStore');
+store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
 const { killPlayer, assignPerspectiveMap } = require('../server/gameLogic');
 
 const opt = (id, extra = {}) => ({ id, t: `Choix ${id}`, d: '', effects: {}, outcomes: null, nextEvents: [], notifyOther: null, conditions: {}, ...extra });

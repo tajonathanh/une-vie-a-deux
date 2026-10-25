@@ -22,7 +22,7 @@
             "text": "{moi} gagne le bingo dès le premier jeudi et s'en vante jusqu'au dessert.",
             "effects": {
               "bonheur": 6,
-              "argent": 50,
+              "argent": -50,
               "sante": 1
             }
           },
@@ -36,7 +36,7 @@
           },
           {
             "weight": 10,
-            "text": "{moi} découvre que le faux directeur a vraiment du pouvoir. Il obtient le meilleur fauteuil.",
+            "text": "{moi} se lie avec le faux directeur, qui a vraiment du pouvoir : le meilleur fauteuil lui revient.",
             "effects": {
               "bonheur": 7,
               "sante": 1
@@ -58,7 +58,7 @@
   {
     "id": "solo_doyen_village",
     "title": "Le doyen du village",
-    "description": "Le journal local cherche un portrait. {moi} est le plus âgé de la commune, ce qui n'a jamais rapporté autant d'attention.",
+    "description": "Le journal local cherche un portrait. {moi} est le plus âgé de la commune, et ça ne lui avait jamais valu autant d'attention.",
     "category": "celebrite",
     "target": "solo",
     "conditions": {
@@ -175,6 +175,9 @@
       "age": {
         "min": 80,
         "max": 110
+      },
+      "enfants": {
+        "min": 1
       }
     },
     "choices": [
@@ -211,7 +214,7 @@
       {
         "id": "passer",
         "title": "Le rendre vite à ses parents",
-        "description": "Un geste de prudence, ou de lunettes introuvables.",
+        "description": "Par prudence, ou faute de lunettes.",
         "effects": {
           "bonheur": 1
         }
@@ -377,7 +380,7 @@
           },
           {
             "weight": 35,
-            "text": "Elles étaient sur le nez. Le chat a tout vu et ne dira rien.",
+            "text": "Elles étaient relevées sur son front. Le chat a tout vu et ne dira rien.",
             "effects": {
               "bonheur": 2,
               "intelligence": -1
@@ -395,8 +398,8 @@
       },
       {
         "id": "demander",
-        "title": "Appeler un petit-fils pour qu'il cherche",
-        "description": "Une logistique familiale bien rodée.",
+        "title": "Appeler un voisin pour qu'il cherche",
+        "description": "Une logistique de voisinage bien rodée.",
         "effects": {
           "bonheur": 1,
           "intelligence": 1
@@ -424,7 +427,7 @@
         "outcomes": [
           {
             "weight": 60,
-            "text": "L'interview devient virale. Le rouge, lui, reçoit des remerciements du syndicat des vignerons.",
+            "text": "L'interview devient virale. {moi} reçoit des remerciements du syndicat des vignerons.",
             "effects": {
               "celebrite": 6,
               "bonheur": 5

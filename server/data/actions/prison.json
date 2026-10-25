@@ -123,10 +123,9 @@
     "outcomes": [
       {
         "weight": 50,
-        "text": "{moi} salue tout le monde, y compris la caméra. Le directeur le signale dans un rapport.",
+        "text": "{moi} salue tout le monde, y compris la caméra. Le directeur le note dans un rapport élogieux.",
         "effects": {
-          "bonheur": 2,
-          "prison": -1
+          "bonheur": 2
         }
       },
       {
@@ -141,7 +140,7 @@
         "text": "Le directeur est ému par la plante. {moi} est cité en exemple devant la commission.",
         "effects": {
           "bonheur": 5,
-          "prison": -2,
+          "prison": -1,
           "celebrite": 1
         }
       }

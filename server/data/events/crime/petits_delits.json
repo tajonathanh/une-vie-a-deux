@@ -2,7 +2,7 @@
   {
     "id": "solo_distributeur_generos",
     "title": "Le distributeur trop généreux",
-    "description": "Le distributeur de billets crache des billets, puis d'autres, puis un ticket « merci de votre fidélité ». {moi} compte 500 euros de trop.",
+    "description": "Le distributeur crache des billets, puis d'autres, puis un ticket « merci de votre fidélité ». {moi} compte 500 euros de trop.",
     "category": "crime",
     "target": "solo",
     "conditions": {
@@ -27,7 +27,7 @@
           },
           {
             "weight": 40,
-            "text": "La banque appelle dès le lendemain. {moi} rend tout, plus une amende pour l'avoir gardé.",
+            "text": "La banque appelle dès le lendemain. {moi} rend tout, plus une amende pour les avoir gardés.",
             "effects": {
               "argent": -150,
               "bonheur": -3
@@ -35,7 +35,7 @@
           },
           {
             "weight": 15,
-            "text": "La banque se trompe de nouveau, dans le bon sens, et ne le remarque jamais.",
+            "text": "La banque ne s'aperçoit jamais de rien. {moi} garde les 500 euros.",
             "effects": {
               "argent": 500,
               "bonheur": 6
@@ -96,7 +96,7 @@
           },
           {
             "weight": 30,
-            "text": "Les gendarmes confisquent la montre, notent le nom de {moi} et rendent un sourire poli.",
+            "text": "Les gendarmes confisquent la montre, et lui adressent un sourire poli.",
             "effects": {
               "argent": -20,
               "bonheur": -3
@@ -104,7 +104,7 @@
           },
           {
             "weight": 15,
-            "text": "La montre est vraie. Le vendeur est un horloger sans le savoir. {moi} la revend à un expert.",
+            "text": "La montre est vraie. La montre est vraie, et le vendeur n'en savait rien. {moi} la revend à un expert.",
             "effects": {
               "argent": 900,
               "bonheur": 8

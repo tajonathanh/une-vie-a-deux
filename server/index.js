@@ -29,11 +29,11 @@ const dec = (v) => (v === null ? '–' : (Math.round(v * 10) / 10).toString().re
 const row = (label, c) => `<tr><td>${label}</td><td>${c.started}</td><td>${c.finished}</td><td>${pct(c.completionRate)}</td><td>${dec(c.avgTurns)}</td><td>${dec(c.avgMinutes)}</td></tr>`;
 
 // Page privée : 404 identique sans clé configurée ou avec une mauvaise clé (on ne révèle pas qu'elle existe).
-app.get('/stats', async (req, res) => {
+app.get('/stats', async (req, res, next) => {
   const expected = Buffer.from(process.env.STATS_KEY || '');
   const given = Buffer.from(typeof req.query.key === 'string' ? req.query.key : '');
   if (!expected.length || given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) {
-    return res.status(404).send('Cannot GET /stats');
+    return next(); // le 404 par défaut d'Express répond, comme pour toute route inconnue
   }
   const { days, total } = await store.statsReport(30);
   res.set('Cache-Control', 'no-store').type('html').send(`<!doctype html>

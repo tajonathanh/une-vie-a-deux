@@ -16,6 +16,7 @@ let url;
 
 before(async () => {
   store._setLeaderboard(createLeaderboard(lbFile)); // jamais server/runtime/leaderboard.json
+  store._setStats(require('../server/services/stats').createStats()); // compteurs en mémoire : jamais d'Upstash réel
   limits.eventsPerSecond = Infinity; // les bots jouent bien plus vite qu'un humain
   limits.gamesPerIp = Infinity; // tous les bots viennent de 127.0.0.1
   server = await start(0);
@@ -264,11 +265,15 @@ test('/stats is hidden without STATS_KEY or with a wrong key, served with the ri
   const saved = process.env.STATS_KEY;
   try {
     delete process.env.STATS_KEY;
-    assert.equal((await fetch(`${url}/stats?key=x`)).status, 404);
+    const unknown = await fetch(`${url}/route-inconnue`); // le vrai 404 d'Express, à imiter
+    const unknownBody = (await unknown.text()).replace('/route-inconnue', '/stats');
+    assert.equal(unknown.status, 404);
+    const hidden = async (u) => { const r = await fetch(u); assert.equal(r.status, 404); assert.equal(await r.text(), unknownBody); };
+    await hidden(`${url}/stats?key=x`);
     process.env.STATS_KEY = 'secret-key';
-    assert.equal((await fetch(`${url}/stats`)).status, 404);
-    assert.equal((await fetch(`${url}/stats?key=wrong`)).status, 404);
-    assert.equal((await fetch(`${url}/stats?key=secret-key-longer`)).status, 404);
+    await hidden(`${url}/stats`);
+    await hidden(`${url}/stats?key=wrong`);
+    await hidden(`${url}/stats?key=secret-key-longer`);
     const ok = await fetch(`${url}/stats?key=secret-key`);
     assert.equal(ok.status, 200);
     assert.equal(ok.headers.get('cache-control'), 'no-store');

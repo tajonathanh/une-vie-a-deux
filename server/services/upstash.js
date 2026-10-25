@@ -8,13 +8,13 @@ function remoteFromEnv(env = process.env, fetchFn = globalThis.fetch) {
 }
 
 // Renvoie call(cmd) : une commande Redis via l'API REST d'Upstash.
-function createUpstashCall(remote) {
+function createUpstashCall(remote, { timeoutMs = 5000 } = {}) {
   return async function call(cmd) {
     const res = await remote.fetch(remote.url, {
       method: 'POST',
       headers: { Authorization: `Bearer ${remote.token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(cmd),
-      signal: AbortSignal.timeout(5000), // un Upstash muet ne doit pas bloquer la file ni le démarrage
+      signal: AbortSignal.timeout(timeoutMs), // un Upstash muet ne doit pas bloquer la file ni le démarrage
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const body = await res.json();

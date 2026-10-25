@@ -145,7 +145,7 @@
       },
       {
         "weight": 10,
-        "text": "{autre} rate son bus à cause des clés. Le bus a eu un accident. Merci, fantôme.",
+        "text": "{autre} rate son bus à cause des clés. Le bus est resté bloqué trois heures dans un bouchon. Merci, fantôme.",
         "effects": {
           "autre.bonheur": 4,
           "autre.sante": 2
