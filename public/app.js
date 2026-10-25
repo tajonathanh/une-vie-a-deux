@@ -146,6 +146,7 @@
       inflight = false;
       btn.disabled = false;
       if (latestState && latestState.phase === 'playing') renderYear(latestState);
+      playSound('error');
       toast((res && res.error) || 'Une erreur est survenue.');
     };
     if (payload === undefined) socket.emit(evt, cb); else socket.emit(evt, payload, cb);
@@ -203,7 +204,7 @@
       const b = h('button', 'opt', null, { type: 'button' });
       b.appendChild(h('span', 't', o.t));
       if (o.d) b.appendChild(h('span', 'd', o.d));
-      b.addEventListener('click', () => onPick(b, o));
+      b.addEventListener('click', () => { playSound('pop'); onPick(b, o); });
       list.appendChild(b);
     });
     card.appendChild(list);
@@ -285,7 +286,7 @@
       const b = h('button', 'opt', null, { type: 'button' });
       b.appendChild(h('span', 't', a.title));
       if (a.description) b.appendChild(h('span', 'd', a.description));
-      b.addEventListener('click', () => send(b, 'do_action', { actionId: a.id }));
+      b.addEventListener('click', () => { playSound('pop'); send(b, 'do_action', { actionId: a.id }); });
       list.appendChild(b);
     });
     wrap.appendChild(list);
@@ -352,6 +353,7 @@
       mine.forEach(({ id, icon, name, description }) => { if (fresh.has(id)) stored[id] = { date, duo, icon, name, description }; });
       if (fresh.size) saveBadges(stored);
       finalFresh = fresh;
+      if (fresh.size) playSound('badge');
     }
     el('badges-row').replaceChildren(...mine.map((b) => {
       const p = h('div', 'badge-pill');
@@ -447,6 +449,9 @@
   }
 
   socket.on('state_update', (state) => {
+    // sons : comparés à l'état précédent (null au premier état, donc muet après rechargement)
+    soundsFor(latestState, state).forEach(playSound);
+    if (state.phase === 'playing') startMusic(); else stopMusic();
     latestState = state;
     inflight = false;
     if (state.phase === 'playing') finalKey = null;
