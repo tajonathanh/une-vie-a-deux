@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('path');
+const crypto = require('crypto');
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -21,6 +22,29 @@ app.use(express.static(path.join(__dirname, '..', 'public'), {
 }));
 // Catalogue public : jamais les conditions, secrets masqués.
 app.get('/api/badges', (req, res) => res.json(publicCatalog(store.getContent().badges)));
+app.get('/api/stats/public', (req, res) => res.json({ lives: store.publicLives() }));
+
+const pct = (r) => (r === null ? '–' : `${Math.round(r * 100)} %`);
+const dec = (v) => (v === null ? '–' : (Math.round(v * 10) / 10).toString().replace('.', ','));
+const row = (label, c) => `<tr><td>${label}</td><td>${c.started}</td><td>${c.finished}</td><td>${pct(c.completionRate)}</td><td>${dec(c.avgTurns)}</td><td>${dec(c.avgMinutes)}</td></tr>`;
+
+// Page privée : 404 identique sans clé configurée ou avec une mauvaise clé (on ne révèle pas qu'elle existe).
+app.get('/stats', async (req, res) => {
+  const expected = Buffer.from(process.env.STATS_KEY || '');
+  const given = Buffer.from(typeof req.query.key === 'string' ? req.query.key : '');
+  if (!expected.length || given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) {
+    return res.status(404).send('Cannot GET /stats');
+  }
+  const { days, total } = await store.statsReport(30);
+  res.set('Cache-Control', 'no-store').type('html').send(`<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistiques</title>
+<style>body{font:16px system-ui,sans-serif;margin:1rem;color:#111}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .6rem;text-align:right}td:first-child,th:first-child{text-align:left}tfoot td{font-weight:bold}</style>
+</head><body><h1>Statistiques (30 derniers jours, UTC)</h1>
+<table><thead><tr><th>Date</th><th>Lancées</th><th>Finies</th><th>Taux</th><th>Tours moy.</th><th>Minutes moy.</th></tr></thead>
+<tbody>${days.slice().reverse().map((d) => row(d.date, d)).join('')}</tbody>
+<tfoot>${row('Total (depuis le début)', total)}</tfoot></table></body></html>`);
+});
 // Sonde de santé pour Render (healthCheckPath) et UptimeRobot.
 app.get('/healthz', (req, res) => res.send('ok'));
 
@@ -256,7 +280,7 @@ io.on('connection', (socket) => {
 });
 
 async function start(port) {
-  await store.initLeaderboard(); // charge le classement distant avant d'accepter des joueurs
+  await Promise.all([store.initLeaderboard(), store.initStats()]); // charge le classement et les compteurs distants avant d'accepter des joueurs
   setInterval(() => { store.sweepGames(); pruneCreations(); }, 5 * 60 * 1000).unref(); // unref : ne garde pas le process en vie
   return new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -273,7 +297,7 @@ if (require.main === module) {
   });
   // Render envoie SIGTERM au déploiement : on laisse finir les écritures Upstash en attente.
   process.once('SIGTERM', async () => {
-    await store.flushLeaderboard();
+    await Promise.all([store.flushLeaderboard(), store.flushStats()]);
     process.exit(0);
   });
 }

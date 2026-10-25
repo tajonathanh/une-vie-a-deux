@@ -252,3 +252,28 @@ test('images are cached 1 h; HTML, JS and CSS are always revalidated', async () 
   const robots = await fetch(`${url}/robots.txt`);
   assert.equal(robots.status, 200);
 });
+
+test('GET /api/stats/public answers { lives }', async () => {
+  const res = await fetch(`${url}/api/stats/public`);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.ok(body.lives === null || Number.isInteger(body.lives));
+});
+
+test('/stats is hidden without STATS_KEY or with a wrong key, served with the right one', async () => {
+  const saved = process.env.STATS_KEY;
+  try {
+    delete process.env.STATS_KEY;
+    assert.equal((await fetch(`${url}/stats?key=x`)).status, 404);
+    process.env.STATS_KEY = 'secret-key';
+    assert.equal((await fetch(`${url}/stats`)).status, 404);
+    assert.equal((await fetch(`${url}/stats?key=wrong`)).status, 404);
+    assert.equal((await fetch(`${url}/stats?key=secret-key-longer`)).status, 404);
+    const ok = await fetch(`${url}/stats?key=secret-key`);
+    assert.equal(ok.status, 200);
+    assert.equal(ok.headers.get('cache-control'), 'no-store');
+    assert.match(await ok.text(), /<table[\s\S]*noindex|noindex[\s\S]*<table/);
+  } finally {
+    if (saved === undefined) delete process.env.STATS_KEY; else process.env.STATS_KEY = saved;
+  }
+});

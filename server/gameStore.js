@@ -32,6 +32,8 @@ const getContent = () => content || (content = loadContent());
 function _setContent(c) { content = c; } // tests uniquement ; null = recharger le vrai contenu
 let leaderboard = leaderboards.default;
 function _setLeaderboard(lb) { leaderboard = lb; } // tests uniquement : jamais d'écriture dans server/runtime/
+let stats = require('./services/stats').default;
+function _setStats(s) { stats = s; } // tests uniquement : jamais d'Upstash réel
 
 function newPlayer(nom, random) {
   return {
@@ -106,6 +108,8 @@ function joinGame(code, nom, random = Math.random) {
   game.duo = createDuo(game.rel);
   game.phase = 'playing';
   game.turn = 1;
+  game.startedAt = Date.now();
+  stats.recordStart();
   startTurn(game, random);
   return { game, slot: 'B' };
 }
@@ -423,6 +427,7 @@ function finishGame(game, random = Math.random) {
     console.error('[leaderboard] ajout impossible :', err.message);
   }
   game.ending = { obituaries, duoTitle: t ? { title: t.title, desc: t.desc } : null, badges, score, rankInfo };
+  stats.recordFinish({ turns: game.turn, minutes: Math.round((Date.now() - (game.startedAt ?? Date.now())) / 6000) / 10 });
 }
 
 // Rejouer : mêmes noms, mêmes sockets, nouvelle vie pour les deux.
@@ -432,7 +437,8 @@ function replay(game, random = Math.random) {
     const { nom, connected } = game.players[slot];
     game.players[slot] = { ...newPlayer(nom, random), connected };
   }
-  Object.assign(game, { phase: 'playing', turn: 1, duo: createDuo(game.rel), duoEvent: null, nextDuoEventId: null, seenDuo: [], ending: null });
+  Object.assign(game, { phase: 'playing', turn: 1, duo: createDuo(game.rel), duoEvent: null, nextDuoEventId: null, seenDuo: [], ending: null, startedAt: Date.now() });
+  stats.recordStart();
   startTurn(game, random);
   return { ok: true };
 }
@@ -457,6 +463,11 @@ module.exports = {
   getTopScores: (n) => leaderboard.getTop(n),
   initLeaderboard: () => leaderboard.init(),
   flushLeaderboard: () => leaderboard.flush(),
+  initStats: () => stats.init(),
+  flushStats: () => stats.flush(),
+  publicLives: () => stats.publicLives(),
+  statsReport: (days) => stats.report(days),
   _setContent,
   _setLeaderboard,
+  _setStats,
 };

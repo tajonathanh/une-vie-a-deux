@@ -188,6 +188,10 @@ Les badges sont évalués à la fin de la partie pour chaque joueur, avec les co
 
 Les parties sont en mémoire : un redémarrage du serveur les efface. Le classement est écrit sur disque, ou dans Upstash Redis si configuré. Pendant un déploiement Render, l'ancienne et la nouvelle instance peuvent brièvement coexister : un score enregistré sur l'ancienne dans cette fenêtre peut être perdu.
 
+## Statistiques
+
+Un compteur anonyme note, par jour (UTC) et au total : parties lancées, parties finies, tours et minutes jouées. Jamais de prénom, d'IP, de code de partie ni de jeton. Les compteurs sont dans Upstash Redis si configuré (`uvad:stats:YYYY-MM-DD` et `uvad:stats:total`), sinon en mémoire seulement. L'accueil affiche « N vies vécues » (parties finies × 2) à partir de 10. Page privée : définir `STATS_KEY` (sur Render, variable d'environnement), puis ouvrir `/stats?key=<STATS_KEY>` ; sans clé configurée ou avec une mauvaise clé, la page répond 404.
+
 ## Garde-fous (serveur public)
 
 - Une partie sans aucun joueur connecté depuis 30 min est supprimée (ménage toutes les 5 min), et le serveur refuse au-delà de 500 parties.

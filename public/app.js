@@ -44,6 +44,13 @@
   }
 
   /* ---------------- Home screen ---------------- */
+  // Compteur public : la ligne reste cachée si le total est trop bas (null) ou si la requête échoue.
+  fetch('/api/stats/public').then((r) => r.json()).then(({ lives }) => {
+    if (!Number.isInteger(lives)) return;
+    el('lives-count').textContent = `${lives.toLocaleString('fr-FR')} vies vécues`;
+    el('lives-count').hidden = false;
+  }).catch(() => {});
+
   function setMode(m) {
     currentMode = m;
     el('tab-create').classList.toggle('selected', m === 'create');

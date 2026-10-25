@@ -1,17 +1,11 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { remoteFromEnv, createUpstashCall } = require('./upstash');
 
 const MAX_ENTRIES = 200;
 
 const KEY = 'uvad:leaderboard';
-
-// Miroir Upstash actif seulement si les deux variables sont renseignées.
-function remoteFromEnv(env = process.env, fetchFn = globalThis.fetch) {
-  const url = env.UPSTASH_REDIS_REST_URL;
-  const token = env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url, token, fetch: fetchFn } : undefined;
-}
 
 function createLeaderboard(filePath, remote) {
   // Avec Upstash, le disque (éphémère chez l'hébergeur) n'est jamais lu : init() remplit la liste.
@@ -19,18 +13,7 @@ function createLeaderboard(filePath, remote) {
   let remoteWritable = !!remote;
   let queue = Promise.resolve();
 
-  async function call(cmd) {
-    const res = await remote.fetch(remote.url, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${remote.token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(cmd),
-      signal: AbortSignal.timeout(5000), // un Upstash muet ne doit pas bloquer la file ni le démarrage
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = await res.json();
-    if (body.error) throw new Error(body.error); // Upstash peut répondre 200 avec { error }
-    return body.result;
-  }
+  const call = remote && createUpstashCall(remote);
 
   async function init() {
     if (!remote) return;
