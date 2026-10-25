@@ -2,6 +2,8 @@
 
 Objectif : voir 2 ou 3 duos jouer une partie complète, mesurer la durée réelle et noter ce qui coince.
 
+Pour tester des hypothèses précises avec 5 duos (feuille d'observation imprimable, protocole, règles de jugement), voir [playtest-experiment.md](playtest-experiment.md).
+
 ## Durée estimée (simulation)
 
 `npm run playtest -- --games 20 --seed 1` : des bots jouent 20 parties et on applique des temps de réflexion humains (événement 8-20 s, action 3-8 s, « Vieillir » 2 s ; le tour coûte le plus lent des deux joueurs).
