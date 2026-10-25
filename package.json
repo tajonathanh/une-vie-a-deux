@@ -10,6 +10,7 @@
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "playtest": "node scripts/playtest-timing.js",
+    "coverage": "node scripts/event-coverage.js",
     "test": "node --test \"test/**/*.test.js\""
   },
   "keywords": [],
