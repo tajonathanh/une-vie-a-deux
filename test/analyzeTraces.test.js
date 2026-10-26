@@ -1,6 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('fs');
 const { analyze, formatReport } = require('../scripts/analyze-traces');
 
 // Contenu minimal : e1 (tout âge), e2 (80+ seulement), d1 duo, a1 action.
@@ -96,6 +97,13 @@ test('preuves : part solo, âge de première mort, durées, solos partagés', ()
   assert.equal(r.sharedSolo, 1 / 3); // g1 : e1 vu par A et B ; e2 seulement A ; d1 est un duo
   const none = analyze([game([dec('event', 'e1', 0, 10)])], content);
   assert.deepEqual([none.soloShare, none.firstDeathAge, none.durationBands, none.sharedSolo], [null, null, null, null]);
+});
+
+test('âge de première mort = dernier instantané vivant, sans ./playtest-timing', () => {
+  const g = game([], { snapshots: [snap('A', 1, 15, true), snap('B', 1, 15, true), snap('A', 2, 18, false), snap('B', 2, 18, true)] });
+  const r = analyze([g], content);
+  assert.equal(r.firstDeathAge.bands['0-17'], 1);
+  assert.ok(!fs.readFileSync(require.resolve('../scripts/analyze-traces'), 'utf8').includes('playtest-timing'));
 });
 
 test('abandons par âge', () => {

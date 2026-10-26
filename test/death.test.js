@@ -5,9 +5,11 @@ const assert = require('node:assert/strict');
 const { yearStep, deathProbability, pickDeathCause } = require('../server/services/death');
 
 test('step table', () => {
-  for (const [age, step] of [[0, 6], [6, 2], [17, 2], [18, 1], [29, 1], [30, 2], [59, 2], [60, 3]]) {
+  for (const [age, step] of [[0, 6], [6, 2], [17, 2], [18, 1], [29, 2], [30, 2], [59, 2], [60, 3]]) {
     assert.equal(yearStep(age, true), step);
   }
+  for (const [age, step] of [[21, 1], [22, 2], [28, 2], [29, 2]]) assert.equal(yearStep(age, true), step);
+  assert.equal(yearStep(22, false), 4);
   assert.equal(yearStep(30, false), 4);
   assert.equal(yearStep(3, true), 3);
 });

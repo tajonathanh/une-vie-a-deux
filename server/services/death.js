@@ -7,7 +7,8 @@ function yearStep(age, bothAlive) {
   let step;
   if (age < 6) step = 6 - age;
   else if (age < 18) step = 2;
-  else if (age < 30) step = 1;
+  else if (age < 22) step = 1;
+  else if (age < 30) step = 2;
   else if (age < 60) step = 2;
   else step = 3;
   return bothAlive ? step : step * 2;

@@ -4,12 +4,12 @@
 const fs = require('fs');
 const { loadContent } = require('../server/services/contentLoader');
 const { fitsBand, BANDS } = require('./event-coverage');
-const { percentile } = require('./playtest-timing');
 
 const DEFAULTS = { fakeMin: 30, fakeShare: 0.85, overuse: 1.5 };
 const bandOf = (age) => (BANDS.find((b) => age >= b.lo && age <= b.hi) || BANDS[BANDS.length - 1]).label;
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
-const round1 = (x) => Math.round(x * 10) / 10;
+const percentile = (sorted, p) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
+const round1 =(x) => Math.round(x * 10) / 10;
 const DEATH_BANDS = [['0-17', 0, 17], ['18-29', 18, 29], ['30-59', 30, 59], ['60-79', 60, 79], ['80+', 80, Infinity]];
 
 // Mesures de preuve (problèmes 1, 3) : seulement avec des instantanés (simulation). Sinon null.
@@ -30,7 +30,12 @@ function proofMetrics(traces, content) {
       if (x.A === undefined || x.B === undefined) continue;
       turns += 1;
       if (x.A !== x.B) { soloTurns += 1; soloAt.add(turn); }
-      if (first === null && (!x.A || !x.B)) first = (t.snapshots.find((sn) => sn.t === turn && !sn.alive) || {}).a;
+      // Âge du dernier instantané vivant du mort (le premier instantané mort peut être 2 à 6 ans plus tard).
+      if (first === null && (!x.A || !x.B)) {
+        const dead = t.snapshots.find((sn) => sn.t === turn && !sn.alive);
+        const lastAlive = t.snapshots.filter((sn) => sn.s === dead.s && sn.alive && sn.t < turn).pop();
+        first = lastAlive ? lastAlive.a : dead.a;
+      }
     }
     if (first !== null) deaths.push(first);
     for (const d of t.decisions || []) { ms += d.ms || 0; if (soloAt.has(d.t)) soloMs += d.ms || 0; }

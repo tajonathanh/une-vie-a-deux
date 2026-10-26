@@ -163,7 +163,8 @@ function startTurn(game, random = Math.random) {
     const deferred = p.deferred.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
     const r = random();
     const count = r < 0.3 ? 0 : r < 0.8 ? 1 : 2;
-    const exclude = [...p.seen, ...deferred.map((q) => q.eventId)];
+    // Aussi exclus : les événements déjà vus par l'autre joueur (hors répétables, gardés par drawEvents).
+    const exclude = [...p.seen, ...game.players[otherSlot(slot)].seen, ...deferred.map((q) => q.eventId)];
     const drawn = drawEvents(events.filter((e) => isSoloCandidate(e, game, slot)), count, exclude, random);
     p.queue = [...deferred, ...drawn.map((e) => ({ eventId: e.id, from: null }))];
     p.deferred = [];

@@ -127,7 +127,22 @@ test('ages follow step table', () => {
     store.setReady(game, 'B', game.turn, random);
     ages.push(game.players.A.age);
   }
-  assert.deepEqual(ages, [0, 6, 8, 10, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
+  assert.deepEqual(ages, [0, 6, 8, 10, 12, 14, 16, 18, 19, 20, 21, 22, 24, 26, 28, 30]);
+});
+
+test('un événement solo non répétable vu par A n\'est jamais tiré pour B ; un répétable si', () => {
+  store._setContent(makeContent([ev('e1'), ev('e2')]));
+  const game = newGame();
+  game.players.A.seen = ['e1'];
+  for (let i = 0; i < 30; i++) {
+    store.startTurn(game, seeded(i));
+    assert.ok(!game.players.B.queue.some((q) => q.eventId === 'e1'));
+  }
+  store._setContent(makeContent([ev('r1', { repeatable: true })]));
+  const g2 = newGame();
+  g2.players.A.seen = ['r1'];
+  store.startTurn(g2, () => 0.5);
+  assert.deepEqual(g2.players.B.queue.map((q) => q.eventId), ['r1']);
 });
 
 test('no eligible events still works', () => {
