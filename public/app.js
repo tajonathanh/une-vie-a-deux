@@ -228,6 +228,19 @@
 
     if (me.fantome) main.appendChild(h('p', 'ghost-banner', `👻 Tu hantes désormais la vie de ${autre.nom}`));
 
+    const dr = state.duoReveal;
+    if (dr) {
+      const c = h('section', 'card duo-reveal');
+      c.appendChild(h('div', 'ev-kicker', 'À deux'));
+      c.appendChild(h('h2', 'ev-title', dr.title));
+      c.appendChild(h('p', 'dr-choice', `Toi : ${dr.mine}`));
+      c.appendChild(h('p', 'dr-choice', `${autre.nom} : ${dr.other}`));
+      c.appendChild(h('p', 'dr-line', dr.line));
+      const sign = dr.complicite > 0 ? '+' : dr.complicite < 0 ? '−' : '';
+      c.appendChild(h('div', `dr-delta ${dr.agree ? 'agree' : 'disagree'}`, `Complicité ${sign}${Math.abs(dr.complicite)}`));
+      main.appendChild(c);
+    }
+
     const de = state.duoEvent;
     if (de) {
       if (de.answered) {

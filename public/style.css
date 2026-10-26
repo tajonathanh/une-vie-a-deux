@@ -190,6 +190,12 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px;}
 .opt:disabled{opacity:.5;cursor:not-allowed;}
 .opt:focus-visible{outline:3px solid var(--violet);outline-offset:2px;}
 .opt .t,.opt .d{display:block;overflow-wrap:anywhere;}
+.duo-reveal{padding:16px;margin-bottom:12px;overflow-wrap:anywhere;}
+.dr-choice{margin:4px 0;font-size:14px;}
+.dr-line{margin:10px 0;font-style:italic;}
+.dr-delta{font-weight:700;}
+.dr-delta.agree{color:#1b7a3a;}
+.dr-delta.disagree{color:#a33a1f;}
 .results ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;}
 .menus-head{display:flex;justify-content:space-between;align-items:baseline;}
 .actions-left{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}

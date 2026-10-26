@@ -69,6 +69,7 @@ Tout est du JSON. `events/` est lu récursivement (un fichier = un objet ou une 
 | `jobs.json` | `{ id, label, salaire }` (salaire en € par an) |
 | `traits.json` | `{ id, label, description }` (un trait tiré au hasard à la naissance) |
 | `deaths.json` | `{ id, text, conditions? }` (mort absurde, 20 % des morts) |
+| `duo_reveals.json` | `{ accord: [...], desaccord: [...] }`, au moins une ligne par liste, placeholders `{moi}`/`{autre}` ; affichées après un événement duo |
 | `duo_titles.json` | `{ conditions, title, desc }`, le premier qui correspond gagne, le dernier doit avoir des `conditions` vides |
 | `badges.json` | `{ id, icon, name, description, hint?, secret, conditions }` |
 | `names.json` | `{ "prenoms": [...] }` pour les PNJ |

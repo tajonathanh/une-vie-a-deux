@@ -130,7 +130,7 @@ function renderView(view, game, slot) {
 function serializeState(game, slot) {
   const { eventsById, jobsById, badges } = store.getContent();
   const badgesById = new Map(badges.map((b) => [b.id, b]));
-  const { queue, deferred, seen, ...me } = game.players[slot];
+  const { queue, deferred, seen, duoReveal, ...me } = game.players[slot];
   const other = game.players[otherSlot(slot)];
   const playing = !!other; // false tant que B n'a pas rejoint
 
@@ -161,6 +161,7 @@ function serializeState(game, slot) {
     duo: playing ? buildContext(game, slot).duo : null, // dette vue de ce joueur
     currentEvent,
     duoEvent,
+    duoReveal: duoReveal || null, // le sien seulement
     actions: playing && game.phase === 'playing' && !queue.length && me.actionsLeft > 0 ? getAvailableActions(store.getContent(), game, slot) : {},
     actionsLeft: me.actionsLeft,
     ready: me.ready,

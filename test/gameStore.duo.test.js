@@ -164,3 +164,52 @@ test('chaos chance capped at 0.5', () => {
   assert.deepEqual(chaosAt(500, 0.49), ['c1']); // plafond 0.5
   assert.deepEqual(chaosAt(500, 0.51), []);
 });
+
+// Révélation du duo : choix des deux joueurs + variation de complicité.
+const withReveals = (c) => ({ ...c, duoReveals: { accord: ['ACCORD {moi}/{autre}'], desaccord: ['DESACCORD {moi}/{autre}'] } });
+
+test('reveal: same choice -> agree, +5, accord line, own titles', () => {
+  store._setContent(withReveals(makeContent([duoD1()])));
+  const game = newGame(low);
+  store.answerDuoEvent(game, 'A', 'y', low);
+  store.answerDuoEvent(game, 'B', 'y', low);
+  assert.deepEqual(game.players.A.duoReveal, { title: 'd1', mine: 'Choix y', other: 'Choix y', agree: true, line: 'ACCORD Ana/Bob', complicite: 9 });
+  assert.equal(game.players.B.duoReveal.line, 'ACCORD Bob/Ana');
+});
+
+test('reveal: different choices -> disagree, line from desaccord, titles swapped', () => {
+  store._setContent(withReveals(makeContent([duoD1()])));
+  const game = newGame(low);
+  store.answerDuoEvent(game, 'A', 'x', low);
+  store.answerDuoEvent(game, 'B', 'y', low);
+  const [a, b] = [game.players.A.duoReveal, game.players.B.duoReveal];
+  assert.deepEqual([a.mine, a.other, a.agree, a.complicite, a.line], ['Choix x', 'Choix y', false, 4, 'DESACCORD Ana/Bob']);
+  assert.deepEqual([b.mine, b.other], ['Choix y', 'Choix x']);
+});
+
+test('reveal: perspectives use each own view; dead player -> no reveal; rejoin keeps it; next turn clears it', () => {
+  const d2 = ev('d2', [opt('n')], {
+    target: 'duo', hasPerspectives: true,
+    perspectives: {
+      p1: { title: 'Tu prêtes', description: '', options: [opt('preter', { t: 'Prêter' })] },
+      p2: { title: 'On te prête', description: '', options: [opt('accepter', { t: 'Accepter' })] },
+    },
+  });
+  store._setContent(withReveals(makeContent([d2])));
+  const game = newGame(low);
+  game.duoEvent = { eventId: 'd2', perspectiveMap: { A: 'p1', B: 'p2' }, answers: { A: null, B: null } };
+  store.answerDuoEvent(game, 'A', 'preter', low);
+  store.answerDuoEvent(game, 'B', 'accepter', low);
+  const { A, B } = game.players;
+  assert.deepEqual([A.duoReveal.title, A.duoReveal.mine, A.duoReveal.other, A.duoReveal.agree], ['Tu prêtes', 'Prêter', 'Accepter', false]);
+  assert.deepEqual([B.duoReveal.title, B.duoReveal.mine, B.duoReveal.other], ['On te prête', 'Accepter', 'Prêter']);
+  for (const s of ['A', 'B']) store.setReady(game, s, game.turn, mid);
+  assert.equal(A.duoReveal, null);
+  assert.equal(B.duoReveal, null);
+
+  store._setContent(withReveals(makeContent([duoD1()])));
+  const g2 = newGame(low);
+  killPlayer(g2, 'B', 'test');
+  store.answerDuoEvent(g2, 'A', 'x', low);
+  assert.equal(g2.players.A.duoReveal ?? null, null);
+});

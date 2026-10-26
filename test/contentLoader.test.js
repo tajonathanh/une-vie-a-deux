@@ -76,3 +76,9 @@ test('rejects a badge counter that no content increments', () => {
   const dir = mutated('badges.json', (b) => [...b, { id: 'x', icon: 'x', name: 'X', description: 'x', secret: false, conditions: { 'compteurs.jamais_incremente': { min: 1 } } }]);
   assert.throws(() => loadContent(dir), /jamais_incremente/);
 });
+
+test('rejects empty duo_reveals list or bad placeholder', () => {
+  assert.throws(() => loadContent(mutated('duo_reveals.json', (r) => ({ ...r, accord: [] }))), /duo_reveals.*accord/);
+  assert.throws(() => loadContent(mutated('duo_reveals.json', (r) => ({ ...r, desaccord: ['{moi} et {chien}'] }))), /chien/);
+  assert.deepEqual(Object.keys(loadContent(fx('valid')).duoReveals), ['accord', 'desaccord']);
+});

@@ -108,6 +108,30 @@ const nextState = (b) => new Promise((resolve, reject) => {
   b.socket.once('state_update', (s) => { clearTimeout(t); resolve(s); });
 });
 
+test('a resolved duo event reaches both clients as duoReveal, survives a rejoin', { timeout: 30000 }, async () => {
+  const { a, b, code, tokens } = await pair();
+  try {
+    let seen = false;
+    for (let i = 0; i < 3000 && !seen && a.state.phase === 'playing'; i += 1) {
+      const moved = (await step(a)) | (await step(b));
+      if (!moved) await tick();
+      seen = !!(a.state.duoReveal && b.state.duoReveal);
+    }
+    assert.ok(seen, 'aucune révélation reçue');
+    const r = a.state.duoReveal;
+    assert.ok(r.title && r.mine && r.other && r.line && typeof r.agree === 'boolean' && typeof r.complicite === 'number');
+    assert.equal(b.state.duoReveal.mine, r.other); // chacun voit son propre point de vue
+    a.socket.close();
+    const a2 = bot();
+    assert.equal((await a2.emit('rejoin', { code, slot: 'A', token: tokens.A })).ok, true);
+    assert.deepEqual(a2.state.duoReveal, r);
+    a2.socket.close();
+  } finally {
+    a.socket.close();
+    b.socket.close();
+  }
+});
+
 test('rejoin restores the current event', async () => {
   const { a, b, code, tokens } = await pair();
   try {

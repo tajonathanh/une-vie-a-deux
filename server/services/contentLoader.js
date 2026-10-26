@@ -80,6 +80,12 @@ function loadContent(dataDir = DEFAULT_DATA_DIR) {
   const duoTitles = readArray(path.join(dataDir, 'duo_titles.json'));
   const badges = readArray(path.join(dataDir, 'badges.json'));
   indexById(badges, 'badge', 'badges.json');
+  const duoReveals = readJson(path.join(dataDir, 'duo_reveals.json'));
+  for (const k of ['accord', 'desaccord']) {
+    if (!duoReveals || !Array.isArray(duoReveals[k]) || !duoReveals[k].length || !duoReveals[k].every((l) => typeof l === 'string')) {
+      throw new Error(`duo_reveals.json : "${k}" doit être une liste non vide de textes.`);
+    }
+  }
   const names = readJson(path.join(dataDir, 'names.json'));
   if (!names || !Array.isArray(names.prenoms)) throw new Error('names.json doit contenir { "prenoms": [...] }.');
   if (!names.prenoms.length) throw new Error('names.json : la liste "prenoms" est vide.');
@@ -181,9 +187,10 @@ function loadContent(dataDir = DEFAULT_DATA_DIR) {
   checkPlaceholders(deaths, 'deaths.json');
   checkPlaceholders(duoTitles, 'duo_titles.json');
   checkPlaceholders(badges, 'badges.json');
+  checkPlaceholders(duoReveals, 'duo_reveals.json');
   checkPlaceholders(jobs, 'jobs.json');
 
-  return { events, eventsById, actions, actionsById, jobs, jobsById, traits, deaths, duoTitles, badges, names };
+  return { events, eventsById, actions, actionsById, jobs, jobsById, traits, deaths, duoTitles, duoReveals, badges, names };
 }
 
 module.exports = { loadContent, PERSONAL_STATS, DUO_STATS, MENUS, NPC_ROLES, SYSTEM_FLAGS, REQUIRED_EVENT_IDS };

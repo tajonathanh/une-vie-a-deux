@@ -90,3 +90,8 @@ test('rdm_* events are solo with one dice-roll choice', () => {
     assert.ok(e.options[0].outcomes && e.options[0].outcomes.length, e.id);
   }
 });
+
+test('duo_reveals.json : au moins 5 lignes par liste', () => {
+  const { duoReveals } = loadContent();
+  assert.ok(duoReveals.accord.length >= 5 && duoReveals.desaccord.length >= 5);
+});

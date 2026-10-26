@@ -41,7 +41,7 @@ function newPlayer(nom, random) {
   return {
     ...createPlayer(nom, getContent(), random),
     connected: true,
-    queue: [], deferred: [], seen: [], actionsLeft: 0, ready: false, results: [], enterre: false,
+    queue: [], deferred: [], seen: [], actionsLeft: 0, ready: false, results: [], duoReveal: null, enterre: false,
   };
 }
 
@@ -158,6 +158,7 @@ function startTurn(game, random = Math.random) {
   for (const slot of SLOTS) {
     const p = game.players[slot];
     p.results = [];
+    p.duoReveal = null; // visible jusqu'ici (y compris après un rejoin), effacé à l'affichage du tour suivant
     // Fantôme : une seule action, aucun événement.
     if (!p.vivant) { Object.assign(p, { queue: [], deferred: [], actionsLeft: 1, ready: false }); continue; }
     const deferred = p.deferred.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
@@ -272,8 +273,25 @@ function resolveDuoEvent(game, random) {
   }
   for (const [k, v] of Object.entries(sums)) shared[k] = solo ? v : Math.round(v / 2);
   if (!map && !solo) shared['duo.complicite'] = (shared['duo.complicite'] || 0) + (answers.A === answers.B ? 5 : -3);
+  const complBefore = game.duo.complicite;
   // shortcut: cause rendue du point de vue de A, même si l'effet partagé tue B ; à séparer si un duo.* mortel apparaît.
   applyEffects(game, 'A', shared, getContent(), { cause: renderText(cause, game, 'A') }, random);
+  if (!solo) {
+    const agree = answers.A === answers.B;
+    const lines = (getContent().duoReveals || {})[agree ? 'accord' : 'desaccord'] || [];
+    const pick = Math.floor(Math.random() * lines.length); // texte seulement : ne pas décaler le hasard du moteur
+    const complicite = game.duo.complicite - complBefore; // variation réellement appliquée (bornes comprises)
+    for (const slot of slots) {
+      game.players[slot].duoReveal = {
+        title: renderText(viewOf(event, map, slot).title, game, slot),
+        mine: renderText(choices[slot].t, game, slot),
+        other: renderText(choices[otherSlot(slot)].t, game, slot),
+        agree,
+        line: lines.length ? renderText(lines[pick], game, slot) : '',
+        complicite,
+      };
+    }
+  }
   const common = solo ? [] : choices.A.nextEvents.filter((id) => choices.B.nextEvents.includes(id));
   for (const slot of slots) routeNext(game, slot, choices[slot].nextEvents, common);
 }
