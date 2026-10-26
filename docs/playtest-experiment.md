@@ -6,11 +6,11 @@ Ce document complète [playtest.md](playtest.md) (préparation générale et que
 
 Une hypothèse est jugée avec deux sources : les **chiffres du jeu** (traces anonymes de la partie, voir plus bas) et la **feuille d'observation**. Il faut les deux pour conclure ; un seul signal ne suffit pas.
 
-### H1 : « la tranche 30-59 ans traîne »
+### H1 : « la tranche 18-29 ans traîne »
 
-- **Chiffres** : dans la section « Observation (30 jours) » de `/stats?key=…` (ou `npm run analyze -- --live`), regarder la part du temps par tranche d'âge. Les 30-59 ans couvrent environ 38 % des années d'une vie ; si leur part de temps dépasse nettement **45 %**, la tranche pèse trop.
-- **Observation** : colonne « ennui » de la feuille aux âges 30-59 (bâillements, regard ailleurs, téléphone, « ça dure », « encore ? »).
-- **Confirmée** si les deux vont dans le même sens (part > 45 % ET au moins 3 duos sur 5 notent de l'ennui à ces âges). **Infirmée** si la part reste proche de 38 % et que l'ennui est noté aussi souvent ailleurs. Sinon : non tranchée.
+- **Chiffres** : dans la section « Observation (30 jours) » de `/stats?key=…` (ou `npm run analyze -- --live`), regarder la part du temps par tranche d'âge. Les 18-29 ans représentent environ 24 % des tours d'une partie (12 tours sur ~51, un tour par an) ; la simulation leur attribue déjà 37 % des décisions. Si leur part de temps dépasse **35 %**, la tranche pèse trop.
+- **Observation** : colonne « ennui » de la feuille aux âges 18-29 (bâillements, regard ailleurs, téléphone, « ça dure », « encore ? »).
+- **Confirmée** si les deux vont dans le même sens (part > 35 % ET au moins 3 duos sur 5 notent de l'ennui à ces âges). **Infirmée** si la part reste sous 27 % et que l'ennui est noté aussi souvent ailleurs. Sinon : non tranchée.
 
 ### H2 : « les événements à deux produisent les rires »
 
