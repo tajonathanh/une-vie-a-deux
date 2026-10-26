@@ -276,3 +276,24 @@ test('result lines use French labels and the other player name', () => {
   assert.ok(line.includes('Bob'), line);
   assert.doesNotMatch(line, /duo\.|autre\./);
 });
+
+test('train de vie : prélevé par tour, pas en prison ni mort', () => {
+  store._setContent(makeContent());
+  const game = newGame();
+  for (const s of ['A', 'B']) Object.assign(game.players[s], { age: 30, salaire: 0, argent: 120000, sante: 80 });
+  game.players.B.prison = 5;
+  store.endTurn(game, seeded(9));
+  assert.equal(game.players.A.argent, 114000);
+  assert.ok(game.players.A.results.includes('Train de vie : −6 000 €'));
+  assert.equal(game.players.B.argent, 120000);
+  assert.equal(game.players.B.results.length, 0);
+});
+
+test('train de vie : un mort ne paie rien', () => {
+  store._setContent(makeContent());
+  const game = newGame();
+  for (const s of ['A', 'B']) Object.assign(game.players[s], { age: 30, salaire: 0, argent: 120000, sante: 80 });
+  game.players.B.vivant = false;
+  store.endTurn(game, seeded(9));
+  assert.equal(game.players.B.argent, 120000);
+});

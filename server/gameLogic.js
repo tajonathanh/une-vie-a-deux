@@ -11,6 +11,12 @@ const risky = (random) => Math.floor(random() * 31) - 12;
 // Valeur 'risky' tirée au sort ; en euros (×1000) pour l'argent et la dette.
 const MONEY_KEYS = ['argent', 'autre.argent', 'duo.dette'];
 const rollValue = (key, v, random) => (v === 'risky' ? risky(random) * (MONEY_KEYS.includes(key) ? 1000 : 1) : v);
+// Rendements décroissants : le bonheur gagné fond près de 100 ; coût de la vie au-dessus d'un plancher.
+const BONHEUR_SOFT_CAP = 50;
+const LIVING_COST_RATE = 0.03;
+const LIVING_COST_FLOOR = 20000;
+const softGain = (current, gain) => (gain > 0 ? Math.round(gain * Math.min(1, (100 - current) / BONHEUR_SOFT_CAP)) : gain);
+const livingCost = (argent, years) => years * Math.round(LIVING_COST_RATE * Math.max(0, argent - LIVING_COST_FLOOR));
 const BODY_STATS = ['bonheur', 'sante', 'intelligence', 'apparence'];
 
 function createDuo(rel) {
@@ -70,7 +76,8 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
   const setMoney = (p, v) => { p.argent = Math.round(p.argent + v); p.argentMax = Math.max(p.argentMax, p.argent); };
   const stat = (obj, key, v, name) => {
     const before = obj[key];
-    obj[key] = clamp(before + rollValue(name, v, random));
+    const gain = rollValue(name, v, random);
+    obj[key] = clamp(before + (key === 'bonheur' ? softGain(before, gain) : gain));
     deltas[name] = obj[key] - before;
   };
 
@@ -108,6 +115,6 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
 }
 
 module.exports = {
-  REL_LABELS, otherSlot, createDuo, rollValue, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer, updateDuoStatus, BODY_STATS,
+  REL_LABELS, otherSlot, createDuo, rollValue, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer, updateDuoStatus, BODY_STATS, softGain, livingCost,
   PERSONAL_STATS, DUO_STATS, MENUS,
 };

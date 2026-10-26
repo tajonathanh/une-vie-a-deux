@@ -3,7 +3,7 @@
 const { customAlphabet, nanoid } = require('nanoid');
 const {
   REL_LABELS, BODY_STATS, otherSlot, createDuo, buildContext, resolveChoice, assignPerspectiveMap, applyEffects, killPlayer,
-  updateDuoStatus, rollValue,
+  updateDuoStatus, rollValue, livingCost,
 } = require('./gameLogic');
 const { loadContent } = require('./services/contentLoader');
 const { areConditionsMet } = require('./services/conditionChecker');
@@ -373,17 +373,26 @@ function endTurn(game, random = Math.random) {
   if (game.phase !== 'playing') return;
   const bothAlive = SLOTS.every((s) => game.players[s].vivant);
   const years = yearStep(game.players.A.age, bothAlive);
+  const paidYears = { A: 0, B: 0 }; // années libres et vivantes : seules elles coûtent le train de vie
   for (let y = 0; y < years && game.players.A.age < MAX_AGE; y += 1) {
     for (const slot of SLOTS) {
       const p = game.players[slot];
       p.age += 1; // les fantômes vieillissent aussi (affichage)
       if (!p.vivant) continue;
       if (p.prison > 0) p.prison -= 1;
-      else { p.argent += p.salaire; p.argentMax = Math.max(p.argentMax, p.argent); }
+      else { p.argent += p.salaire; p.argentMax = Math.max(p.argentMax, p.argent); paidYears[slot] += 1; }
       if (p.age > 70) p.sante = Math.max(0, p.sante - 2);
       else if (p.age > 40) p.sante = Math.max(0, p.sante - 1);
       if (p.sante <= 0 || random() < deathProbability(p.age, p.sante)) oldAgeDeath(game, slot, random);
     }
+  }
+
+  // Train de vie : un seul prélèvement par tour (sur l'argent après salaire).
+  const costs = {};
+  for (const slot of SLOTS) {
+    const p = game.players[slot];
+    costs[slot] = p.vivant ? livingCost(p.argent, paidYears[slot]) : 0;
+    p.argent -= costs[slot];
   }
 
   // L'échange de corps ne dure qu'un tour.
@@ -401,6 +410,9 @@ function endTurn(game, random = Math.random) {
   buryDead(game);
   if (SLOTS.every((s) => !game.players[s].vivant)) return finishGame(game, random);
   startTurn(game, random);
+  for (const slot of SLOTS) { // après startTurn, qui vide les résultats
+    if (costs[slot] > 0) game.players[slot].results.push(`Train de vie : −${costs[slot].toLocaleString('fr-FR')} €`);
+  }
 }
 
 const momentText = (m) => (typeof m === 'string' ? m : m.text);

@@ -28,10 +28,10 @@ test('risky argent est ×1000', () => {
 
 test('clamp 0-100', () => {
   const g = mk();
-  g.players.A.bonheur = 95;
-  const { deltas } = L.applyEffects(g, 'A', { bonheur: 20, 'duo.complicite': -80 }, content, {}, Math.random);
-  assert.equal(g.players.A.bonheur, 100);
-  assert.equal(deltas.bonheur, 5);
+  g.players.A.sante = 95;
+  const { deltas } = L.applyEffects(g, 'A', { sante: 20, 'duo.complicite': -80 }, content, {}, Math.random);
+  assert.equal(g.players.A.sante, 100);
+  assert.equal(deltas.sante, 5);
   assert.equal(g.duo.complicite, 0);
   assert.equal(deltas['duo.complicite'], -50);
 });
@@ -149,4 +149,27 @@ test('killPlayer flags a death during body swap', () => {
   g.duo.flags.push('echange_corps');
   L.killPlayer(g, 'B', 'y');
   assert.ok(g.players.B.flags.includes('mort_pendant_echange'));
+});
+
+test('softGain : gains positifs réduits près du plafond', () => {
+  assert.equal(L.softGain(40, 10), 10);
+  assert.equal(L.softGain(75, 10), 5);
+  assert.equal(L.softGain(90, 10), 2);
+  assert.equal(L.softGain(90, -10), -10);
+  assert.equal(L.softGain(100, 10), 0);
+});
+
+test('applyEffects : bonheur saturé, autre.bonheur selon la cible', () => {
+  const g = mk();
+  g.players.A.bonheur = 75;
+  g.players.B.bonheur = 90;
+  L.applyEffects(g, 'A', { bonheur: 10, 'autre.bonheur': 10 }, content, { cause: 'x' }, fixed(0.5));
+  assert.equal(g.players.A.bonheur, 80);
+  assert.equal(g.players.B.bonheur, 92);
+});
+
+test('livingCost : au-dessus du plancher seulement', () => {
+  assert.equal(L.livingCost(120000, 2), 6000);
+  assert.equal(L.livingCost(20000, 1), 0);
+  assert.equal(L.livingCost(-5000, 1), 0);
 });
