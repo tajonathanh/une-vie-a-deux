@@ -283,8 +283,8 @@ test('train de vie : prélevé par tour, pas en prison ni mort', () => {
   for (const s of ['A', 'B']) Object.assign(game.players[s], { age: 30, salaire: 0, argent: 120000, sante: 80 });
   game.players.B.prison = 5;
   store.endTurn(game, seeded(9));
-  assert.equal(game.players.A.argent, 114000);
-  assert.ok(game.players.A.results.includes('Train de vie : −6 000 €'));
+  assert.equal(game.players.A.argent, 96000);
+  assert.ok(game.players.A.results.includes('Train de vie : −24 000 €'));
   assert.equal(game.players.B.argent, 120000);
   assert.equal(game.players.B.results.length, 0);
 });

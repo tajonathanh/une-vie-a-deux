@@ -13,13 +13,13 @@ const MONEY_KEYS = ['argent', 'autre.argent', 'duo.dette'];
 const rollValue = (key, v, random) => (v === 'risky' ? risky(random) * (MONEY_KEYS.includes(key) ? 1000 : 1) : v);
 // Rendements décroissants : le bonheur gagné fond près de 100 ; coût de la vie au-dessus d'un plancher.
 const BONHEUR_SOFT_CAP = 50;
-const LIVING_COST_RATE = 0.03;
+const LIVING_COST_RATE = 0.12;
 const LIVING_COST_FLOOR = 20000;
 const softGain = (current, gain) => (gain > 0 ? Math.round(gain * Math.min(1, (100 - current) / BONHEUR_SOFT_CAP)) : gain);
 const livingCost = (argent, years) => years * Math.round(LIVING_COST_RATE * Math.max(0, argent - LIVING_COST_FLOOR));
-// Une seule frayeur avant 50 ans, seulement pour un jet mortel d'action (pas événement, duo, réaction, vieillesse).
-const CLOSE_CALL_MAX_AGE = 50;
-const CLOSE_CALL_SANTE = 30;
+// Une seule frayeur avant 60 ans (début de la mort naturelle), seulement pour un jet mortel d'action (pas événement, duo, réaction, vieillesse).
+const CLOSE_CALL_MAX_AGE = 60;
+const CLOSE_CALL_SANTE = 10;
 const BODY_STATS = ['bonheur', 'sante', 'intelligence', 'apparence'];
 
 function createDuo(rel) {

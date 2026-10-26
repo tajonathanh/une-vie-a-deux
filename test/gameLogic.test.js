@@ -169,7 +169,7 @@ test('applyEffects : bonheur saturé, autre.bonheur selon la cible', () => {
 });
 
 test('livingCost : au-dessus du plancher seulement', () => {
-  assert.equal(L.livingCost(120000, 2), 6000);
+  assert.equal(L.livingCost(120000, 2), 24000);
   assert.equal(L.livingCost(20000, 1), 0);
   assert.equal(L.livingCost(-5000, 1), 0);
 });

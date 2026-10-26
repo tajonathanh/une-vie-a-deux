@@ -25,19 +25,19 @@ test('actions mortelles : 16 ans minimum', () => {
   assert.deepEqual(bad, []);
 });
 
-test('frôler la mort : une fois, avant 50 ans, depuis une action', () => {
+test('frôler la mort : une fois, avant 60 ans, depuis une action', () => {
   const g = mk();
   g.players.A.sante = 80;
-  lethal(g, 'action');
+  lethal(g, 'action', 59);
   const p = g.players.A;
-  assert.ok(p.vivant && p.sante === 50 && p.flags.includes('frole_la_mort'));
+  assert.ok(p.vivant && p.sante === 70 && p.flags.includes('frole_la_mort'));
   assert.ok(p.results.some((r) => r.includes('Ana a frôlé la mort.')));
   lethal(g, 'action');
   assert.equal(p.vivant, false);
 });
 
-test('pas de frôlement après 50 ans ni hors action', () => {
-  const g = mk(); lethal(g, 'action', 55); assert.equal(g.players.A.vivant, false);
+test('pas de frôlement à partir de 60 ans ni hors action', () => {
+  const g = mk(); lethal(g, 'action', 60); assert.equal(g.players.A.vivant, false);
   const h = mk(); lethal(h, 'event'); assert.equal(h.players.A.vivant, false);
   const i = mk(); lethal(i, undefined); assert.equal(i.players.A.vivant, false);
 });
