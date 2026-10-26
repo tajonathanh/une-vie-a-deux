@@ -9,6 +9,7 @@ function soundsFor(prev, next) {
   if (prev.phase === 'waiting' && next.phase === 'playing') out.push('partner');
   if (prev.phase === 'playing' && next.phase === 'playing' && next.turn > prev.turn) out.push('turn');
   if (next.duoEvent && (!prev.duoEvent || prev.duoEvent.id !== next.duoEvent.id)) out.push('duo');
+  else if (next.duoReveal && !prev.duoReveal) out.push('duo'); // une seule fois par mise à jour
   if (prev.me && next.me && prev.me.vivant && !next.me.vivant) out.push('death');
   if (prev.phase !== 'finished' && next.phase === 'finished') out.push('end');
   return out;

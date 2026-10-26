@@ -31,3 +31,9 @@ test('aucun changement -> []', () => {
 test('turn + death dans la meme mise a jour', () => {
   assert.deepStrictEqual(soundsFor(st(), st({ turn: 2, me: { vivant: false } })), ['turn', 'death']);
 });
+test('duo : une révélation qui apparaît joue le son, une seule fois', () => {
+  assert.deepStrictEqual(soundsFor(st(), st({ duoReveal: { x: 1 } })), ['duo']);
+  assert.deepStrictEqual(soundsFor(st({ duoReveal: { x: 1 } }), st({ duoReveal: { x: 1 } })), []);
+  // événement duo et révélation dans la même mise à jour : un seul son
+  assert.deepStrictEqual(soundsFor(st(), st({ duoEvent: { id: 'a' }, duoReveal: { x: 1 } })), ['duo']);
+});

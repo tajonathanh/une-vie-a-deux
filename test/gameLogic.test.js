@@ -173,3 +173,7 @@ test('livingCost : au-dessus du plancher seulement', () => {
   assert.equal(L.livingCost(20000, 1), 0);
   assert.equal(L.livingCost(-5000, 1), 0);
 });
+
+test('livingCost : jamais plus que l\'excédent au-dessus du plancher', () => {
+  assert.equal(L.livingCost(120000, 12), 100000);
+});

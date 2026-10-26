@@ -9,7 +9,7 @@ const DEFAULTS = { fakeMin: 30, fakeShare: 0.85, overuse: 1.5 };
 const bandOf = (age) => (BANDS.find((b) => age >= b.lo && age <= b.hi) || BANDS[BANDS.length - 1]).label;
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
 const percentile = (sorted, p) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
-const round1 =(x) => Math.round(x * 10) / 10;
+const round1 = (x) => Math.round(x * 10) / 10;
 const DEATH_BANDS = [['0-17', 0, 17], ['18-29', 18, 29], ['30-59', 30, 59], ['60-79', 60, 79], ['80+', 80, Infinity]];
 
 // Mesures de preuve (problèmes 1, 3) : seulement avec des instantanés (simulation). Sinon null.

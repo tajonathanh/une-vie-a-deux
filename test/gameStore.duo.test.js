@@ -112,7 +112,7 @@ test('ready blocked until duo answered', () => {
 });
 
 const reactionContent = () => makeContent([
-  ev('e1', [opt('a', { notifyOther: 'r1' })]),
+  ev('e1', [opt('a', { notifyOther: 'r1' })], { repeatable: true }), // répétable : les deux joueurs le tirent
   ev('r1', [opt('ok')], { target: 'reaction' }),
 ]);
 
@@ -212,4 +212,20 @@ test('reveal: perspectives use each own view; dead player -> no reveal; rejoin k
   killPlayer(g2, 'B', 'test');
   store.answerDuoEvent(g2, 'A', 'x', low);
   assert.equal(g2.players.A.duoReveal ?? null, null);
+});
+
+test('tirage solo : jamais le même événement non répétable dans les deux files du même tour', () => {
+  store._setContent(makeContent([ev('s1', [opt('x')]), ev('s2', [opt('x')])]));
+  try {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const game = newGame(rnd);
+    for (let i = 0; i < 300; i++) {
+      for (const s of ['A', 'B']) game.players[s].seen = [];
+      store.startTurn(game, rnd);
+      const a = game.players.A.queue.map((q) => q.eventId);
+      const b = game.players.B.queue.map((q) => q.eventId);
+      assert.deepEqual(a.filter((id) => b.includes(id)), []);
+    }
+  } finally { store._setContent(null); }
 });

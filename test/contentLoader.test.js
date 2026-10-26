@@ -82,3 +82,9 @@ test('rejects empty duo_reveals list or bad placeholder', () => {
   assert.throws(() => loadContent(mutated('duo_reveals.json', (r) => ({ ...r, desaccord: ['{moi} et {chien}'] }))), /chien/);
   assert.deepEqual(Object.keys(loadContent(fx('valid')).duoReveals), ['accord', 'desaccord']);
 });
+
+test('duo_reveals : pas de préposition collée à un prénom ({moi}/{autre})', () => {
+  const r = require('../server/data/duo_reveals.json');
+  const bad = Object.values(r).flat().filter((l) => /(\bd'|\bde |\bà )\{/.test(l));
+  assert.deepEqual(bad, []);
+});
