@@ -38,6 +38,11 @@
     "menu": "prison",
     "title": "Tenter de s'évader",
     "description": "⚠️ 10 % de mourir. Les chiens-policiers sont vraiment rapides.",
+    "conditions": {
+      "age": {
+        "min": 16
+      }
+    },
     "outcomes": [
       {
         "weight": 35,

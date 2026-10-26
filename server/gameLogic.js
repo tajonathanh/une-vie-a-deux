@@ -1,7 +1,7 @@
 'use strict';
 
 const { PERSONAL_STATS, DUO_STATS, MENUS } = require('./services/contentLoader');
-const { addNpc, removeNpc } = require('./services/npcs');
+const { addNpc, removeNpc, renderText } = require('./services/npcs');
 
 const REL_LABELS = { couple: 'en couple', siblings: 'frère et sœur', friends: 'meilleurs amis' };
 
@@ -17,6 +17,9 @@ const LIVING_COST_RATE = 0.03;
 const LIVING_COST_FLOOR = 20000;
 const softGain = (current, gain) => (gain > 0 ? Math.round(gain * Math.min(1, (100 - current) / BONHEUR_SOFT_CAP)) : gain);
 const livingCost = (argent, years) => years * Math.round(LIVING_COST_RATE * Math.max(0, argent - LIVING_COST_FLOOR));
+// Une seule frayeur avant 50 ans, seulement pour un jet mortel d'action (pas événement, duo, réaction, vieillesse).
+const CLOSE_CALL_MAX_AGE = 50;
+const CLOSE_CALL_SANTE = 30;
 const BODY_STATS = ['bonheur', 'sante', 'intelligence', 'apparence'];
 
 function createDuo(rel) {
@@ -68,7 +71,7 @@ function updateDuoStatus(duo) {
 
 const addUnique = (list, items) => { for (const i of items) if (!list.includes(i)) list.push(i); };
 
-function applyEffects(game, slot, effects, content, { cause } = {}, random = Math.random) {
+function applyEffects(game, slot, effects, content, { cause, source } = {}, random = Math.random) {
   const me = game.players[slot];
   const other = game.players[otherSlot(slot)];
   const deltas = {};
@@ -106,7 +109,15 @@ function applyEffects(game, slot, effects, content, { cause } = {}, random = Mat
     else if (key === 'enfants') { me.enfants += raw; deltas[key] = raw; }
     else if (key === 'echangeCorps') {
       if (raw) { for (const s of BODY_STATS) [me[s], other[s]] = [other[s], me[s]]; addUnique(game.duo.flags, ['echange_corps']); }
-    } else if (key === 'mort') { if (random() < raw) killPlayer(game, slot, cause); }
+    } else if (key === 'mort') {
+      if (random() < raw) {
+        if (source === 'action' && me.age < CLOSE_CALL_MAX_AGE && !me.flags.includes('frole_la_mort')) {
+          addUnique(me.flags, ['frole_la_mort']);
+          me.sante = Math.max(1, me.sante - CLOSE_CALL_SANTE);
+          me.results.push(renderText('{moi} a frôlé la mort.', game, slot));
+        } else killPlayer(game, slot, cause);
+      }
+    }
   }
 
   for (const s of ['A', 'B']) if (game.players[s].sante <= 0) killPlayer(game, s, cause);

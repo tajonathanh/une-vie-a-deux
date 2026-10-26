@@ -232,9 +232,9 @@ function deltasSummary(deltas, game, slot) {
 
 // Applique un choix/une action déjà résolu (`res` de resolveChoice) pour `slot` :
 // effets, ligne de résultat, moment marquant, réaction chez l'autre.
-function play(game, slot, res, title, cause, random) {
+function play(game, slot, res, title, cause, random, source) {
   const p = game.players[slot];
-  const { deltas } = applyEffects(game, slot, res.effects, getContent(), { cause: renderText(cause, game, slot) }, random);
+  const { deltas } = applyEffects(game, slot, res.effects, getContent(), { cause: renderText(cause, game, slot), source }, random);
   const line = renderText(res.text || title, game, slot) + deltasSummary(deltas, game, slot);
   p.results.push(line);
   if (res.improbable) p.moments.push({ age: p.age, text: line });
@@ -345,7 +345,7 @@ function doAction(game, slot, actionId, random = Math.random) {
 
   traces.record(game, slot, { k: 'action', id: actionId, c: null }); // c : l'issue tirée n'est pas exposée par resolveChoice
   p.actionsLeft -= 1;
-  play(game, slot, resolveChoice(action, random), action.title, action.causeMort || action.title, random);
+  play(game, slot, resolveChoice(action, random), action.title, action.causeMort || action.title, random, 'action');
   if (!p.vivant) p.ready = true; // fantôme : une action puis prêt d'office
   settle(game, random);
   return { ok: true };

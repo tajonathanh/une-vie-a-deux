@@ -281,6 +281,11 @@
     "menu": "activites",
     "title": "Cueillir des champignons",
     "description": "⚠️ 5 % de mourir. Le pharmacien n'a pas confirmé.",
+    "conditions": {
+      "age": {
+        "min": 16
+      }
+    },
     "outcomes": [
       {
         "weight": 55,

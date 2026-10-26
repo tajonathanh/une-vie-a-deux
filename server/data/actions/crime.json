@@ -6,7 +6,7 @@
     "description": "⚠️ 5 % de mourir (la dame a un parapluie).",
     "conditions": {
       "age": {
-        "min": 14
+        "min": 16
       }
     },
     "outcomes": [
@@ -51,7 +51,7 @@
     "description": "⚠️ 6 % de mourir. Le chien s'appelle Brutus.",
     "conditions": {
       "age": {
-        "min": 14
+        "min": 16
       }
     },
     "outcomes": [

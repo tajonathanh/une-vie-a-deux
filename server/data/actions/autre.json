@@ -109,6 +109,9 @@
     "title": "Partir en voyage avec {autre}",
     "description": "⚠️ 3 % de mourir. Les voyages forment la jeunesse. Parfois aussi un beau cercueil.",
     "conditions": {
+      "age": {
+        "min": 16
+      },
       "argent": {
         "min": 1500
       }
@@ -202,6 +205,11 @@
     "menu": "autre",
     "title": "Faire une blague à {autre}",
     "description": "⚠️ 3 % de mourir. {autre} a le sens de l'humour… ou pas.",
+    "conditions": {
+      "age": {
+        "min": 16
+      }
+    },
     "outcomes": [
       {
         "weight": 55,

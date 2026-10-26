@@ -59,7 +59,7 @@ const mid = () => 0.5;
 function newGame(random) {
   const game = store.createGame('friends', 'Ana', random);
   const g = store.joinGame(game.code, 'Bob', random).game;
-  for (const s of ['A', 'B']) g.players[s].age = 20; // menus d'actions ouverts dès 6 ans
+  for (const s of ['A', 'B']) { g.players[s].age = 20; g.players[s].flags.push('frole_la_mort'); } // frayeur déjà utilisée ; menus d'actions ouverts dès 6 ans
   return g;
 }
 
@@ -168,7 +168,7 @@ test('offensive names are masked on the leaderboard only', () => {
   store._setLeaderboard(lb);
   const game = store.createGame('friends', 'Connard', mid);
   const g = store.joinGame(game.code, 'Bob', mid).game;
-  for (const s of ['A', 'B']) g.players[s].age = 20;
+  for (const s of ['A', 'B']) { g.players[s].age = 20; g.players[s].flags.push('frole_la_mort'); }
   store.doAction(g, 'A', 'sauter', mid);
   store.doAction(g, 'B', 'sauter', mid);
   assert.equal(g.phase, 'finished');
