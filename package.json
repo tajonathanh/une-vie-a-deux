@@ -1,7 +1,7 @@
 {
   "name": "une-vie-a-deux",
   "version": "1.0.0",
-  "description": "",
+  "description": "Simulation de vie à deux joueurs en ligne, en français (Node.js, Express, Socket.io)",
   "main": "server/index.js",
   "engines": {
     "node": ">=20"
@@ -15,9 +15,15 @@
     "simulate": "node scripts/simulate.js",
     "test": "node --test \"test/**/*.test.js\""
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "jeu",
+    "multijoueur",
+    "simulation",
+    "socket.io",
+    "express"
+  ],
+  "author": "tajonathanh",
+  "license": "MIT",
   "dependencies": {
     "express": "^5.2.1",
     "nanoid": "^3.3.17",
@@ -25,5 +31,6 @@
   },
   "devDependencies": {
     "socket.io-client": "^4.8.3"
-  }
+  },
+  "homepage": "https://une-vie-a-deux.onrender.com"
 }
