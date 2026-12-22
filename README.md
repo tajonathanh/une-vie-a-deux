@@ -26,7 +26,7 @@ Ouvre `http://localhost:3001` dans deux navigateurs, ou dans une fenêtre normal
 ## Tester
 
 ```bash
-npm test   # node --test "test/**/*.test.js"
+npm test   # node --test
 ```
 
 Les tests couvrent le chargeur de contenu (avec des fixtures valides et cassées dans `test/fixtures/`), les conditions, la mort, les actions, les badges, le score, le classement, les PNJ et la logique de jeu. Un test de bout en bout fait jouer deux bots jusqu'à la mort des deux, et vérifie au passage qu'un double `ready` ne fait pas avancer deux tours.
