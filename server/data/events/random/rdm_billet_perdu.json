@@ -14,23 +14,66 @@
   },
   "choices": [
     {
-      "id": "advienne",
-      "title": "Advienne que pourra",
-      "description": "on verra bien ce que le sort décide",
+      "id": "gratter",
+      "title": "Le gratter tout de suite",
+      "description": "Avec une pièce, un ongle ou les dents.",
       "outcomes": [
         {
-          "weight": 2,
-          "text": "Vous le grattez tout de suite, fébriles.",
+          "weight": 1,
+          "text": "Vous grattez si fort que la table en garde la trace.",
           "effects": {
             "argent": "risky",
             "bonheur": 2
           }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "garder",
+      "title": "Le garder pour plus tard",
+      "description": "Tant qu'il n'est pas gratté, il est gagnant.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous le rangez en lieu sûr. Si sûr que vous ne le retrouvez plus.",
+          "effects": {
+            "bonheur": 1
+          }
         },
         {
           "weight": 1,
-          "text": "Vous le gardez précieusement pour plus tard.",
+          "text": "Il ressort un an plus tard d'un livre de cuisine et rapporte 2 000 €.",
           "effects": {
+            "argent": 2000,
             "bonheur": 1
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "offrir",
+      "title": "Le donner à {autre}",
+      "description": "Un geste généreux, ou un gros risque de regret.",
+      "conditions": {
+        "autre.vivant": true
+      },
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "{autre} gagne de quoi payer un resto, et vous invite.",
+          "effects": {
+            "autre.argent": 100,
+            "duo.complicite": 4
+          }
+        },
+        {
+          "weight": 1,
+          "text": "{autre} gagne 3 000 € et oublie de dire d'où venait le billet.",
+          "effects": {
+            "autre.argent": 3000,
+            "duo.rivalite": 3
           }
         }
       ],

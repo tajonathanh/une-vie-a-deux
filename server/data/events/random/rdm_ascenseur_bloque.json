@@ -14,9 +14,9 @@
   },
   "choices": [
     {
-      "id": "advienne",
-      "title": "Advienne que pourra",
-      "description": "on verra bien ce que le sort décide",
+      "id": "chanter",
+      "title": "Chanter avec lui",
+      "description": "Quitte à attendre, autant tenir la deuxième voix.",
       "outcomes": [
         {
           "weight": 2,
@@ -28,7 +28,7 @@
         },
         {
           "weight": 1,
-          "text": "L'attente dure deux heures. Le baryton connaît quatre chansons et les reprend en boucle.",
+          "text": "Il vous corrige pendant deux heures. Il connaît quatre chansons et les reprend en boucle.",
           "effects": {
             "bonheur": -2
           }
@@ -39,6 +39,52 @@
           "effects": {
             "celebrite": 3,
             "bonheur": 2
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "alarme",
+      "title": "Appuyer sur l'alarme",
+      "description": "Toutes les dix secondes, avec méthode.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Les secours arrivent vite, surtout pour faire taire l'alarme.",
+          "effects": {
+            "bonheur": 2
+          }
+        },
+        {
+          "weight": 1,
+          "text": "L'alarme sonne dans la même tonalité que le baryton. Il prend ça pour un accompagnement.",
+          "effects": {
+            "bonheur": -2,
+            "celebrite": 1
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "discuter",
+      "title": "Lui demander d'où vient cette voix",
+      "description": "La question peut mener loin.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Il donne des cours le jeudi. Vous repartez avec sa carte et deux vocalises.",
+          "effects": {
+            "intelligence": 2,
+            "bonheur": 1
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Il vous raconte toute sa carrière. Elle dure plus longtemps que la panne.",
+          "effects": {
+            "bonheur": -1
           }
         }
       ],

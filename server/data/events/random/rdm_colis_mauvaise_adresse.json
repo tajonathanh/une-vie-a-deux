@@ -14,13 +14,13 @@
   },
   "choices": [
     {
-      "id": "advienne",
-      "title": "Advienne que pourra",
-      "description": "on verra bien ce que le sort décide",
+      "id": "rapporter",
+      "title": "Le rapporter",
+      "description": "L'adresse est à vingt minutes à pied. Le carton pèse son poids.",
       "outcomes": [
         {
           "weight": 2,
-          "text": "Vous le rapportez à son destinataire, qui vous offre un café et un carnet de timbres.",
+          "text": "Le destinataire vous offre un café et un carnet de timbres.",
           "effects": {
             "bonheur": 3,
             "argent": 20
@@ -28,7 +28,23 @@
         },
         {
           "weight": 1,
-          "text": "Vous l'ouvrez par erreur. Un nain de jardin vous regarde, mécontent. Vous le renvoyez avec des excuses.",
+          "text": "Le destinataire est introuvable. Vous héritez d'un nain de jardin et de la facture de transport.",
+          "effects": {
+            "bonheur": 2,
+            "argent": -30
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "ouvrir",
+      "title": "L'ouvrir « par erreur »",
+      "description": "Le scotch se décollait déjà.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Un nain de jardin vous regarde, mécontent. Vous le renvoyez avec des excuses.",
           "effects": {
             "bonheur": 1,
             "celebrite": 1
@@ -36,10 +52,31 @@
         },
         {
           "weight": 1,
-          "text": "Le destinataire est introuvable. Le nain de jardin reste dans le salon, à son aise, et la facture de transport suit.",
+          "text": "C'est l'urne d'un certain Marcel. Vous refermez très doucement.",
           "effects": {
-            "bonheur": 2,
-            "argent": -30
+            "bonheur": -3
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "laisser",
+      "title": "Le laisser devant la porte",
+      "description": "Ce n'est pas votre carton.",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Il disparaît dans la nuit, et le destinataire vient mener l'enquête chez vous.",
+          "effects": {
+            "bonheur": -2
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Le destinataire passe le prendre et vous laisse des chocolats.",
+          "effects": {
+            "bonheur": 2
           }
         }
       ],

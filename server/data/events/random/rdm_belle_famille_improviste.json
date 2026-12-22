@@ -17,13 +17,13 @@
   },
   "choices": [
     {
-      "id": "advienne",
-      "title": "Advienne que pourra",
-      "description": "on verra bien ce que le sort décide",
+      "id": "brunch",
+      "title": "Improviser un brunch",
+      "description": "Il reste trois œufs et beaucoup d'orgueil.",
       "outcomes": [
         {
           "weight": 2,
-          "text": "Vous improvisez un brunch impeccable.",
+          "text": "Le brunch est impeccable. Le traiteur appelé en cachette aussi.",
           "effects": {
             "duo.complicite": 4,
             "argent": -2000
@@ -31,10 +31,57 @@
         },
         {
           "weight": 1,
-          "text": "C'est la panique dans l'appartement.",
+          "text": "C'est la panique dans l'appartement. L'alarme incendie sert de minuteur.",
           "effects": {
             "sante": -3,
             "bonheur": -2
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "dormir",
+      "title": "Faire semblant de dormir",
+      "description": "Lumières éteintes, respiration lente.",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Ils ont un double des clés.",
+          "effects": {
+            "bonheur": -3,
+            "duo.complicite": 2
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Ils repartent au bout de dix minutes. Les croissants laissés sur le paillasson sont délicieux et pleins de reproches.",
+          "effects": {
+            "bonheur": 3,
+            "duo.confiance": -1
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "corvees",
+      "title": "Leur confier une corvée",
+      "description": "Tant qu'à venir, autant servir.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Beau-papa répare l'évier et en parlera jusqu'à Noël.",
+          "effects": {
+            "bonheur": 3
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Belle-maman réorganise les placards. Plus personne ne retrouve les verres.",
+          "effects": {
+            "bonheur": -2,
+            "duo.complicite": 2
           }
         }
       ],
