@@ -14,28 +14,67 @@
   },
   "choices": [
     {
-      "id": "advienne",
-      "title": "Advienne que pourra",
-      "description": "on verra bien ce que le sort décide",
+      "id": "parler",
+      "title": "Aller lui parler calmement",
+      "description": "En pyjama, mais calmement.",
       "outcomes": [
         {
           "weight": 2,
-          "text": "Vous allez lui parler calmement.",
+          "text": "Il s'excuse et propose des horaires. Vous dormez enfin.",
           "effects": {
             "sante": 3
           }
         },
         {
+          "weight": 1,
+          "text": "Il vous écoute, puis vous demande de tenir le triangle.",
+          "effects": {
+            "bonheur": 2,
+            "sante": -1
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "opera",
+      "title": "Répliquer à coups d'opéra",
+      "description": "Volume maximum, fenêtres ouvertes.",
+      "outcomes": [
+        {
           "weight": 2,
-          "text": "Vous vous vengez avec une playlist d'opéra à fond.",
+          "text": "La batterie se tait au deuxième acte. Vous dansez dans le salon.",
           "effects": {
             "bonheur": 4,
-            "duo.complicite": 6
+            "duo.complicite": 3
           }
         },
         {
           "weight": 1,
-          "text": "Vous emménagez des boules Quiès et espérez que ça passe.",
+          "text": "Il adore l'opéra. Il joue désormais par-dessus.",
+          "effects": {
+            "bonheur": -3
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "bouchons",
+      "title": "Acheter des boules Quiès",
+      "description": "La diplomatie attendra.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous dormez si bien que vous ratez deux réveils.",
+          "effects": {
+            "sante": 2,
+            "bonheur": -1
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Les basses passent quand même. Le lit suit le rythme.",
           "effects": {
             "sante": -2
           }

@@ -21,15 +21,17 @@ npm install
 npm start
 ```
 
-Ouvre `http://localhost:3001` dans deux onglets ou deux navigateurs. Un joueur crée la partie (couple, fratrie ou amis), l'autre la rejoint avec le code à 6 caractères. La page Collection liste tous les badges ; ceux qu'on a débloqués restent dans le `localStorage` de l'appareil.
+Ouvre `http://localhost:3001` dans deux navigateurs, ou dans une fenêtre normale et une fenêtre privée (deux onglets du même navigateur partagent la même session). Un joueur crée la partie (couple, fratrie ou amis), l'autre la rejoint avec le code à 6 caractères. La page Collection liste tous les badges ; ceux qu'on a débloqués restent dans le `localStorage` de l'appareil.
 
 ## Tester
 
 ```bash
-npm test   # node --test "test/**/*.test.js"
+npm test   # node --test
 ```
 
 Les tests couvrent le chargeur de contenu (avec des fixtures valides et cassées dans `test/fixtures/`), les conditions, la mort, les actions, les badges, le score, le classement, les PNJ et la logique de jeu. Un test de bout en bout fait jouer deux bots jusqu'à la mort des deux, et vérifie au passage qu'un double `ready` ne fait pas avancer deux tours.
+
+GitHub Actions lance ces tests à chaque push et à chaque pull request.
 
 Les scripts `npm run simulate`, `coverage`, `analyze` et `playtest` simulent des parties, mesurent quels événements sortent et analysent les traces de playtest. Les rapports d'équilibrage sont dans [`docs/reports/`](docs/reports/).
 
@@ -46,11 +48,13 @@ Les deux joueurs ont toujours le même âge. Un tour fait passer de 0 à 6 ans �
 
 En prison, le menu `prison` remplace les autres, et seuls les événements dont les `conditions` contiennent la clé `prison` sont tirés (les réactions passent toujours). Un joueur mort devient fantôme : il a une seule action par tour, dans le menu `fantome`, via `do_action`. Les salaires sont en euros par an, versés à chaque année écoulée hors prison.
 
+On peut quitter à tout moment, et ce départ est définitif. L'autre joueur est prévenu. Si celui qui part était un fantôme, le survivant finit sa vie normalement ; sinon la partie s'arrête là. Une simple coupure de connexion ne compte pas comme un départ : la place reste réservée et la partie reprend au retour du joueur.
+
 ## Architecture serveur
 
 Le serveur décide de tout. Le client dans `public/` ne contient aucune règle de jeu et n'envoie que des intentions. Une intention invalide (mauvaise phase, id inconnu, 4e action) renvoie `{ error }` sans changer l'état. Un contenu invalide empêche le serveur de démarrer, avec un message qui dit où est l'erreur.
 
-- `server/index.js` : API Socket.io (`create_game`, `join_game`, `rejoin`, `answer_event`, `answer_duo_event`, `do_action`, `ready`, `replay`) et `GET /api/badges` (catalogue public, badges secrets masqués).
+- `server/index.js` : API Socket.io (`create_game`, `join_game`, `rejoin`, `answer_event`, `answer_duo_event`, `do_action`, `ready`, `replay`, `leave_game`) et `GET /api/badges` (catalogue public, badges secrets masqués).
 - `server/gameStore.js` : parties en mémoire, tours, files d'événements et de réactions, événement duo, fin de tour et fin de partie.
 - `server/gameLogic.js` : contexte des conditions (`buildContext`), résolution des choix, application des effets, mort.
 - `server/services/contentLoader.js` : charge et valide tout le contenu au démarrage.

@@ -24,9 +24,9 @@
   },
   "choices": [
     {
-      "id": "advienne",
-      "title": "Advienne que pourra",
-      "description": "on verra bien ce que le sort décide",
+      "id": "parler",
+      "title": "Se parler, comme avant",
+      "description": "Il paraît que ça marchait très bien.",
       "outcomes": [
         {
           "weight": 2,
@@ -37,10 +37,56 @@
         },
         {
           "weight": 1,
-          "text": "Vous êtes chacun d'humeur exécrable toute la soirée.",
+          "text": "L'humeur est exécrable toute la soirée. Même la bougie fume.",
           "effects": {
             "duo.complicite": -3,
             "sante": -1
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "reparer",
+      "title": "Réparer la box",
+      "description": "Débrancher, attendre, rebrancher, prier.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Tout clignote en vert. Tout l'immeuble vous confie désormais ses imprimantes.",
+          "effects": {
+            "intelligence": 2,
+            "bonheur": 1
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Vous réinitialisez aussi l'imprimante. Personne ne comprend comment.",
+          "effects": {
+            "bonheur": -3
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "voisin",
+      "title": "Demander le code du voisin",
+      "description": "Son réseau s'appelle « PasPourVous ».",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Il vous le donne contre un gâteau. Le code est « gateau ».",
+          "effects": {
+            "bonheur": 3,
+            "argent": -20
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Il répond à travers la porte que le nom du réseau était clair.",
+          "effects": {
+            "bonheur": -2
           }
         }
       ],

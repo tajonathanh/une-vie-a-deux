@@ -10,13 +10,13 @@
   },
   "choices": [
     {
-      "id": "advienne",
-      "title": "Advienne que pourra",
-      "description": "on verra bien ce que le sort décide",
+      "id": "plan_b",
+      "title": "Improviser un plan B",
+      "description": "Avec trois bougies et un jeu de cartes incomplet.",
       "outcomes": [
         {
           "weight": 2,
-          "text": "Vous improvisez un plan B ensemble, dans la bonne humeur.",
+          "text": "Le plan B est meilleur que le plan A. Personne ne l'avouera.",
           "effects": {
             "duo.complicite": 5,
             "bonheur": -1
@@ -24,10 +24,56 @@
         },
         {
           "weight": 1,
-          "text": "Chacun râle dans son coin.",
+          "text": "Tout le monde râle dans son coin, y compris le jeu de cartes.",
           "effects": {
             "duo.complicite": -4,
             "sante": -1
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "sortir",
+      "title": "Sortir sauter dans les flaques",
+      "description": "Les bottes sont facultatives.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous rentrez avec les chaussures pleines d'eau et un sourire idiot.",
+          "effects": {
+            "bonheur": 5,
+            "sante": -2
+          }
+        },
+        {
+          "weight": 1,
+          "text": "Vous rentrez avec un rhume de dix jours.",
+          "effects": {
+            "bonheur": 1,
+            "sante": -5
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "regarder",
+      "title": "Regarder par la fenêtre",
+      "description": "Le spectacle est gratuit.",
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "Vous comptez les secondes entre l'éclair et le tonnerre, puis vous perdez le compte.",
+          "effects": {
+            "bonheur": 2
+          }
+        },
+        {
+          "weight": 1,
+          "text": "L'orage s'arrête net. Il ne reste que la vitre, et elle est sale.",
+          "effects": {
+            "bonheur": -1
           }
         }
       ],

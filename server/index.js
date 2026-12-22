@@ -96,6 +96,7 @@ const ERROR_MESSAGES = {
   phase_invalide: "Action impossible dans l'état actuel de la partie.",
   option_invalide: 'Option inconnue.',
   session_invalide: 'Impossible de reprendre cette session.',
+  partenaire_parti: "L'autre joueur a quitté la partie.",
   nom_manquant: 'Merci de choisir un prénom.',
   evenement_invalide: "Cet événement n'est plus d'actualité.",
   pas_d_evenement_duo: "Aucun événement à deux en cours.",
@@ -157,6 +158,7 @@ function serializeState(game, slot) {
       nom: other.nom, age: other.age, vivant: other.vivant, fantome: other.fantome,
       metier: jobsById.get(other.metier)?.label ?? null, argent: other.argent, prison: other.prison,
       conjoint: resolvePlaceholder('autre.conjoint', game, slot), connected: other.connected,
+      parti: game.left[otherSlot(slot)],
     } : null,
     duo: playing ? buildContext(game, slot).duo : null, // dette vue de ce joueur
     currentEvent,
@@ -212,7 +214,7 @@ function intent(socket, apply) {
   return safe((payload, cb) => {
     const { code, slot } = socket.data;
     const game = code && store.getGame(code);
-    if (!game || !slot) return cb(err('session_invalide'));
+    if (!game || !slot || game.left[slot]) return cb(err('session_invalide'));
     const result = apply(game, slot, payload);
     if (result.error) return cb(err(result.error));
     broadcastState(game);
@@ -273,7 +275,7 @@ io.on('connection', (socket) => {
   socket.on('rejoin', safe(({ code, slot, token }, cb) => {
     const normalizedCode = (code || '').toString().trim().toUpperCase();
     const game = store.getGame(normalizedCode);
-    if (!game || !['A', 'B'].includes(slot) || typeof token !== 'string' || game.tokens[slot] !== token) {
+    if (!game || !['A', 'B'].includes(slot) || typeof token !== 'string' || game.tokens[slot] !== token || game.left[slot]) {
       return cb(err('session_invalide'));
     }
     store.attachSocket(game, slot, socket.id);
@@ -291,6 +293,14 @@ io.on('connection', (socket) => {
   socket.on('do_action', intent(socket, (game, slot, { actionId }) => store.doAction(game, slot, actionId)));
   socket.on('ready', intent(socket, (game, slot, { turn }) => store.setReady(game, slot, turn)));
   socket.on('replay', intent(socket, (game) => store.replay(game)));
+
+  socket.on('leave_game', intent(socket, (game, slot) => {
+    const result = store.leaveGame(game, slot);
+    socket.leave(`game:${game.code}`);
+    socket.data.code = null;
+    socket.data.slot = null;
+    return result;
+  }));
 
   socket.on('disconnect', () => {
     const { code, slot } = socket.data;

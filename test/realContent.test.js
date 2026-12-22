@@ -81,13 +81,14 @@ test('badges: counts, secrets have hints, duo titles', () => {
   assert.ok(c.duoTitles.length >= 10);
 });
 
-test('rdm_* events are solo with one dice-roll choice', () => {
+test('rdm_* events are solo with 2 or 3 real choices, 2 always open', () => {
   const rdm = loadContent().events.filter((e) => e.id.startsWith('rdm_'));
   assert.ok(rdm.length >= 9);
   for (const e of rdm) {
     assert.equal(e.target, 'solo', e.id);
-    assert.equal(e.options.length, 1, e.id);
-    assert.ok(e.options[0].outcomes && e.options[0].outcomes.length, e.id);
+    assert.ok(e.options.length >= 2 && e.options.length <= 3, e.id);
+    assert.ok(e.options.filter((o) => !Object.keys(o.conditions).length).length >= 2, `${e.id} : 2 choix sans condition`);
+    for (const o of e.options) assert.ok(o.outcomes?.length && o.outcomes.every((x) => x.text), `${e.id}/${o.id}`);
   }
 });
 

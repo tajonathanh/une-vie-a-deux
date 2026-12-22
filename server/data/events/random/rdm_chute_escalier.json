@@ -14,13 +14,13 @@
   },
   "choices": [
     {
-      "id": "advienne",
-      "title": "Advienne que pourra",
-      "description": "on verra bien ce que le sort décide",
+      "id": "rire",
+      "title": "En rire",
+      "description": "Entre deux points de suture.",
       "outcomes": [
         {
           "weight": 2,
-          "text": "Vous en riez déjà, entre deux points de suture.",
+          "text": "Vous racontez déjà la scène à toute la salle d'attente, bruitages compris.",
           "effects": {
             "bonheur": 2,
             "sante": "risky"
@@ -28,10 +28,59 @@
         },
         {
           "weight": 1,
-          "text": "La panique prend le dessus.",
+          "text": "Vous riez tellement que l'interne doit recommencer la suture.",
+          "effects": {
+            "bonheur": 4,
+            "sante": -4
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "appeler",
+      "title": "Appeler {autre} à la rescousse",
+      "description": "À deux, on panique mieux.",
+      "conditions": {
+        "autre.vivant": true
+      },
+      "outcomes": [
+        {
+          "weight": 2,
+          "text": "{autre} arrive en pantoufles et panique plus que vous.",
           "effects": {
             "sante": -4,
             "duo.complicite": 3
+          }
+        },
+        {
+          "weight": 1,
+          "text": "{autre} demande d'abord une photo de la marche.",
+          "effects": {
+            "sante": -3,
+            "bonheur": 2
+          }
+        }
+      ],
+      "nextEvents": []
+    },
+    {
+      "id": "rentrer",
+      "title": "Rentrer sans attendre le médecin",
+      "description": "Ça ira. Sûrement.",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Un bleu en forme de Corse, et rien de plus.",
+          "effects": {
+            "sante": -1
+          }
+        },
+        {
+          "weight": 1,
+          "text": "La cheville double de volume dans la nuit.",
+          "effects": {
+            "sante": -6
           }
         }
       ],
