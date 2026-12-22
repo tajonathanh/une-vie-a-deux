@@ -116,7 +116,9 @@ test('report does not wait on a hanging Upstash', quiet(async () => {
   const s = createStats({ url: 'https://fake.upstash.io', token: 'tok', fetch }, { now: at('2026-10-20T10:00:00Z'), timeoutMs: 300 });
   for (let i = 0; i < 10; i++) s.recordStart(); // 20 écritures en file, 300 ms chacune
   const t0 = Date.now();
-  const r = await s.report(1);
+  // Un vrai fetch garde une connexion ouverte ; sans elle, Node 20 arrête le test (les délais sont unref).
+  const connexion = setInterval(() => {}, 1000);
+  const r = await s.report(1).finally(() => clearInterval(connexion));
   assert.ok(Date.now() - t0 < 2000, `report a pris ${Date.now() - t0} ms`);
   assert.equal(r.total.started, 10);
 }));
