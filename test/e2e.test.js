@@ -338,3 +338,34 @@ test('/stats observation section: empty, then filled after one finished game', {
     if (saved === undefined) delete process.env.STATS_KEY; else process.env.STATS_KEY = saved;
   }
 });
+
+test('leave_game tells the other player and closes the seat', async () => {
+  const { a, b, code, tokens } = await pair();
+  const a2 = bot();
+  try {
+    assert.equal(b.state.autre.parti, false);
+    const told = nextState(b);
+    assert.equal((await a.emit('leave_game')).ok, true);
+    assert.equal((await told).autre.parti, true);
+    assert.equal((await a.emit('ready', { turn: 1 })).ok, false); // plus aucune intention
+    assert.equal((await a2.emit('rejoin', { code, slot: 'A', token: tokens.A })).ok, false);
+    const again = await a.emit('create_game', { name: 'Alice', rel: 'friends' }); // même socket, nouvelle partie
+    assert.equal(again.ok, true);
+    assert.equal((await b.emit('leave_game')).ok, true);
+    assert.equal(store.getGame(code), undefined);
+  } finally {
+    for (const x of [a, a2, b]) x.socket.close();
+  }
+});
+
+test('a second tab of a player who left cannot act any more', async () => {
+  const { a, b, code, tokens } = await pair();
+  const a2 = bot();
+  try {
+    assert.equal((await a2.emit('rejoin', { code, slot: 'A', token: tokens.A })).ok, true);
+    assert.equal((await a.emit('leave_game')).ok, true);
+    assert.equal((await a2.emit('ready', { turn: 1 })).ok, false);
+  } finally {
+    for (const x of [a, a2, b]) x.socket.close();
+  }
+});

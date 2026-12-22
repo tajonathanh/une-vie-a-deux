@@ -85,6 +85,7 @@
     <button class="btn-primary" id="btn-invite" type="button">Inviter</button>
     <div class="players-status" id="wait-players"></div>
     <p class="fine" style="text-align:center;">La partie démarre automatiquement dès que les deux joueurs sont là.</p>
+    <button class="btn-outline" id="btn-quit-wait" type="button">Annuler la partie</button>
   </section>
 
   <!-- SCREEN: YEAR -->
@@ -102,7 +103,17 @@
       <p class="duo-other" id="d-other"></p>
     </details>
     <div id="y-main"></div>
+    <button class="btn-outline" id="btn-quit-year" type="button">Quitter la partie</button>
   </section>
+  <div id="offline" class="offline-banner" role="status" aria-live="polite" hidden>Connexion perdue. Reconnexion…</div>
+  <dialog id="confirm" class="card confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 class="ev-title" id="confirm-title"></h2>
+    <p class="ev-desc" id="confirm-text"></p>
+    <form method="dialog">
+      <button class="btn-primary" id="confirm-no" value="no"></button>
+      <button class="btn-outline" id="confirm-yes" value="yes"></button>
+    </form>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- SCREEN: FINAL -->
@@ -125,7 +136,9 @@
     </div>
     <p class="rank-line" id="final-rank"></p>
     <button class="btn-primary btn-download" id="btn-download">↓ Télécharger la carte à partager</button>
+    <p class="fine" id="final-left" hidden></p>
     <button class="btn-outline" id="btn-replay">Rejouer</button>
+    <button class="btn-outline" id="btn-quit-final" type="button">Retour à l'accueil</button>
     <button class="btn-outline" id="btn-collection-final" type="button">Collection 🏅</button>
     <div class="leaderboard-box">
       <div class="eyebrow">Classement de toutes les parties</div>

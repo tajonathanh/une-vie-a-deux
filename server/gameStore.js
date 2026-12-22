@@ -90,6 +90,7 @@ function createGame(rel, nom, random = Math.random) {
     players: { A: newPlayer(nom, random), B: null },
     sockets: { A: null, B: null }, // socket.id courant par slot
     tokens: { A: nanoid(), B: null }, // secret de reprise par slot, jamais envoyé dans l'état
+    left: { A: false, B: false }, // a quitté pour de bon (contrairement à une déconnexion)
     emptySince: null, // date depuis laquelle plus aucun joueur n'est connecté
     createdAt: Date.now(),
   };
@@ -131,6 +132,21 @@ function markDisconnected(game, slot) {
   }
 }
 
+// Départ volontaire et définitif. Un vivant qui part arrête la partie (l'autre est prévenu) ;
+// un fantôme est « prêt » d'office, pour que le survivant finisse sa vie.
+function leaveGame(game, slot, random = Math.random) {
+  markDisconnected(game, slot);
+  game.left[slot] = true;
+  if (SLOTS.every((s) => !game.players[s] || game.left[s])) {
+    traces.flush(game, 'abandoned'); // sans effet si finie ou jamais démarrée
+    games.delete(game.code);
+  } else if (game.phase === 'playing' && !game.players[slot].vivant) {
+    game.players[slot].ready = true;
+    settle(game, random);
+  }
+  return { ok: true };
+}
+
 // Une partie sans aucun joueur connecté depuis plus de `ttl` ms est oubliée (finie ou abandonnée).
 function sweepGames(now = Date.now(), ttl = 30 * 60 * 1000) {
   for (const [code, game] of games) {
@@ -160,7 +176,7 @@ function startTurn(game, random = Math.random) {
     p.results = [];
     p.duoReveal = null; // visible jusqu'ici (y compris après un rejoin), effacé à l'affichage du tour suivant
     // Fantôme : une seule action, aucun événement.
-    if (!p.vivant) { Object.assign(p, { queue: [], deferred: [], actionsLeft: 1, ready: false }); continue; }
+    if (!p.vivant) { Object.assign(p, { queue: [], deferred: [], actionsLeft: 1, ready: game.left[slot] }); continue; }
     const deferred = p.deferred.filter((q) => eventsById.has(q.eventId) && isEligible(eventsById.get(q.eventId), game, slot));
     const r = random();
     const count = r < 0.3 ? 0 : r < 0.8 ? 1 : 2;
@@ -475,6 +491,7 @@ function finishGame(game, random = Math.random) {
 // Rejouer : mêmes noms, mêmes sockets, nouvelle vie pour les deux.
 function replay(game, random = Math.random) {
   if (game.phase !== 'finished') return { error: 'phase_invalide' };
+  if (SLOTS.some((s) => game.left[s])) return { error: 'partenaire_parti' };
   for (const slot of SLOTS) {
     const { nom, connected } = game.players[slot];
     game.players[slot] = { ...newPlayer(nom, random), connected };
@@ -492,6 +509,7 @@ module.exports = {
   joinGame,
   attachSocket,
   markDisconnected,
+  leaveGame,
   sweepGames,
   MAX_GAMES,
   startTurn,

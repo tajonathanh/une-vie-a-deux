@@ -43,6 +43,61 @@
     el('home-error').innerHTML = msg ? `<div class="error-banner">${escapeHtml(msg)}</div>` : '';
   }
 
+  /* ---------------- Quitter ---------------- */
+  // Question oui/non ; Échap vaut non. Renvoie une promesse de booléen.
+  function ask(title, text, yes, no) {
+    const d = el('confirm');
+    if (d.open) return Promise.resolve(false);
+    el('confirm-title').textContent = title;
+    el('confirm-text').textContent = text;
+    el('confirm-yes').textContent = yes;
+    el('confirm-no').textContent = no;
+    d.returnValue = 'no';
+    d.showModal();
+    return new Promise((resolve) => { d.addEventListener('close', () => resolve(d.returnValue === 'yes'), { once: true }); });
+  }
+
+  // Le code d'un lien déjà traité ne doit pas revenir au prochain rechargement.
+  function clearInviteUrl() {
+    if (location.search) history.replaceState(null, '', location.pathname);
+  }
+
+  // Oublie la partie en cours et revient à l'accueil, avec une explication si besoin.
+  function goHome(msg) {
+    clearSession();
+    latestState = null;
+    prevStats = null;
+    finalKey = null;
+    activeTab = null;
+    inflight = false;
+    stopMusic();
+    if (el('confirm').open) el('confirm').close('no');
+    switchScreen('screen-home');
+    showHomeError(msg);
+  }
+
+  // Hors ligne, on ne peut pas prévenir le serveur : mieux vaut attendre la reconnexion.
+  function leave() {
+    return new Promise((resolve) => {
+      if (!socket.connected) { toast('Connexion perdue, réessaie dans un instant.'); resolve(false); return; }
+      socket.timeout(5000).emit('leave_game', (e, res) => {
+        if (e || !res.ok) toast((res && res.error) || 'Une erreur est survenue.');
+        else goHome(null);
+        resolve(!e && res.ok);
+      });
+    });
+  }
+
+  el('btn-quit-wait').addEventListener('click', () => { clearInviteUrl(); leave(); });
+  el('btn-quit-final').addEventListener('click', leave);
+  el('btn-quit-year').addEventListener('click', async () => {
+    const { me, autre } = latestState;
+    const text = !me.vivant ? `${autre.nom} finira sa vie sans ton fantôme. Tu ne pourras pas revenir.`
+      : autre.parti ? 'Tu ne pourras pas revenir dans cette vie.'
+        : `La partie s'arrêtera aussi pour ${autre.nom}, et tu ne pourras pas revenir.`;
+    if (await ask('Quitter la partie ?', text, 'Quitter', 'Rester')) leave();
+  });
+
   /* ---------------- Home screen ---------------- */
   // Compteur public : la ligne reste cachée si le total est trop bas (null) ou si la requête échoue.
   fetch('/api/stats/public').then((r) => r.json()).then(({ lives }) => {
@@ -89,6 +144,7 @@
       btn.textContent = originalText;
       if (!res.ok) { showHomeError(res.error); return; }
       saveSession({ code: res.code, slot: res.slot, token: res.token });
+      clearInviteUrl();
       // l'ack arrive après le state_update : ne pas ré-afficher l'attente par-dessus la partie
       if (!latestState) switchScreen('screen-wait');
     };
@@ -146,6 +202,8 @@
 
   // Envoie une intention ; le bouton reste désactivé jusqu'au prochain state_update.
   function send(btn, evt, payload) {
+    // socket.io garderait l'envoi en file et le rejouerait avant la reprise de session
+    if (!socket.connected) { toast('Connexion perdue, réessaie dans un instant.'); return; }
     btn.disabled = true;
     inflight = true;
     const cb = (res) => {
@@ -197,7 +255,8 @@
     const bits = [`${autre.nom} · ${autre.age} ans`, autre.metier || 'Sans emploi', money(autre.argent)];
     if (autre.prison > 0) bits.push('en prison 🚔');
     if (autre.fantome) bits.push('👻 fantôme');
-    if (!autre.connected) bits.push('déconnecté·e');
+    if (autre.parti) bits.push('a quitté la partie');
+    else if (!autre.connected) bits.push('hors ligne');
     el('d-other').textContent = bits.join(' · ');
   }
 
@@ -227,6 +286,12 @@
     main.replaceChildren();
 
     if (me.fantome) main.appendChild(h('p', 'ghost-banner', `👻 Tu hantes désormais la vie de ${autre.nom}`));
+
+    if (autre.parti) {
+      main.appendChild(h('p', 'wait-banner', autre.vivant
+        ? `${autre.nom} a quitté la partie. Elle ne peut plus avancer : tu peux la quitter aussi.`
+        : `Le fantôme de ${autre.nom} a quitté la partie. Ta vie continue.`));
+    }
 
     const dr = state.duoReveal;
     if (dr) {
@@ -275,7 +340,7 @@
     const btn = h('button', 'btn-primary btn-age', 'Vieillir ▶', { type: 'button' });
     if (me.ready) {
       btn.disabled = true;
-      if (!state.otherReady) btn.textContent = `⏳ ${autre.nom} hésite encore…`;
+      if (!state.otherReady) btn.textContent = autre.parti ? 'Partie arrêtée' : `⏳ ${autre.nom} hésite encore…`;
     } else {
       btn.disabled = pending;
       btn.addEventListener('click', () => send(btn, 'ready', { turn: state.turn }));
@@ -389,6 +454,9 @@
       return f;
     }));
     el('final-score').replaceChildren(...(typeof end.score === 'number' ? [h('div', 'score-value', String(end.score)), h('div', 'score-label', 'points')] : []));
+    el('btn-replay').hidden = state.autre.parti;
+    el('final-left').hidden = !state.autre.parti;
+    el('final-left').textContent = `${state.autre.nom} a quitté la partie : pour rejouer, crée-en une nouvelle.`;
     const ri = end.rankInfo;
     el('share-url').textContent = location.host;
     el('final-rank').textContent = ri ? `Rang ${ri.rank} sur ${ri.total} partie${ri.total > 1 ? 's' : ''}` : '';
@@ -511,12 +579,27 @@
 
   if (!loadSession()) prefillInviteCode();
 
+  // Lien vers une autre partie alors qu'une partie est en cours : on demande, une seule fois.
+  async function offerInvite(session) {
+    const code = inviteCodeFromUrl();
+    if (!code || code === session.code) { clearInviteUrl(); return; }
+    const over = latestState && latestState.phase === 'finished';
+    const yes = over || await ask('Rejoindre une autre partie ?',
+      `Tu as déjà une partie en cours. La quitter pour rejoindre la partie ${code} ?`, 'Quitter et rejoindre', 'Garder ma partie');
+    if (!yes) clearInviteUrl();
+    else if (await leave()) prefillInviteCode();
+  }
+
+  socket.on('disconnect', () => { el('offline').hidden = !latestState; });
   socket.on('connect', () => {
     const session = loadSession();
-    if (session) {
-      socket.emit('rejoin', session, (res) => {
-        if (!res.ok) { clearSession(); prefillInviteCode(); }
-      });
-    }
+    if (!session) { el('offline').hidden = true; return; }
+    socket.emit('rejoin', session, (res) => {
+      el('offline').hidden = true;
+      if (res.ok) { offerInvite(session); return; }
+      if (inviteCodeFromUrl() === session.code) clearInviteUrl();
+      prefillInviteCode(); // avant goHome : changer d'onglet efface le message
+      goHome("Ta partie n'est plus disponible : elle a expiré ou le serveur a redémarré. Tu peux en créer une nouvelle.");
+    });
   });
 })();
